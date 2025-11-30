@@ -17,13 +17,24 @@ export const tagColors = [
     'violet',  'purple', 'fuchsia',
     'pink',    'rose'
   ]
+export const tagHexColors = [
+    'FF989A', 'FFB067',
+    'FFCC42', 'FFDB3E',
+    'A8F159', '51EFA2',
+    '21E6AE', '00E9CF',
+    '00E6FA', '51CEFE',
+    '78BEFF', '96AAFF',
+    'BFABFF', 'DAA9FF',
+    'FB9EFD', 'FF9BCE',
+    'FF97A5'
+  ]
 
 export const PTagObject = z.object({
     tagId: z.string(),
     systemId: z.string(),
 
     tagFriendlyName: z.string().max(100),
-    tagDescription: z.string().optional(),
+    tagDescription: z.string().max(1000).optional(),
     tagColor: z.enum(tagColors),
 
     associatedAlters: z.string().array(),

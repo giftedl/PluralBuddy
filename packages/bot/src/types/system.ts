@@ -22,12 +22,12 @@ export const PSystemObject = z.object({
 
     systemName: z.string().max(20).min(1),
     systemDisplayTag: z.string().optional(),
-    systemDescription: z.string().max(1000).optional(),
-    systemAvatar: z.string().optional(),
-    systemBanner: z.string().optional(),
+    systemDescription: z.string().max(1000).optional().catch(""),
+    systemAvatar: z.string().optional().catch(""),
+    systemBanner: z.string().optional().catch(""),
     systemPronouns: z.string().optional(),
 
-    nicknameFormat: z.string().optional(),
+    nicknameFormat: z.string().optional().catch(undefined),
 
     alterIds: z.array(z.number()).max(2000).default([]),
     tagIds: z.array(z.string()).max(500).default([]),
