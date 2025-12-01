@@ -27,13 +27,13 @@ export default class SetUsernameButton extends ComponentCommand {
 
 	if (tag === null) {
 		return await ctx.write({
-			components: new AlertView(ctx.userTranslations()).errorView("ERROR_ALTER_DOESNT_EXIST"),
+			components: new AlertView(ctx.userTranslations()).errorView("ERROR_TAG_DOESNT_EXIST"),
 			flags: MessageFlags.Ephemeral + MessageFlags.IsComponentsV2
 		})
 	}
 
 	const form = new Modal()
-		.setCustomId(InteractionIdentifier.Systems.Configuration.FormSelection.Tags.TagDisplayNameForm.create())
+		.setCustomId(InteractionIdentifier.Systems.Configuration.FormSelection.Tags.TagDisplayNameForm.create(tag.tagId))
 		.setTitle(ctx.userTranslations().TAG_FORM_TITLE)
 		.addComponents(
 			[
@@ -46,6 +46,7 @@ export default class SetUsernameButton extends ComponentCommand {
 							.setLength({ min: 3, max: 100 })
 							.setRequired(true)
 							.setValue(tag.tagFriendlyName)
+							.setPlaceholder("🏳️‍⚧️🏳️‍🌈")
 					)
 			]
 		)
