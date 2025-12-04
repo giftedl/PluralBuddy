@@ -64,7 +64,7 @@ export default class EditAlterDisplayNameCommand extends SubCommand {
 				components: [
 					new Container().setComponents(
 						new TextDisplay().setContent(`\`\`\`
-${alter.description}
+${alter.description ?? "⛔ Your alter has no description."}
 \`\`\``),
 					),
 				],
