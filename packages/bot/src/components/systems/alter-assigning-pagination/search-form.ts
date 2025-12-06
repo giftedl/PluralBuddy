@@ -65,6 +65,7 @@ export default class SearchFormModal extends ModalCommand {
         });
 
         corresponding.documentCount = documentCount;
+        corresponding.memoryPage = 1;
 
 		// Re-add it to the array
 		assignTagPagination.push(corresponding);
