@@ -49,6 +49,7 @@ export default class PluralBuddyImportModal extends ModalCommand {
 			fileData = ctx.interaction.getInputValue(
 				InteractionIdentifier.Setup.FormSelection.PkRawTextType.create(),
 			) as string;
+
 		} else {
 			if (!file) {
 				throw new Error("?");
@@ -79,6 +80,7 @@ export default class PluralBuddyImportModal extends ModalCommand {
 		try {
 			JSON.parse(fileData);
 		} catch (error) {
+			console.log(error)
 			return await ctx.editResponse({
 				components: [
 					...new AlertView(ctx.userTranslations()).errorView(
@@ -141,6 +143,7 @@ export default class PluralBuddyImportModal extends ModalCommand {
 			systemOperationDM: true,
 			public: 0,
 			subAccounts: [],
+			disabled: false,
 		} satisfies PSystem);
 
 		if (newSystem.error) {
@@ -176,7 +179,7 @@ export default class PluralBuddyImportModal extends ModalCommand {
 					username: member.name.replaceAll(" ", "").replaceAll("/", "").replaceAll("\\", "").replaceAll("@", ""),
 					displayName: member.display_name ?? member.name,
 					nameMap: [],
-					color: member.color,
+					color: member.color !== null ? `#${member.color}` : null,
 					alterMode: "webhook",
 					description: member.description,
 					created: new Date(),
