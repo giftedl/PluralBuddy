@@ -100,7 +100,7 @@ export default class EditAlterPictureCommand extends SubCommand {
                     .setComponents(
                         new MediaGallery().addItems(
                             new MediaGalleryItem()
-                                .setMedia(`https://wsrv.nl/?url=${publicUrl}&w=256&h=256`)
+                                .setMedia(`https://wsrv.nl/?url=${publicUrl}&w=1024&h=84`)
                                 .setDescription(`@${alter.username}'s profile`)
                                 
                         )
