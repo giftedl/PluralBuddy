@@ -15,13 +15,14 @@ import { alterCollection, tagCollection, userCollection } from "@/mongodb";
 
 const PluralKitImportEntry = z.object({
 	existing: ImportEntry,
-	pk: PluralKitSystem,
+	import: PluralKitSystem,
 });
+export type PKEntry = z.infer<typeof PluralKitImportEntry>;
 
 export async function replace(
 	input: z.infer<typeof PluralKitImportEntry>,
 ): Promise<z.infer<typeof ImportOutput>> {
-	const { existing, pk } = PluralKitImportEntry.parse(input);
+	const { existing, import: pk } = PluralKitImportEntry.parse(input);
 	const newAlters = existing.alters
 		.filter((alter) =>
 			pk.members.some(
@@ -140,7 +141,7 @@ export async function replace(
 
 					tagFriendlyName: group.display_name ?? group.name,
 					tagDescription: group.description ?? undefined,
-					tagColor: "pink",
+					tagColor: pluralbuddy.tagColor,
 
 					associatedAlters: pluralbuddy.associatedAlters,
 
@@ -170,47 +171,8 @@ export async function replace(
 		);
 
 	return ImportOutput.parse({
-		alters: existing.alters.map((alter) => {
-			const replacement = newAlters.find((na) => {
-				const member = pk.members.find((m) => m.id === na.originalPkId);
-				const sanitized = member
-					? member.name
-							.replaceAll(" ", "")
-							.replaceAll("/", "")
-							.replaceAll("\\", "")
-							.replaceAll("@", "")
-					: na.zodData.success
-						? na.zodData.data.username
-						: undefined;
-				return sanitized === alter.username;
-			});
-
-			if (replacement) {
-				return replacement.zodData.success ? replacement.zodData.data : alter;
-			}
-
-			return alter;
-		}),
-		tags: existing.tags.map((tag) => {
-			const replacement = correspondingPKTags.find((na) => {
-				const group = pk.groups.find(
-					(group) =>
-						group.display_name ?? group.name === na.data?.tagFriendlyName,
-				);
-				const sanitized = group
-					? (group.display_name ?? group.name)
-					: na.success
-						? na.data.tagFriendlyName
-						: undefined;
-				return sanitized === tag.tagFriendlyName;
-			});
-
-			if (replacement) {
-				return replacement.success ? replacement.data : tag;
-			}
-
-			return tag;
-		}),
+		alters: newAlters.map((c) => c.zodData.data).filter((c) => c !== undefined),
+		tags: correspondingPKTags.map((c) => c.data).filter((c) => c !== undefined),
 		userId: existing.userId,
 		affected: {
 			alters: newAlters.length,
@@ -222,7 +184,7 @@ export async function replace(
 export async function add(
 	input: z.infer<typeof PluralKitImportEntry>,
 ): Promise<z.infer<typeof ImportOutput>> {
-	const { existing, pk } = PluralKitImportEntry.parse(input);
+	const { existing, import: pk } = PluralKitImportEntry.parse(input);
 
 	const newAlters = pk.members
 		.filter((v) =>
@@ -368,11 +330,11 @@ export async function add(
 
 export async function both(
 	input: z.infer<typeof PluralKitImportEntry>,
-): Promise<z.infer<typeof ImportOutput> | null> {
+): Promise<z.infer<typeof ImportOutput>> {
 	const replaceInput = await replace(input);
 	const addInput = await add({
 		existing: replaceInput,
-		pk: input.pk,
+		import: input.import,
 	});
 
 	return ImportOutput.parse({
