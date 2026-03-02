@@ -41,12 +41,14 @@ export default class AddPrefixCommand extends SubCommand {
 			});
 		}
 
-        if (guildObj.blacklistedChannels.length >= 25) {
-            return await ctx.write({
-                components: new AlertView(ctx.userTranslations()).errorView("TOO_MANY_BLACKLIST_ITEMS"),
+		if (guildObj.blacklistedChannels.length >= 25) {
+			return await ctx.write({
+				components: new AlertView(ctx.userTranslations()).errorView(
+					"TOO_MANY_BLACKLIST_ITEMS",
+				),
 				flags: MessageFlags.IsComponentsV2 + MessageFlags.Ephemeral,
-            })
-        }
+			});
+		}
 
 		guildObj.blacklistedChannels.push(channel.id);
 
@@ -54,7 +56,7 @@ export default class AddPrefixCommand extends SubCommand {
 			{ guildId: guildObj.guildId },
 			{ $push: { blacklistedChannels: channel.id } },
 		);
-		ctx.client.cache.pguild.remove(guildObj.guildId)
+		ctx.client.cache.pguild.remove(guildObj.guildId);
 
 		return await ctx.write({
 			components: new AlertView(ctx.userTranslations()).successViewCustom(
@@ -63,19 +65,37 @@ export default class AddPrefixCommand extends SubCommand {
 					.SUCCESS_CHANGED_SERVER_BLACKLIST.replace(
 						"%blacklist_items%",
 						[
-							...guildObj.blacklistedChannels.map((c) => {
+							...guildObj.blacklistedCategories.map((c) => {
 								return { id: c, type: "channel" };
 							}),
 							...guildObj.blacklistedRoles.map((c) => {
 								return { id: c, type: "role" };
 							}),
+							...(
+								await Promise.all(
+									guildObj.blacklistedCategories.map(async (c) => {
+										const category = await ctx.client.channels
+											.fetch(c)
+											.catch(() => null);
+
+										if (!category || !category.isCategory()) {
+											return null;
+										}
+
+										return { id: category.name, type: "category" };
+									}),
+								)
+							).filter((v) => v !== null),
 						]
-							.map((c) => `> - ${c.type === "channel" ? "<#" : "<@&"}${c.id}>`)
+							.map(
+								(c) =>
+									`> - ${c.type === "channel" ? "<#" : c.type === "category" ? "" : "<@&"}${c.id}${c.type !== "category" ? ">" : ""}`,
+							)
 							.join("\n"),
 					)}`,
 			),
 			flags: MessageFlags.IsComponentsV2 + MessageFlags.Ephemeral,
-            allowed_mentions: { parse: [] }
+			allowed_mentions: { parse: [] },
 		});
 	}
 }
