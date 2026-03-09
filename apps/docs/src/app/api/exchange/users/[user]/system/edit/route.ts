@@ -3,7 +3,6 @@ import { api } from "@/lib/rpc";
 import { waitUntil } from "@vercel/functions";
 import { NextRequest } from "next/server";
 import { PSystemObject, PUser } from "plurography";
-import z from "zod";
 
 const SystemEditInput = PSystemObject.omit({
 	alterIds: true,
@@ -11,7 +10,8 @@ const SystemEditInput = PSystemObject.omit({
 	systemAutoproxy: true,
 	createdAt: true,
 	associatedUserId: true,
-}).partial();
+	systemOperationDM: true,
+}).partial().default({});
 
 export async function POST(
 	request: NextRequest,
@@ -37,7 +37,7 @@ export async function POST(
 					},
 				],
 			},
-			{ status: 400 },
+			{ status: 404 },
 		);
 	}
 
@@ -72,50 +72,29 @@ export async function POST(
 			userId: oauthResponse.accountId,
 		},
 		{
-			$set: {
-				"system.systemName": data.systemName ?? system.system?.systemName,
-				"system.systemDisplayTag":
-					data.systemDisplayTag ?? system.system.systemDisplayTag,
-				"system.systemDescription":
-					data.systemDescription ?? system.system.systemDescription,
-				"system.systemAvatar": data.systemAvatar ?? system.system.systemAvatar,
-				"system.systemBanner": data.systemBanner ?? system.system.systemBanner,
-				"system.systemPronouns":
-					data.systemPronouns ?? system.system.systemPronouns,
-				"system.nicknameFormat":
-					data.nicknameFormat ?? system.system.nicknameFormat,
-				"system.disabled": data.disabled ?? system.system.disabled,
-				"system.latchExpiration":
-					data.latchExpiration ?? system.system.latchExpiration,
-				"system.public": data.public ?? system.system.public,
-			},
+			$set: Object.assign({}, ...Object.entries(data).map(([v, c]) => ({
+				// @ts-ignore
+				[`system.${v}`]: c ?? system.system?.[v],
+			}))),
 		},
 	);
 
 	waitUntil(oauthResponse.mongo.close());
 
-
 	await api.systems.operation.$post({
 		json: {
 			method: "exchange",
 			changedOperation: input.data,
-			oldSystem: system.system
+			oldSystem: system.system,
 		},
-	})
+	});
 
 	return Response.json({
 		...system.system,
 
-		systemName: data.systemName ?? system.system?.systemName,
-		systemDisplayTag: data.systemDisplayTag ?? system.system.systemDisplayTag,
-		systemDescription:
-			data.systemDescription ?? system.system.systemDescription,
-		systemAvatar: data.systemAvatar ?? system.system.systemAvatar,
-		systemBanner: data.systemBanner ?? system.system.systemBanner,
-		systemPronouns: data.systemPronouns ?? system.system.systemPronouns,
-		nicknameFormat: data.nicknameFormat ?? system.system.nicknameFormat,
-		disabled: data.disabled ?? system.system.disabled,
-		latchExpiration: data.latchExpiration ?? system.system.latchExpiration,
-		public: data.public ?? system.system.public,
+		...Object.assign({}, ...Object.entries(data).map(([v, c]) => ({
+			// @ts-ignore
+			[v]: c ?? system.system?.[v],
+		})))
 	});
 }
