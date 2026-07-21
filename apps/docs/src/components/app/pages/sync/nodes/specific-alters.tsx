@@ -31,8 +31,8 @@ export function SpecifcAltersFilterNode(props: {
 }) {
 	return (
 		<NodeTemplate>
-			<div className="w-[300px] flex items-center border rounded-lg bg-background">
-				<div className="gap-y-2">
+			<div className="w-[300px] flex items-start border rounded-lg bg-background transition-all">
+				<div className="gap-y-2 mt-18.5">
 					<div className="block">
 						<Handle
 							type="source"
