@@ -8,7 +8,11 @@ import {
 import { ComponentHandler } from "seyfert/lib/components/handler";
 import { MessageFlags } from "seyfert/lib/types";
 import { InteractionIdentifier } from "@/lib/interaction-ids";
-import { alterOperationCollection, importTranscriptCollection } from "@/mongodb";
+import {
+	alterCollection,
+	alterOperationCollection,
+	importTranscriptCollection,
+} from "@/mongodb";
 import { AlertView } from "@/views/alert";
 import { LoadingView } from "@/views/loading";
 
@@ -34,15 +38,76 @@ export default class SetPronounsButton extends ComponentCommand {
 		}
 
 		await ctx.interaction.update({
-			components: [...new LoadingView().loadingView()]
-		})
+			components: new LoadingView(
+				await ctx.userTranslations(),
+			).loadingViewCustom((await ctx.userTranslations()).PREPARING_WRITE),
+			flags: MessageFlags.IsComponentsV2 + MessageFlags.Ephemeral,
+		});
 
 		const id = InteractionIdentifier.Systems.Syncing.ApplyTranscript.substring(
 			ctx.customId,
 		)[0];
-		const alterOperation = await importTranscriptCollection.findOne({ _id: new ObjectId(id), userId: ctx.author.id });
+		const alterOperation = await importTranscriptCollection.findOne({
+			_id: new ObjectId(id),
+			userId: ctx.author.id,
+		});
 
-		if ()
-		
+		if (!id || !alterOperation) {
+			return await ctx.editResponse({
+				components: new AlertView(await ctx.userTranslations()).errorView(
+					"ERROR_ALTER_OPERATION_DOESNT_EXIST",
+				),
+				flags: MessageFlags.IsComponentsV2 + MessageFlags.Ephemeral,
+			});
+		}
+
+		await ctx.interaction.editResponse({
+			components: new LoadingView(
+				await ctx.userTranslations(),
+			).loadingViewCustom((await ctx.userTranslations()).CREATING_ALTERS_STAGE),
+			flags: MessageFlags.IsComponentsV2 + MessageFlags.Ephemeral,
+		});
+
+		await alterCollection.insertMany(alterOperation.alters.add);
+
+		await ctx.interaction.editResponse({
+			components: new LoadingView(
+				await ctx.userTranslations(),
+			).loadingViewCustom(
+				(await ctx.userTranslations()).UPDATING_ALTERS_STAGE.replace(
+					"{{ maxAlters }}",
+					String(alterOperation.alters.update.length ?? 0),
+				),
+			),
+			flags: MessageFlags.IsComponentsV2 + MessageFlags.Ephemeral,
+		});
+
+		await Promise.all(alterOperation.alters.update.map(async element => {
+			await alterCollection.replaceOne({ alterId: element.alterId, systemId: element.systemId }, element)
+		}));
+
+		await ctx.interaction.editResponse({
+			components: new LoadingView(
+				await ctx.userTranslations(),
+			).loadingViewCustom(
+				(await ctx.userTranslations()).CLEANING_UP.replace(
+					"{{ maxAlters }}",
+					String(alterOperation.alters.update.length ?? 0),
+				),
+			),
+			flags: MessageFlags.IsComponentsV2 + MessageFlags.Ephemeral,
+		});
+
+		await alterOperationCollection.deleteOne({ _id: new ObjectId(id) })
+
+		await ctx.interaction.editResponse({
+			components: new AlertView(await ctx.userTranslations()).successViewCustom(
+				(await ctx.userTranslations()).DONE_SYNCING.replace(
+					"{{ id }}",
+					String(alterOperation._id),
+				),
+			),
+			flags: MessageFlags.IsComponentsV2 + MessageFlags.Ephemeral,
+		});
 	}
 }
