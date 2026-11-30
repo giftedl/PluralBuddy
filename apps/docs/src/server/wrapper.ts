@@ -124,6 +124,10 @@ export function createOAuthFunction<
 
 		const db = await clientPromise;
 
+		setTimeout(() => {
+			
+		}, 1000);
+
 		const [botDb, webDb] = [
 			db.db(`pluralbuddy${process.env.ENV === "canary" ? "-canary" : ""}`),
 			db.db(`${process.env.ENV}-pluralbuddy-app`),
