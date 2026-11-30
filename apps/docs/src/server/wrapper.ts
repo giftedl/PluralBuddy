@@ -40,6 +40,7 @@ export const getCachedTag = unstable_cache(
 export const getCachedAlter = unstable_cache(
   async (id: string, userId: string) => {
     const conn = await clientPromise;
+
     await conn
       .db()
       .command({ ping: 1 })
@@ -127,14 +128,14 @@ export function createOAuthFunction<
   ) => {
     const db = await clientPromise;
 
+    const result = await db.db().command({ ping: 1 }).catch(async (v) => {
+      console.warn(v);
+      await db.connect();
+    });
     const [botDb, webDb] = [
       db.db(`pluralbuddy${process.env.ENV === "canary" ? "-canary" : ""}`),
       db.db(`${process.env.ENV}-pluralbuddy-app`),
     ];
-    const result = await botDb.command({ ping: 1 }).catch(async (v) => {
-      console.warn(v);
-      await db.connect();
-    });
 
     console.log(result);
 
@@ -300,7 +301,7 @@ export function createOAuthFunction<
     return await (async () => {
       const response = await wrapper(ctx);
       await db.close();
-	  return response;
+      return response;
     })();
   };
 }
