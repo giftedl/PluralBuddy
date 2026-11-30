@@ -9,7 +9,7 @@ const options: MongoClientOptions = {
 let client: MongoClient = new MongoClient(uri ?? '', options);
 let clientPromise: Promise<MongoClient> = client.connect();
 
-after(async () => { await client.close() })
+
 
 // Export a module-scoped MongoClient promise. By doing this in a
 // separate module, the client can be shared across functions.
