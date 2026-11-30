@@ -90,7 +90,7 @@ export async function interaction(
 			messageId: interactionMessage.id,
 		});
 
-		await client.close();
+		// await client.close();
 	});
 	let attachment: APIAttachment | null = null;
 

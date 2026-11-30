@@ -9,7 +9,7 @@ import {
 } from "plurography";
 import z from "zod";
 import { auth } from "@/lib/auth";
-import { getDiscordIdBySessionId } from "@/lib/discord-id";
+
 import { api } from "@/lib/rpc";
 import { baseProcedure } from "../init";
 import { router } from "../trpc";
@@ -140,7 +140,7 @@ export const ImportStagingRouter = router({
 				} as ImportStage;
 			}
 
-			waitUntil(ctx.mongoClient.close());
+			// waitUntil(ctx.mongoClient.close());
 
 			return result;
 		}),
