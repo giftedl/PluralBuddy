@@ -19,7 +19,7 @@ export async function getImportDataById(id: string) {
 		} as ImportStage;
 	}
 
-	waitUntil(mongoClient.close());
+	// waitUntil(mongoClient.close());
 
 	return result;
 }
