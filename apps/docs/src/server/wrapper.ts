@@ -9,14 +9,15 @@ import clientPromise from "./db";
 
 export const getCachedTag = unstable_cache(
   async (id: string, userId: string) => {
-	const conn = (await clientPromise);
-    await conn.db().command({ ping: 1 }).catch(async (v) => {
-      console.warn(v);
-      await conn.connect();
-    });
-    const db = conn.db(
-      `pluralbuddy${process.env.ENV === "canary" ? "-canary" : ""}`,
-    );
+    const conn = await clientPromise;
+    await conn
+      .db()
+      .command({ ping: 1 })
+      .catch(async (v) => {
+        console.warn(v);
+        await conn.connect();
+      });
+    const db = conn.db(`pluralbuddy${process.env.ENV === "canary" ? "-canary" : ""}`);
 
     return db.collection<PTag>("tags").findOne({
       $and: [
@@ -38,14 +39,15 @@ export const getCachedTag = unstable_cache(
 
 export const getCachedAlter = unstable_cache(
   async (id: string, userId: string) => {
-	const conn = (await clientPromise);
-    await conn.db().command({ ping: 1 }).catch(async (v) => {
-      console.warn(v);
-      await conn.connect();
-    });
-    const db = conn.db(
-      `pluralbuddy${process.env.ENV === "canary" ? "-canary" : ""}`,
-    );
+    const conn = await clientPromise;
+    await conn
+      .db()
+      .command({ ping: 1 })
+      .catch(async (v) => {
+        console.warn(v);
+        await conn.connect();
+      });
+    const db = conn.db(`pluralbuddy${process.env.ENV === "canary" ? "-canary" : ""}`);
 
     return db.collection<PAlter>("alters").findOne({ alterId: Number(id), systemId: userId });
   },
@@ -129,12 +131,12 @@ export function createOAuthFunction<
       db.db(`pluralbuddy${process.env.ENV === "canary" ? "-canary" : ""}`),
       db.db(`${process.env.ENV}-pluralbuddy-app`),
     ];
-    const result =  await botDb.command({ ping: 1 }).catch(async (v) => {
+    const result = await botDb.command({ ping: 1 }).catch(async (v) => {
       console.warn(v);
       await db.connect();
     });
-	
-	console.log(result)
+
+    console.log(result);
 
     const oauthResponse = await authenticateOAuth(request, options.scopes, db);
     let selfUserCache: PUser | null = null;
@@ -295,10 +297,10 @@ export function createOAuthFunction<
         );
     }
 
-    await wrapper(ctx);
-
-    after(async () => {
+    return await (async () => {
+      const response = await wrapper(ctx);
       await db.close();
-    });
+	  return response;
+    })();
   };
 }
