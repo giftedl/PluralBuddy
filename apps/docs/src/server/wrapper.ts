@@ -122,7 +122,6 @@ export function createOAuthFunction<
 		data: { params: Promise<Params>; searchParams: Promise<SearchParams> },
 	) => {
 		const db = await clientPromise;
-		await db.connect();
 
 		const oauthResponse = await authenticateOAuth(request, options.scopes, db);
 		const [botDb, webDb] = [
