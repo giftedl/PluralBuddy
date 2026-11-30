@@ -6,7 +6,7 @@ import { defaultUserStructure, PAlter, PIntegrationFront, PTag, PUser } from "pl
 import z from "zod";
 import { authenticateOAuth } from "@/lib/oauth";
 import clientPromise from "./db";
-import { waitUntil } from "@vercel/functions";
+import { attachDatabasePool, waitUntil } from "@vercel/functions";
 
 export const getCachedTag = unstable_cache(
   async (id: string, userId: string) => {
@@ -301,7 +301,7 @@ export function createOAuthFunction<
 
     return await (async () => {
       const response = await wrapper(ctx);
-      // after(async () => await db.close())
+      attachDatabasePool(db)
       return response;
     })();
   };
