@@ -1,16 +1,24 @@
-import { MongoClient, MongoClientOptions } from 'mongodb';
-import { after } from 'next/server';
+import { attachDatabasePool } from "@vercel/functions";
+import { MongoClient } from "mongodb";
+
+declare global {
+	var _mongoClientPromise: Promise<MongoClient> | undefined;
+}
 
 const uri = process.env.MONGO;
-const options: MongoClientOptions = {
-  appName: "pluralbuddy",
-};
+const options = {};
 
-let client: MongoClient = new MongoClient(uri ?? '', options);
-let clientPromise: Promise<MongoClient> = client.connect();
+let client: MongoClient;
+let clientPromise: Promise<MongoClient>;
 
+if (!uri) {
+	throw new Error("Please add your Mongo URI to .env.local");
+}
 
+client = new MongoClient(uri, options);
+attachDatabasePool(client);
+clientPromise = client.connect();
 
 // Export a module-scoped MongoClient promise. By doing this in a
 // separate module, the client can be shared across functions.
-export default clientPromise; 
+export default clientPromise;
