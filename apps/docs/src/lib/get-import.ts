@@ -1,9 +1,10 @@
+import clientPromise from "@/server/db";
 import { waitUntil } from "@vercel/functions";
 import { MongoClient } from "mongodb";
 import { ImportStage } from "plurography";
 
 export async function getImportDataById(id: string) {
-	const mongoClient = new MongoClient(process.env.MONGO ?? "");
+	const mongoClient = await clientPromise;
 	const mongoDb = mongoClient.db(`${process.env.ENV}-pluralbuddy-app`);
 
 	let result = (await mongoDb

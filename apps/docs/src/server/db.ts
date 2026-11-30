@@ -1,3 +1,4 @@
+import { attachDatabasePool } from "@vercel/functions";
 import { MongoClient } from "mongodb";
 
 declare global {
@@ -16,6 +17,7 @@ if (!uri) {
 
 client = new MongoClient(uri, options);
 clientPromise = client.connect();
+attachDatabasePool(client);
 
 // Export a module-scoped MongoClient promise. By doing this in a
 // separate module, the client can be shared across functions.

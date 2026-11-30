@@ -23,24 +23,18 @@ export const ExpressRouter = router({
 
 			if (!session) throw new Error("Session error.");
 
-			const client = new MongoClient(process.env.MONGO ?? "");
-			await client.connect();
-
-			const db = client.db(
-				`pluralbuddy${process.env.ENV === "canary" ? "-canary" : ""}`,
-			);
+			const db = ctx.botDatabase;
 			const applications = db.collection<PExpressApplication>("applications");
 			const alters = db.collection<PAlter>("alters");
-			const owner = await getDiscordIdBySessionId(session.user.id);
 			const applicationsList = await applications
-				.find({ owner })
+				.find({ owner: ctx.discordAccountId ?? "" })
 				.skip(input.skip ?? 0)
 				.limit(input.max ?? 0)
 				.toArray();
 			const alterList = await alters
 				.find({
 					alterId: { $in: applicationsList.map((v) => v.alterId) },
-					systemId: owner,
+					systemId: ctx.discordAccountId ?? "" ,
 				})
 				.toArray();
 

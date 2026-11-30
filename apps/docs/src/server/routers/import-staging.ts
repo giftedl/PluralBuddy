@@ -84,8 +84,7 @@ export const ImportStagingRouter = router({
 				);
 
 			if (
-				staging?.originatingSystemId !==
-				(await getDiscordIdBySessionId(session.user.id))
+				staging?.originatingSystemId !== ctx.discordAccountId
 			) {
 				throw new Error("Session doesn't match staging.");
 			}
@@ -128,7 +127,7 @@ export const ImportStagingRouter = router({
 			}
 			if (
 				result.originatingSystemId !==
-				(await getDiscordIdBySessionId(session.user.id))
+				ctx.discordAccountId
 			) {
 				throw new Error("Unauthorized.");
 			}
