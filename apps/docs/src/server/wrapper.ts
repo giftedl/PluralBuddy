@@ -128,7 +128,7 @@ export function createOAuthFunction<
 			db.db(`pluralbuddy${process.env.ENV === "canary" ? "-canary" : ""}`),
 			db.db(`${process.env.ENV}-pluralbuddy-app`),
 		];
-    	const result = await botDb.command({ ping: 1 }).catch(v => null);
+    	const result = await botDb.command({ ping: 1 }).catch(v => {console.warn(v); return null});
 
 		if (!result) {
 			console.error("Cannot find the database after ping..?")
