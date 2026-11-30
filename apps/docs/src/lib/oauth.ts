@@ -117,6 +117,12 @@ export async function authenticateOAuth(
 			),
 		};
 	}
+
+    const result = await mongoClient.db().command({ ping: 1 }).catch(async (v) => {
+      console.warn(v);
+      await mongoClient.connect();
+    });
+	console.log('v', result)
 	const discordAccountId = await mongoClient
 		.db(`${process.env.ENV}-pluralbuddy-app`)
 		.collection("account")
