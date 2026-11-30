@@ -9,7 +9,7 @@ import clientPromise from "@/server/db";
 export async function authenticateOAuth(
 	request: NextRequest,
 	requiredScopes: string[],
-	mongoClient?: MongoClient
+	mongoClient: MongoClient
 ): Promise<
 	| { response: NextResponse }
 	| { mongo: MongoClient; accountId: string; clientId: string | null; scopes: string[]; }
@@ -107,8 +107,6 @@ export async function authenticateOAuth(
 		};
 	}
 
-	const client = await clientPromise;
-
 	if (!token) {
 		return {
 			response: NextResponse.json(
@@ -119,13 +117,13 @@ export async function authenticateOAuth(
 			),
 		};
 	}
-	const discordAccountId = await client
+	const discordAccountId = await mongoClient
 		.db(`${process.env.ENV}-pluralbuddy-app`)
 		.collection("account")
 		.findOne({ userId: new ObjectId(token.sub) });
 
 	return {
-		mongo: client,
+		mongo: mongoClient,
 		accountId: discordAccountId?.accountId,
 		clientId: (token.client_id as string) ?? token.azp ?? null,
 		scopes
