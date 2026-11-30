@@ -2,7 +2,7 @@ import z from "zod";
 import { baseProcedure } from "../init";
 import { router } from "../trpc";
 import { MongoClient } from "mongodb";
-import { getDiscordIdBySessionId } from "@/lib/discord-id";
+
 import { PAlter, PExpressApplication } from "plurography";
 import { APIApplication, APIUser } from "discord-api-types/v10";
 import { decryptExpressToken } from "@/lib/express-token-encryption";

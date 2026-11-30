@@ -12,7 +12,7 @@ import {
 } from "plurography";
 import z from "zod";
 import { auth } from "@/lib/auth";
-import { getDiscordIdBySessionId } from "@/lib/discord-id";
+
 import { baseProcedure, createTRPCRouter } from "../init";
 import { deleteS3AssetPrefix } from "../object-storage";
 import clientPromise from "../db";

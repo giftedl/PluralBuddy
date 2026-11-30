@@ -16,7 +16,7 @@ export const createTRPCContext = async (opts: { headers: Headers }) => {
 	const mongoClient = await clientPromise;
 	await mongoClient.connect();
 
-	after(() => mongoClient.close());
+	// after(() => mongoClient.close());
 
 	const botDatabase = mongoClient.db(
 		`pluralbuddy${process.env.ENV === "canary" ? "-canary" : ""}`,

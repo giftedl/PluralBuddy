@@ -2,7 +2,7 @@ import z from "zod";
 import { baseProcedure, createTRPCRouter } from "../init";
 import { MongoClient } from "mongodb";
 import { PUser } from "plurography";
-import { getDiscordIdBySessionId } from "@/lib/discord-id";
+
 import { APIUser } from "discord-api-types/v10";
 import { DiscordSnowflake } from "@sapphire/snowflake";
 

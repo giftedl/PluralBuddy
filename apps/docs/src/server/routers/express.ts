@@ -6,7 +6,7 @@ import {
 import { Double, MongoClient } from "mongodb";
 import { PAlter, PExpressApplication } from "plurography";
 import z from "zod";
-import { getDiscordIdBySessionId } from "@/lib/discord-id";
+
 import { baseProcedure } from "../init";
 import { router } from "../trpc";
 
