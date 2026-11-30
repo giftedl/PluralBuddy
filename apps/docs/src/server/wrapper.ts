@@ -9,7 +9,12 @@ import clientPromise from "./db";
 
 export const getCachedTag = unstable_cache(
   async (id: string, userId: string) => {
-    const db = (await clientPromise).db(
+	const conn = (await clientPromise);
+    await conn.db().command({ ping: 1 }).catch(async (v) => {
+      console.warn(v);
+      await conn.connect();
+    });
+    const db = conn.db(
       `pluralbuddy${process.env.ENV === "canary" ? "-canary" : ""}`,
     );
 
@@ -33,7 +38,12 @@ export const getCachedTag = unstable_cache(
 
 export const getCachedAlter = unstable_cache(
   async (id: string, userId: string) => {
-    const db = (await clientPromise).db(
+	const conn = (await clientPromise);
+    await conn.db().command({ ping: 1 }).catch(async (v) => {
+      console.warn(v);
+      await conn.connect();
+    });
+    const db = conn.db(
       `pluralbuddy${process.env.ENV === "canary" ? "-canary" : ""}`,
     );
 
