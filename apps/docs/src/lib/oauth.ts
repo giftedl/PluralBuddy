@@ -4,6 +4,7 @@ import { requestToResourceInput, verifyAccessTokenRequest } from "better-auth/oa
 import { MongoClient, ObjectId } from "mongodb";
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "./auth";
+import clientPromise from "@/server/db";
 
 export async function authenticateOAuth(
 	request: NextRequest,
@@ -106,10 +107,7 @@ export async function authenticateOAuth(
 		};
 	}
 
-	const client = mongoClient ?? new MongoClient(process.env.MONGO ?? "");
-
-	if (!mongoClient)
-		await client.connect();
+	const client = await clientPromise;
 
 	if (!token) {
 		return {

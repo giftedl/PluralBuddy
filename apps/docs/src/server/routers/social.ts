@@ -12,15 +12,9 @@ export const SocialRouter = createTRPCRouter({
 
 		if (!session) throw new Error("Session error.");
 
-		const client = new MongoClient(process.env.MONGO ?? "");
-		await client.connect();
-
-		const db = client.db(
-			`pluralbuddy${process.env.ENV === "canary" ? "-canary" : ""}`,
-		);
+		const db = ctx.botDatabase
 		const users = db.collection<PUser>("users");
-		const owner = await getDiscordIdBySessionId(session.user.id);
-		const systemUser = await users.findOne({ userId: owner });
+		const systemUser = await users.findOne({ userId: ctx.discordAccountId ?? "" });
 
 		if (!systemUser || !systemUser.system) return { noSystem: true };
 
@@ -73,14 +67,9 @@ export const SocialRouter = createTRPCRouter({
 
 			if (!session) throw new Error("Session error.");
 
-			const client = new MongoClient(process.env.MONGO ?? "");
-			await client.connect();
-
-			const db = client.db(
-				`pluralbuddy${process.env.ENV === "canary" ? "-canary" : ""}`,
-			);
+			const db = ctx.botDatabase
 			const users = db.collection<PUser>("users");
-			const owner = await getDiscordIdBySessionId(session.user.id);
+			const owner = ctx.discordAccountId ?? '';
 			const systemUser = await users.findOne({ userId: owner });
 
 			if (!systemUser || !systemUser.system) return { noSystem: true };
@@ -114,14 +103,9 @@ export const SocialRouter = createTRPCRouter({
 
 			if (!session) throw new Error("Session error.");
 
-			const client = new MongoClient(process.env.MONGO ?? "");
-			await client.connect();
-
-			const db = client.db(
-				`pluralbuddy${process.env.ENV === "canary" ? "-canary" : ""}`,
-			);
+			const db = ctx.botDatabase;
 			const users = db.collection<PUser>("users");
-			const owner = await getDiscordIdBySessionId(session.user.id);
+			const owner = ctx.discordAccountId ?? '';
 			const systemUser = await users.findOne({ userId: owner });
 
 			if (!systemUser || !systemUser.system) return { noSystem: true };

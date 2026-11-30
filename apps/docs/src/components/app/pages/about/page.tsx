@@ -83,7 +83,7 @@ export function AboutPage() {
 								<CardContent className="text-center">
 									<CardTitle>PluralBuddy – the fast plurality bot</CardTitle>
 									<CardDescription className="flex items-center gap-1 text-center w-full justify-center">
-										v26.1.1
+										v26.2.0
 									</CardDescription>
 								</CardContent>
 							</Card>

@@ -1,6 +1,5 @@
 import { Svix } from "svix";
 import { z } from 'zod';
-import { getDiscordIdBySessionId } from '@/lib/discord-id';
 import { baseProcedure, createTRPCRouter } from '../init';
 import { AccountRouter } from './account';
 import { AlterRouter } from './alters';
@@ -35,7 +34,7 @@ export const appRouter = createTRPCRouter({
 
       if (!session) throw new Error("Session error.");
 
-      return await getDiscordIdBySessionId(session.user.id);
+      return ctx.discordAccountId
     }),
     getSvixUrl: baseProcedure.query(async ({ ctx }) => {
       const session = ctx.session;
@@ -43,13 +42,12 @@ export const appRouter = createTRPCRouter({
       if (!session) throw new Error("Session error.");
 
       const svix = new Svix(process.env.SVIX_KEY as string); 
-      const userId = await getDiscordIdBySessionId(session.user.id)
 
       await svix.application.getOrCreate({
-        name: `Webhooks - ${userId}`,
-        uid: userId
+        name: `Webhooks - ${ctx.discordAccountId}`,
+        uid: ctx.discordAccountId
       })
-      const dashboard = await svix.authentication.appPortalAccess(userId, {});
+      const dashboard = await svix.authentication.appPortalAccess(ctx.discordAccountId ?? "", {});
 
       return dashboard.url;
     })

@@ -8,8 +8,9 @@ import { RESTGetAPICurrentUserResult } from "discord-api-types/v10"
 import { MongoClient } from "mongodb";
 import { deviceAuthorization } from "better-auth/plugins"; 
 import { openAPI } from "better-auth/plugins"
+import clientPromise from "@/server/db";
 
-const client = new MongoClient(process.env.MONGO ?? "");
+const client = await clientPromise;
 
 export const auth = betterAuth({
 	database: mongodbAdapter(client.db(`${process.env.ENV}-pluralbuddy-app`)),
