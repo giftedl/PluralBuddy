@@ -301,7 +301,7 @@ export function createOAuthFunction<
 
     return await (async () => {
       const response = await wrapper(ctx);
-      waitUntil(db.close())
+      after(async () => await db.close())
       return response;
     })();
   };
