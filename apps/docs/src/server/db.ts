@@ -1,7 +1,7 @@
 import { MongoClient, MongoClientOptions } from 'mongodb';
 import { after } from 'next/server';
 
-const uri = process.env.MONGODB_URI;
+const uri = process.env.MONGO;
 const options: MongoClientOptions = {
   appName: "pluralbuddy",
 };
