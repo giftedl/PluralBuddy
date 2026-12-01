@@ -86,7 +86,7 @@ export default async function ApplicationPage({
     <main className="flex w-full flex-1 flex-col gap-6 md:px-4 max-md:px-2 pt-24 items-center mx-auto max-w-[1000px] max-xl:pt-26 mb-3">
       <div className="flex justify-between items-center gap-6 w-full">
         <div className="flex items-center gap-3">
-          <Avatar className="size-16">
+          <Avatar className="size-16" roundedCorners="app">
             <AvatarFallback className="rounded-lg">{(app.client_name ?? "?")[0].toLocaleUpperCase()}</AvatarFallback>
             <AvatarImage src={app.logo_uri} alt={app.client_name} className="rounded-lg" />
           </Avatar>
