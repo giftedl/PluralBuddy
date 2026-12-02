@@ -164,7 +164,6 @@ export async function userlessOAuth(
       		typ: "at+jwt",
       		requiredClaims: ["azp"],
 		},
-		jwksUrl: `${process.env.BETTER_AUTH_URL}/api/auth/jwks`,
 		requiredScopes,
 	}).catch((e) => {
 		if (e?.body?.code === "INVALID_SCOPE_SYSTEMREAD")
