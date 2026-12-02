@@ -30,7 +30,6 @@ export const { POST } = createUploadRoute({
   allowedTypes: ["image/*"],
   onUploadComplete: async (ctx) => {
     const imageMetadata = ImageUploadMeta.parse(ctx.meta);
-    console.log(ctx);
     await auth.api.updateOAuthClient({
       body: { client_id: imageMetadata.applicationId, update: { logo_uri: ctx.url } },
       headers: await headers(),
@@ -55,7 +54,7 @@ export const { POST } = createUploadRoute({
     const objects = await s3.listObjects("/", `app-assets/${imageMetadata.applicationId}`);
     await s3.deleteObjects((objects ?? []).map((c) => c.Key));
 
-    return `app-assets/${imageMetadata.applicationId}/icon.${ctx.file.type.split("/")[1]}`;
+    return `app-assets/${imageMetadata.applicationId}/${crypto.randomUUID()}.${ctx.file.type.split("/")[1]}`;
   },
   authorize: async (ctx) => {
     const session = await auth.api.getSession({ headers: await headers() });
