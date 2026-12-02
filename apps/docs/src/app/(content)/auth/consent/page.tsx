@@ -37,21 +37,20 @@ export default function ConsentPage() {
 
   if (data !== undefined && "message" in data) return <>{m["ConsentPage.invalid_app"]()}</>;
   if (data !== undefined && !("data" in data)) return <>{m["ConsentPage.invalid_app"]()}</>;
-  
 
   return (
-    <div className="grid w-full h-full flex-grow relative items-center justify-center px-4">
-        {status === "success" && (
-          <Card className="w-full z-10 justify-center rounded-2xl sm:w-96 max-h-screen overflow-auto">
-            {data.data && (
-              <AuthorizationCardContent
-                data={data}
-                scopes={scopes ?? []}
-                handlerResponse={{ type: "oauth2" }}
-              />
-            )}
-          </Card>
-        )}
+    <div className="grid w-full flex-grow relative items-center justify-center px-4">
+      {status === "success" && (
+        <Card className="w-full space-y-5 z-10 justify-center rounded-2xl p-8 sm:w-96">
+          {data.data && (
+            <AuthorizationCardContent
+              data={data}
+              scopes={scopes ?? []}
+              handlerResponse={{ type: "oauth2" }}
+            />
+          )}
+        </Card>
+      )}
       <Dithering
         className="w-screen h-screen absolute"
         colorBack={resolvedTheme === "dark" ? "#000000" : "#ffffff"}
