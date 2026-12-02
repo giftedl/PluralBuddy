@@ -55,7 +55,7 @@ export function MarketingHomeIntegrationSection() {
 									<div className="relative flex items-center">
 										<div className="relative z-10 flex items-center justify-center w-24 h-24 rounded-full bg-primary ring-card">
 											<Avatar className="w-full h-full">
-												<AvatarImage src="/image/pfp.png" alt="Solar" />
+												<AvatarImage src="/image/pfp.png" alt="Tsumino" />
 												<AvatarFallback>PluralBuddy</AvatarFallback>
 											</Avatar>
 										</div>
