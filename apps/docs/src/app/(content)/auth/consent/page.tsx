@@ -42,7 +42,7 @@ export default function ConsentPage() {
   return (
     <div className="grid w-full h-full flex-grow relative items-center justify-center px-4">
         {status === "success" && (
-          <Card className="w-full z-10 justify-center rounded-2xl sm:w-96 max-h-screen overflow-auto">
+          <Card className="w-full z-10 justify-center pt-30 rounded-2xl sm:w-96 max-h-screen overflow-auto">
             {data.data && (
               <AuthorizationCardContent
                 data={data}
