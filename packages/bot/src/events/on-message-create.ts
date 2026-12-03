@@ -490,11 +490,11 @@ export default createEvent({
 							removeFromMap();
 							return;
 						}
-						if (!(await blockedChannel(guild, locale, message))) {
-							endTimer(`proxy: bruteforce proxy (${message.id})`);
-							removeFromMap();
-							return;
-						}
+						// if (!(await blockedChannel(guild, locale, message))) {
+						// 	endTimer(`proxy: bruteforce proxy (${message.id})`);
+						// 	removeFromMap();
+						// 	return;
+						// }
 
 						removeFromMap();
 						performTagProxy(
