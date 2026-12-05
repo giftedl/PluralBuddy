@@ -7,7 +7,7 @@ import {
 	Options,
 } from "seyfert";
 import { SubCommand } from "seyfert";
-import { MessageFlags } from "seyfert/lib/types";
+import { ApplicationIntegrationType, MessageFlags } from "seyfert/lib/types";
 import { SystemSettingsView } from "@/views/system-settings";
 import { alterCollection } from "@/mongodb";
 import { AlertView } from "@/views/alert";
@@ -26,7 +26,11 @@ const options = {
 	name: "add-proxy-tags",
 	description: "Modify the proxy tags of a alter",
 	aliases: ["proxy", "proxy-tags", "pt", "ptags", "apts", "tags", "tag"],
-	contexts: ["BotDM", "Guild"],
+  contexts: ["BotDM", "Guild", "PrivateChannel"],
+  integrationTypes: [
+    ApplicationIntegrationType.GuildInstall,
+    ApplicationIntegrationType.UserInstall,
+  ],
 })
 @Options(options)
 export default class EditAlterProxyTagsCommand extends SubCommand {

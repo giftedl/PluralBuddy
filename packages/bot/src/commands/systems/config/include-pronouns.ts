@@ -10,6 +10,7 @@ import { Shortcut } from "yunaforseyfert";
 	name: "include-pronouns",
 	description:
 		"Toggling including pronouns in the webhook name after proxying with an alter.",
+		
 })
 @Group("settings")
 @Shortcut()
