@@ -9,7 +9,7 @@ import {
 	Options,
 	SubCommand,
 } from "seyfert";
-import { MessageFlags } from "seyfert/lib/types";
+import { ApplicationIntegrationType, MessageFlags } from "seyfert/lib/types";
 import { writeBack } from "@/lib/pk-sync-engine";
 import { w } from "@/webhooks";
 import { autocompleteAlters } from "@/lib/autocomplete-alters";
@@ -39,7 +39,11 @@ const options = {
 	name: "rename",
 	description: "Modify the username of an alter",
 	aliases: ["name", "rn", "n"],
-	contexts: ["BotDM", "Guild"],
+  contexts: ["BotDM", "Guild", "PrivateChannel"],
+  integrationTypes: [
+    ApplicationIntegrationType.GuildInstall,
+    ApplicationIntegrationType.UserInstall,
+  ],
 })
 @Options(options)
 export default class EditAlterNameCommand extends SubCommand {
