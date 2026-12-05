@@ -47,7 +47,7 @@ export default function SocialPage() {
 
 	if (isPending)
 		return (
-			<div className="grid grid-cols-1 my-[30px] border p-3 rounded-2xl relative">
+			<div className="grid grid-cols-1 my-[30px] p-3 rounded-2xl relative">
 				<div className="fixed block top-[50%] right-[50%] ">
 					<Spinner />
 				</div>
