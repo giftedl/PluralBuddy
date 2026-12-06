@@ -1,0 +1,133 @@
+@font-face {
+    font-display: swap;
+    font-family: ABC Ginto Nord;
+    font-style: normal;
+    font-weight: 800;
+    src: url("./font/097b737553f77c92.woff2") format("woff2")
+}
+@font-face {
+    font-display: swap;
+    font-family: ABC Ginto Nord;
+    font-style: italic;
+    font-weight: 800;
+    src: url("./font/d7f3d9317a5ff964.woff2") format("woff2")
+}
+@font-face {
+    font-display: swap;
+    font-family: ABC Ginto Discord Nord;
+    font-style: normal;
+    font-weight: 700;
+    src: url("./font/f83f3e7b5185847e.woff2") format("woff2")
+}
+@font-face {
+    font-display: swap;
+    font-family: ABC Ginto Discord Nord;
+    font-style: italic;
+    font-weight: 700;
+    src: url("./font/404896f5b47121de.woff2") format("woff2")
+}
+@font-face {
+    font-display: swap;
+    font-family: ABC Ginto Discord Nord;
+    font-style: italic;
+    font-weight: 900;
+    src: url("./font/09aa0c6f7bc0b851.woff2") format("woff2")
+}
+@font-face {
+    font-display: swap;
+    font-family: ABC Ginto Discord;
+    font-style: normal;
+    font-weight: 400;
+    src: url("./font/4fde9afc66b16d4c.woff2") format("woff2")
+}
+@font-face {
+    font-display: swap;
+    font-family: ABC Ginto Discord;
+    font-style: normal;
+    font-weight: 500;
+    src: url("./font/272d1732b4e01ec5.woff2") format("woff2")
+}
+@font-face {
+    font-display: swap;
+    font-family: gg sans;
+    font-style: normal;
+    font-weight: 400;
+    src: url("./font/66d715454104d24e.woff2") format("woff2")
+}
+@font-face {
+    font-display: swap;
+    font-family: gg sans;
+    font-style: italic;
+    font-weight: 400;
+    src: url("./font/dd24010f3cf7def7.woff2") format("woff2")
+}
+@font-face {
+    font-display: swap;
+    font-family: gg sans;
+    font-style: normal;
+    font-weight: 500;
+    src: url("./font/b272b33815319bae.woff2") format("woff2")
+}
+@font-face {
+    font-display: swap;
+    font-family: gg sans;
+    font-style: italic;
+    font-weight: 500;
+    src: url("./font/6a1346ad3821ff3c.woff2") format("woff2")
+}
+@font-face {
+    font-display: swap;
+    font-family: gg sans;
+    font-style: normal;
+    font-weight: 600;
+    src: url("./font/2df2c3ff74408972.woff2") format("woff2")
+}
+@font-face {
+    font-display: swap;
+    font-family: gg sans;
+    font-style: italic;
+    font-weight: 600;
+    src: url("./font/d5d789aeb6282532.woff2") format("woff2")
+}
+@font-face {
+    font-display: swap;
+    font-family: gg sans;
+    font-style: normal;
+    font-weight: 700;
+    src: url("./font/189422196a4f8b53.woff2") format("woff2")
+}
+@font-face {
+    font-display: swap;
+    font-family: gg sans;
+    font-style: italic;
+    font-weight: 700;
+    src: url("./font/ce3b8055f5114434.woff2") format("woff2")
+}
+@font-face {
+    font-display: swap;
+    font-family: gg sans;
+    font-style: normal;
+    font-weight: 800;
+    src: url("./font/b2fdbe507d6ce9ef.woff2") format("woff2")
+}
+@font-face {
+    font-display: swap;
+    font-family: gg sans;
+    font-style: italic;
+    font-weight: 800;
+    src: url("./font/03dcf979852e8b8e.woff2") format("woff2")
+}
+@font-face {
+    font-display: swap;
+    font-family: gg mono;
+    font-style: normal;
+    font-weight: 400;
+    src: url("./font/249d0a057895c668.woff2") format("woff2")
+}
+@font-face {
+    font-display: swap;
+    font-family: gg mono;
+    font-style: normal;
+    font-weight: 700;
+    src: url("./font/45efa6936fdfb918.woff2") format("woff2")
+}

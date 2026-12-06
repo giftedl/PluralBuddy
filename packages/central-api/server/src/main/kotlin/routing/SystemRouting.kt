@@ -2,6 +2,8 @@ package app.pluralbuddy.routing
 
 import app.pluralbuddy.services.configureAuthenticationSecurity
 import app.pluralbuddy.types.PluralBuddySystem
+import app.pluralbuddy.types.errors.SystemNotFoundError
+import app.pluralbuddy.types.respondError
 import app.pluralbuddy.types.response.GetSystemResponse
 import app.pluralbuddy.util.refreshRerunBoundary
 import app.pluralbuddy.util.requireOkay
@@ -11,6 +13,7 @@ import io.ktor.client.engine.cio.*
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.request.bearerAuth
 import io.ktor.client.request.get
+import io.ktor.http.HttpStatusCode
 import io.ktor.http.headers
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.application.*
@@ -39,7 +42,11 @@ suspend fun Application.systemRouting() {
                     }.requireOkay()
                 }
 
-                call.respond(userSystemResponse!!.body<GetSystemResponse>().data)
+                val system = userSystemResponse!!.body<GetSystemResponse>().data ?:
+                    return@get call.respondError(SystemNotFoundError());
+
+                println(system)
+                call.respond(system)
             }
         }
     }

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./fonts.css";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
@@ -41,6 +42,29 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
+@font-face {
+  font-family: "gg sans";
+  src: url("./font/gg-sans.ttf") format("truetype");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "gg sans";
+  src: url("./font/gg-sans-medium.ttf") format("truetype");
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "gg sans";
+  src: url("./font/gg-sans-semibold.ttf") format("truetype");
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: "gg sans";
+  src: url("./font/gg-sans-bold.ttf") format("truetype");
+  font-weight: 700;
+}
 @theme inline {
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -164,4 +188,55 @@
       opacity: 1;
     }
   }
+}
+
+/* Discord Mana UI - Markdown */
+
+.wrapper_NDaLCQ {
+    background: var(--mention-background);
+    border-radius: 3px;
+    color: var(--mention-foreground);
+    font-weight: var(--font-weight-medium);
+    padding: 0 2px;
+    unicode-bidi: plaintext
+}
+
+.theme-dark.low-contrast .wrapper_NDaLCQ {
+    background: var(--brand-05a);
+    color: var(--brand-300)
+}
+
+.interactive {
+    cursor: pointer;
+    transition: background-color 50ms ease-out, color 50ms ease-out
+}
+
+.interactive:hover {
+    background-color: var(--brand-500);
+    color: var(--white)
+}
+
+.emoji {
+    height: var(--custom-emoji-size-emoji);
+    -o-object-fit: contain;
+    object-fit: contain;
+    vertical-align: bottom;
+    width: var(--custom-emoji-size-emoji)
+}
+
+.emoji.jumboable {
+    height: var(--custom-emoji-size-jumbo-emoji);
+    min-height: var(--custom-emoji-size-jumbo-emoji);
+    width: var(--custom-emoji-size-jumbo-emoji)
+}
+.emojiContainer_lTEMT6 {
+    display: inline-block
+}
+
+.emojiContainerClickable_lTEMT6 {
+    cursor: pointer
+}
+
+.emojiJumbo_lTEMT6 {
+    vertical-align: middle
 }
