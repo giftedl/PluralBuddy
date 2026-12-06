@@ -1,17 +1,15 @@
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createRootRoute, HeadContent, RouterProvider, Scripts } from "@tanstack/react-router";
+import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
-import { ChevronDown, Container, LogIn, Settings, SwatchBook, UserGroup } from "lucide-react";
 import { ThemeProvider } from "next-themes";
 import { AppTopbar } from "#/components/top-bar.tsx";
-import { Button } from "#/components/ui/button";
-import { Discord } from "#/components/ui/discord";
-import { Separator } from "#/components/ui/separator";
-import { useAuth } from "#/hooks/use-auth";
 import appCss from "../styles.css?url";
 import { AuthenticationProvider } from "#/logic/auth-ctx";
 import { SidebarProvider } from "#/components/sidebar";
+import "discord-mana-ui/blocks.css"
+import "discord-mana-ui/tokens.css"
+import "discord-mana-ui/styles.css"
 
 export const Route = createRootRoute({
   head: () => ({
