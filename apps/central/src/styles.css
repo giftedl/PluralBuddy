@@ -193,50 +193,74 @@
 /* Discord Mana UI - Markdown */
 
 .wrapper_NDaLCQ {
-    background: var(--mention-background);
-    border-radius: 3px;
-    color: var(--mention-foreground);
-    font-weight: var(--font-weight-medium);
-    padding: 0 2px;
-    unicode-bidi: plaintext
+  background: var(--mention-background);
+  border-radius: 3px;
+  color: var(--mention-foreground);
+  font-weight: var(--font-weight-medium);
+  padding: 0 2px;
+  unicode-bidi: plaintext;
 }
 
 .theme-dark.low-contrast .wrapper_NDaLCQ {
-    background: var(--brand-05a);
-    color: var(--brand-300)
+  background: var(--brand-05a);
+  color: var(--brand-300);
 }
 
 .interactive {
-    cursor: pointer;
-    transition: background-color 50ms ease-out, color 50ms ease-out
+  cursor: pointer;
+  transition:
+    background-color 50ms ease-out,
+    color 50ms ease-out;
 }
 
 .interactive:hover {
-    background-color: var(--brand-500);
-    color: var(--white)
+  background-color: var(--brand-500);
+  color: var(--white);
 }
 
 .emoji {
-    height: var(--custom-emoji-size-emoji);
-    -o-object-fit: contain;
-    object-fit: contain;
-    vertical-align: bottom;
-    width: var(--custom-emoji-size-emoji)
+  height: var(--custom-emoji-size-emoji);
+  -o-object-fit: contain;
+  object-fit: contain;
+  vertical-align: bottom;
+  width: var(--custom-emoji-size-emoji);
 }
 
 .emoji.jumboable {
-    height: var(--custom-emoji-size-jumbo-emoji);
-    min-height: var(--custom-emoji-size-jumbo-emoji);
-    width: var(--custom-emoji-size-jumbo-emoji)
+  height: var(--custom-emoji-size-jumbo-emoji);
+  min-height: var(--custom-emoji-size-jumbo-emoji);
+  width: var(--custom-emoji-size-jumbo-emoji);
 }
 .emojiContainer_lTEMT6 {
-    display: inline-block
+  display: inline-block;
 }
 
 .emojiContainerClickable_lTEMT6 {
-    cursor: pointer
+  cursor: pointer;
 }
 
 .emojiJumbo_lTEMT6 {
-    vertical-align: middle
+  vertical-align: middle;
+}
+
+.channelMention {
+  white-space: nowrap;
+}
+
+.channelMention * {
+  display: inline;
+}
+
+.system-banner-background {
+  background:
+    linear-gradient(var(--system-color, var(--muted)), transparent),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='grain' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 4.8 0 0 0 -1.958' result='grain'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23grain)' opacity='0.26'/%3E%3C/svg%3E");
+  background-size: 50px;
+  background-blend-mode: soft-light;
+}
+
+.dark .system-banner-background {
+  background:
+    linear-gradient(var(--system-color, var(--muted)) 1%, transparent),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='grain' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 4.8 0 0 0 -1.958' result='grain'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23grain)' opacity='0.26'/%3E%3C/svg%3E");
 }

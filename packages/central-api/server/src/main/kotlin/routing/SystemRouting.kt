@@ -13,6 +13,7 @@ import io.ktor.client.engine.cio.*
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.client.request.bearerAuth
 import io.ktor.client.request.get
+import io.ktor.client.statement.bodyAsText
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headers
 import io.ktor.serialization.kotlinx.json.json
@@ -42,10 +43,10 @@ suspend fun Application.systemRouting() {
                     }.requireOkay()
                 }
 
-                val system = userSystemResponse!!.body<GetSystemResponse>().data ?:
+                val body = userSystemResponse!!.body<GetSystemResponse>()
+                val system = body.data ?:
                     return@get call.respondError(SystemNotFoundError());
 
-                println(system)
                 call.respond(system)
             }
         }

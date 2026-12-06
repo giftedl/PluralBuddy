@@ -21,7 +21,7 @@ const DialogOverlay = React.forwardRef<
   <DialogPrimitive.Overlay ref={ref} asChild {...props}>
     <motion.div
       className={cn(
-        "fixed bg-[#ffffff]/50 dark:bg-black/50 inset-0 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+        "fixed inset-0 bg-[#ffffff]/50 backdrop-blur-sm data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 dark:bg-black/50",
         className,
       )}
       initial={{ opacity: 0 }}
@@ -37,63 +37,70 @@ const DialogAction = (props: ButtonProps) => {
   return <Button {...props} className="mt-2 w-full" size="lg" rounding="xl" />;
 };
 
-const DialogContent = React.forwardRef<
-  React.ElementRef<typeof DialogPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
->(({ className, children, ...props }, ref) => (
-  <DialogPortal>
-    <DialogOverlay />
-    <motion.div
-      style={{
-        position: "fixed",
-        top: "50%",
-        left: "50%",
-        width: "100%",
-        maxWidth: "32rem",
-        transformOrigin: "center center",
-      }}
-      initial={{ scale: 0.95, opacity: 0, x: "-50%", y: "-50%" }}
-      animate={{ scale: 1, opacity: 1, x: "-50%", y: "-50%" }}
-      transition={{
-        type: "spring",
-        stiffness: 200,
-        damping: 20,
-        duration: 0.3,
-      }}
-    >
-      <DialogPrimitive.Content
-        ref={ref}
-        {...props}
-        className={cn(
-          "top-[50%] left-[50%] max-h-[85vh] translate-x-[-50%] translate-y-[-50%] focus:outline-none",
-          "w-full border border-slate-200 border-b-slate-300",
-          "dark:border-zinc-900 dark:border-t-zinc-800 dark:border-b-zinc-900",
-          "rounded-2xl max-w-lg box-border mx-auto overscroll-contain shadow-lg overflow-auto",
-          "p-5 flex flex-col gap-2 dark:bg-zinc-950 rounded-xl",
-          "bg-white fixed z-100",
-          className,
-        )}
+function DialogContent({
+  className,
+  children,
+  showCloseButton = true,
+  ...props
+}: React.ComponentProps<typeof DialogPrimitive.Content> & {
+  showCloseButton?: boolean;
+}) {
+  return (
+    <DialogPortal>
+      <DialogOverlay />
+      <motion.div
+        style={{
+          position: "fixed",
+          top: "50%",
+          left: "50%",
+          width: "100%",
+          maxWidth: "32rem",
+          transformOrigin: "center center",
+        }}
+        initial={{ scale: 0.95, opacity: 0, x: "-50%", y: "-50%" }}
+        animate={{ scale: 1, opacity: 1, x: "-50%", y: "-50%" }}
+        transition={{
+          type: "spring",
+          stiffness: 200,
+          damping: 20,
+          duration: 0.3,
+        }}
       >
-        {children}
-        <DialogPrimitive.Close asChild>
-          <Button
-            className="absolute top-0 right-0 m-2 text-slate-600 dark:text-zinc-400 flex items-center"
-            variant="tertiary"
-            size="square-sm"
-          >
-            <X size={16} />
-          </Button>
-        </DialogPrimitive.Close>
-      </DialogPrimitive.Content>
-    </motion.div>
-  </DialogPortal>
-));
+        <DialogPrimitive.Content
+          {...props}
+          className={cn(
+            "top-[50%] left-[50%] max-h-[85vh] translate-x-[-50%] translate-y-[-50%] focus:outline-none",
+            "w-full border border-slate-200 border-b-slate-300",
+            "dark:border-zinc-900 dark:border-t-zinc-800 dark:border-b-zinc-900",
+            "mx-auto box-border max-w-lg overflow-auto overscroll-contain rounded-2xl shadow-lg",
+            "flex flex-col gap-2 rounded-xl p-5 dark:bg-zinc-950",
+            "fixed z-100 bg-white",
+            className,
+          )}
+        >
+          {children}{" "}
+          {showCloseButton && (
+            <DialogPrimitive.Close asChild>
+              <Button
+                className="absolute top-0 right-0 m-2 flex items-center text-slate-600 dark:text-zinc-400"
+                variant="tertiary"
+                size="square-sm"
+              >
+                <X size={16} />
+              </Button>
+            </DialogPrimitive.Close>
+          )}
+        </DialogPrimitive.Content>
+      </motion.div>
+    </DialogPortal>
+  );
+}
 DialogContent.displayName = DialogPrimitive.Content.displayName;
 
 const DialogHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      "flex flex-col space-y-1.5 text-center sm:text-left font-semibold text-xl max-w-full",
+      "flex max-w-full flex-col space-y-1.5 text-center text-xl font-semibold sm:text-left",
       className,
     )}
     {...props}
@@ -115,7 +122,7 @@ const DialogTitle = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Title
     ref={ref}
-    className={cn("font-semibold text-xl max-w-full", className)}
+    className={cn("max-w-full text-xl font-semibold", className)}
     {...props}
   />
 ));

@@ -1,5 +1,5 @@
 import { Menu as BMenu } from "@base-ui/react";
-import { Book, LucideLogIn, Menu, Monitor, Moon, Settings, Sun, SwatchBook } from "lucide-react";
+import { Book, LucideLogIn, Menu, Monitor, Moon, Newspaper, Settings, Sun, SwatchBook } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useTheme } from "next-themes";
 import { useState } from "react";
@@ -17,6 +17,7 @@ import {
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu-v2";
 import { ColorSchemeMenuItems } from "./menu/color-schemes";
+import { Link } from "@tanstack/react-router";
 
 export function AppTopbar() {
   const [expandedLabel, setExpandedLabel] = useState(false);
@@ -91,6 +92,13 @@ export function PluralBuddyCentralContext({ central }: { central: BMenu.Handle<u
   return (
     <DropdownMenu handle={central}>
       <DropdownMenuContent>
+        <Link to="/">
+
+          <DropdownMenuItem className="flex items-center gap-1.5">
+            <Newspaper className="size-4 stroke-muted-foreground" />
+            Home
+          </DropdownMenuItem>
+        </Link>
         <a href="https://pluralbuddy.app">
           <DropdownMenuItem className="flex items-center gap-1.5">
             <div className="bg-[#3490FF] size-4 rounded-xl" />
