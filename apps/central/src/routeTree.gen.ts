@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as RequiresAuthRouteImport } from './routes/_requiresAuth'
 import { Route as RequiresAuthIndexRouteImport } from './routes/_requiresAuth/index'
 import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
+import { Route as ProfileSSystemIdRouteImport } from './routes/profile/s/$systemId'
 
 const RequiresAuthRoute = RequiresAuthRouteImport.update({
   id: '/_requiresAuth',
@@ -27,32 +28,46 @@ const AuthCallbackRoute = AuthCallbackRouteImport.update({
   path: '/auth/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProfileSSystemIdRoute = ProfileSSystemIdRouteImport.update({
+  id: '/profile/s/$systemId',
+  path: '/profile/s/$systemId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof RequiresAuthIndexRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/profile/s/$systemId': typeof ProfileSSystemIdRoute
 }
 export interface FileRoutesByTo {
   '/auth/callback': typeof AuthCallbackRoute
   '/': typeof RequiresAuthIndexRoute
+  '/profile/s/$systemId': typeof ProfileSSystemIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_requiresAuth': typeof RequiresAuthRouteWithChildren
   '/auth/callback': typeof AuthCallbackRoute
   '/_requiresAuth/': typeof RequiresAuthIndexRoute
+  '/profile/s/$systemId': typeof ProfileSSystemIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth/callback'
+  fullPaths: '/' | '/auth/callback' | '/profile/s/$systemId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/auth/callback' | '/'
-  id: '__root__' | '/_requiresAuth' | '/auth/callback' | '/_requiresAuth/'
+  to: '/auth/callback' | '/' | '/profile/s/$systemId'
+  id:
+    | '__root__'
+    | '/_requiresAuth'
+    | '/auth/callback'
+    | '/_requiresAuth/'
+    | '/profile/s/$systemId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   RequiresAuthRoute: typeof RequiresAuthRouteWithChildren
   AuthCallbackRoute: typeof AuthCallbackRoute
+  ProfileSSystemIdRoute: typeof ProfileSSystemIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -78,6 +93,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/profile/s/$systemId': {
+      id: '/profile/s/$systemId'
+      path: '/profile/s/$systemId'
+      fullPath: '/profile/s/$systemId'
+      preLoaderRoute: typeof ProfileSSystemIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -96,6 +118,7 @@ const RequiresAuthRouteWithChildren = RequiresAuthRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   RequiresAuthRoute: RequiresAuthRouteWithChildren,
   AuthCallbackRoute: AuthCallbackRoute,
+  ProfileSSystemIdRoute: ProfileSSystemIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

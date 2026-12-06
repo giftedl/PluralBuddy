@@ -7,9 +7,11 @@ import { AppTopbar } from "#/components/top-bar.tsx";
 import appCss from "../styles.css?url";
 import { AuthenticationProvider } from "#/logic/auth-ctx";
 import { SidebarProvider } from "#/components/sidebar";
-import "discord-mana-ui/blocks.css"
-import "discord-mana-ui/tokens.css"
-import "discord-mana-ui/styles.css"
+import "discord-mana-ui/blocks.css";
+import "discord-mana-ui/tokens.css";
+import "discord-mana-ui/styles.css";
+import { ErrorComponent } from "#/components/error";
+import { ShowUnauthenticatedDialogProvider } from "#/components/auth/client-sided-auth-dialog";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -33,6 +35,7 @@ export const Route = createRootRoute({
     ],
   }),
   shellComponent: RootDocument,
+  errorComponent: ErrorComponent,
 });
 
 export const queryClient = new QueryClient();
@@ -50,7 +53,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             <AuthenticationProvider>
               <AppTopbar />
               <SidebarProvider>
-                {children}
+                <ShowUnauthenticatedDialogProvider>{children}</ShowUnauthenticatedDialogProvider>
               </SidebarProvider>
             </AuthenticationProvider>
           </QueryClientProvider>
