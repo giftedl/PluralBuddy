@@ -20,7 +20,7 @@ export const Route = createFileRoute("/_requiresAuth/")({ component: App });
 
 function App() {
   const { profile } = useAuth();
-  const system = useSystem();
+  const {system} = useSystem();
   const [expandedDescription, setExpandedDescription] = useState<string | null>(null);
 
   const toggleExpandedDesc = (id: string) => {

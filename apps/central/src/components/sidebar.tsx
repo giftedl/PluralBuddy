@@ -12,14 +12,14 @@ import { useSystem } from "#/hooks/use-system";
 import { Link } from "@tanstack/react-router";
 
 export function SidebarProvider({ children }: { children: ReactNode }) {
-  const system = useSystem({ cacheOk: true, systemId: "@me" });
+  const {system} = useSystem({ cacheOk: true, systemId: "@me" });
 
   return (
     <main className="flex h-screen w-full overflow-hidden pt-[57px] pl-8 max-sm:pr-8">
       <div className="flex w-full max-w-[300px] flex-col gap-2 border-r pt-7 pr-6 max-sm:hidden">
         <SignedIn>
           {(profile) => (
-            <Link to="/profile/s/$systemId" params={{ systemId: "me" }}>
+            <Link to="/" >
               <Button
                 variant="tertiary"
                 rounding="xl"

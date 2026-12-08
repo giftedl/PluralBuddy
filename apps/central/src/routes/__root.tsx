@@ -10,8 +10,11 @@ import { SidebarProvider } from "#/components/sidebar";
 import "discord-mana-ui/blocks.css";
 import "discord-mana-ui/tokens.css";
 import "discord-mana-ui/styles.css";
+import { NuqsAdapter } from "nuqs/adapters/tanstack-router";
 import { ErrorComponent } from "#/components/error";
 import { ShowUnauthenticatedDialogProvider } from "#/components/auth/client-sided-auth-dialog";
+import { IsolateNuqsProvider } from "#/components/client-side-isolate-nuqs";
+import { SystemContextProvider } from "#/hooks/use-system";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -52,9 +55,16 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           <QueryClientProvider client={queryClient}>
             <AuthenticationProvider>
               <AppTopbar />
-              <SidebarProvider>
-                <ShowUnauthenticatedDialogProvider>{children}</ShowUnauthenticatedDialogProvider>
-              </SidebarProvider>
+
+              <IsolateNuqsProvider>
+                <SidebarProvider>
+                  <SystemContextProvider>
+                    <ShowUnauthenticatedDialogProvider>
+                      {children}
+                    </ShowUnauthenticatedDialogProvider>
+                  </SystemContextProvider>
+                </SidebarProvider>
+              </IsolateNuqsProvider>
             </AuthenticationProvider>
           </QueryClientProvider>
           <TanStackDevtools

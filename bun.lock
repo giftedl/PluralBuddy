@@ -35,6 +35,7 @@
         "@tanstack/react-router": "latest",
         "@tanstack/react-router-devtools": "latest",
         "@tanstack/react-start": "latest",
+        "@types/lodash": "^4.17.28",
         "@types/mdast": "^4.0.4",
         "class-variance-authority": "^0.7.1",
         "cn": "^0.4.0",
@@ -42,12 +43,14 @@
         "dexie": "^4.4.7",
         "dexie-react-hooks": "^4.4.0",
         "discord-mana-ui": "^0.6.4",
+        "lodash": "^4.18.1",
         "lucide-react": "^1.88.0",
         "mdast-util-find-and-replace": "^3.0.5",
         "motion": "^14.14.0",
         "motion-studio": "^2.2.0",
         "next-themes": "^0.4.6",
         "nitro": "3.0.260610-beta",
+        "nuqs": "^2.10.3",
         "plurography": "^0.6.0",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
@@ -3919,6 +3922,8 @@
     "bun-types/undici-types": ["undici-types@8.14.1", "", {}, "sha512-yzyRonQ9qjBl2nyeY0t5/7K6j54Liqfi7zPRCn+GH1a+sIAUG+PMatjpIeKyZKgphmKmvtl5nX7xa3J6RJMqgQ=="],
 
     "central/@biomejs/biome": ["@biomejs/biome@2.4.5", "", { "optionalDependencies": { "@biomejs/cli-darwin-arm64": "2.4.5", "@biomejs/cli-darwin-x64": "2.4.5", "@biomejs/cli-linux-arm64": "2.4.5", "@biomejs/cli-linux-arm64-musl": "2.4.5", "@biomejs/cli-linux-x64": "2.4.5", "@biomejs/cli-linux-x64-musl": "2.4.5", "@biomejs/cli-win32-arm64": "2.4.5", "@biomejs/cli-win32-x64": "2.4.5" }, "bin": { "biome": "bin/biome" } }, "sha512-OWNCyMS0Q011R6YifXNOg6qsOg64IVc7XX6SqGsrGszPbkVCoaO7Sr/lISFnXZ9hjQhDewwZ40789QmrG0GYgQ=="],
+
+    "central/@types/lodash": ["@types/lodash@4.17.28", "", {}, "sha512-2iP9dTMtHQOGZq086o7CyIVz5h3hCS7xqG1dZg3hfbxqcB5/ZaFD+vOp9ebR8YlbCQr84OQjBiv/qgITjHSrYA=="],
 
     "central/typescript": ["typescript@6.0.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw=="],
 
