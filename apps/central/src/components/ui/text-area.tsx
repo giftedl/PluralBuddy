@@ -3,7 +3,7 @@
 import type React from "react";
 import { useRef } from "react";
 import { Label } from "./label"; // Adjust the import path as necessary
-import { generateID } from "../../lib/form-helper";
+import { generateID } from "@/logic/form-helper";
 
 export type Size = "sm" | "md" | "lg";
 

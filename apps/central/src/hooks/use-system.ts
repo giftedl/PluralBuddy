@@ -1,11 +1,36 @@
 import { PSystemObject, type PSystem } from "plurography";
-import { useEffect, useState } from "react";
+import {
+  createContext,
+  createElement,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
 import { useDexie } from "./use-dexie";
 import { useQuery } from "@tanstack/react-query";
-import { getSystemData, UnauthenticatedError } from "#/logic/api";
+import { editSystemData, getSystemData, UnauthenticatedError } from "#/logic/api";
 import { useLiveQuery } from "dexie-react-hooks";
 import { KtAdjustedSystem } from "#/types/system";
 import { useUnauthenticatedDialogCtx } from "#/components/auth/client-sided-auth-dialog";
+import pkg from "lodash";
+const { throttle } = pkg;
+
+/**
+ * For an explanation, staleness only matters where the system _is_ itself, because you cannot update any other
+ * system besides the one logged in.
+ */
+
+export const StaleSystemContext = createContext<{
+  stale: boolean;
+  setStale: (newStale: boolean) => void;
+}>({ stale: false, setStale: () => {} });
+
+export function SystemContextProvider({ children }: { children: ReactNode }) {
+  const [stale, setStale] = useState(false);
+
+  return createElement(StaleSystemContext.Provider, { children, value: { stale, setStale } });
+}
 
 export function useSystem(
   {
@@ -19,6 +44,13 @@ export function useSystem(
     systemId: "@me",
   },
 ) {
+  // Wait atleast 5 seconds before mutating a system upstream to avoid request spam.
+  const mutateSystem = throttle(
+    (systemData: Partial<PSystem>) => editSystemData({ systemId, data: systemData }),
+    5000, { 'leading': true }
+  );
+  const systemStalenessCtx = useContext(StaleSystemContext);
+
   const { systems } = useDexie();
   const systemStored = useLiveQuery(() => systems.get(systemId));
   const { setUnauthenticatedDialogState } = useUnauthenticatedDialogCtx();
@@ -30,9 +62,8 @@ export function useSystem(
     });
 
     useEffect(() => {
-      if (failureReason instanceof UnauthenticatedError)
-        setUnauthenticatedDialogState(true)
-    }, [failureReason])
+      if (failureReason instanceof UnauthenticatedError) setUnauthenticatedDialogState(true);
+    }, [failureReason]);
 
     useEffect(() => {
       if (system !== undefined)
@@ -44,8 +75,21 @@ export function useSystem(
         });
     }, [system]);
 
-    return (system ?? systemStored) ? KtAdjustedSystem.parse(system ?? systemStored) : undefined;
+    return {
+      system:
+        ((systemStalenessCtx.stale ? undefined : system) ?? systemStored)
+          ? KtAdjustedSystem.parse((systemStalenessCtx.stale ? undefined : system) ?? systemStored)
+          : undefined,
+      modify: (newSystemData: Partial<PSystem>) => {
+        if (systemId !== "@me") throw new Error("You cannot modify a system that isn't your own.");
+
+        systemStalenessCtx.setStale(true);
+        systems.update(systemId, newSystemData);
+
+        mutateSystem(newSystemData)?.then(() => systemStalenessCtx.setStale(false));
+      },
+    };
   }
 
-  return systemStored ? KtAdjustedSystem.parse(systemStored) : undefined
+  return { system: systemStored ? KtAdjustedSystem.parse(systemStored) : undefined, modify: () => {} };
 }
