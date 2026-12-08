@@ -1,7 +1,7 @@
 /**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
 
 import { DiscordSnowflake } from "@sapphire/snowflake";
-import { assetStringGeneration } from "plurography";
+import { assetStringGeneration, maxAlterCount } from "plurography";
 import { ModalCommand, type ModalContext } from "seyfert";
 import { MessageFlags } from "seyfert/lib/types";
 import z from "zod";
@@ -54,10 +54,10 @@ export default class CreateNewAlterForm extends ModalCommand {
 			});
 		}
 
-		if (user.system.alterIds.length >= 2000) {
+		if (user.system.alterIds.length >= maxAlterCount) {
 			return await ctx.write({
-				components: new AlertView(await ctx.userTranslations()).errorView(
-					"TOO_MANY_ALTERS",
+				components: new AlertView(await ctx.userTranslations()).errorViewCustom(
+					(await ctx.userTranslations()).TOO_MANY_ALTERS.replace("{{ maxAlterCount }}", maxAlterCount.toString())
 				),
 				flags: MessageFlags.Ephemeral + MessageFlags.IsComponentsV2,
 			});
