@@ -286,7 +286,7 @@ PluralBuddy usa un sistema de **nombre de usuario/nombre para mostrar**.
 	WAITING_INDEXING:
 		"PluralBuddy está intentando procesar tu sistema. **Esto puede tomar un tiempo.**\n-# **Estado actual:** {{ percentage }} indexado.",
 	TOO_MANY_ALTERS:
-		"Hay demasiados alters en tu sistema de PluralBuddy (2000 alters). Por favor, contacta con soporte si crees que esto es un error.",
+		"Hay demasiados alters en tu sistema de PluralBuddy ({{ maxAlterCount }} alters). Por favor, contacta con soporte si crees que esto es un error.",
 	TOO_MANY_TAGS:
 		"Hay demasiadas etiquetas en tu sistema de PluralBuddy (500 etiquetas). Por favor, contacta con soporte si crees que esto es un error.",
 	SEARCH_FORM_TITLE: "Buscando recursos",

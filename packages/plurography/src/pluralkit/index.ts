@@ -7,6 +7,7 @@ import z from "zod";
 import { PluralKitMember } from "./member";
 import { PluralKitGroup } from "./group";
 import { PrivacyLevel } from "./privacy";
+import { maxAlterCount } from "@/pluralbuddy/system";
 
 export { PrivacyLevel } from "./privacy";
 
@@ -65,7 +66,7 @@ export const PluralKitSystem = z.object({
     config: PluralKitConfiguration,
 
     accounts: z.number().array(),
-    members: PluralKitMember.array().max(2000),
+    members: PluralKitMember.array().max(maxAlterCount),
     groups: PluralKitGroup.array().max(250),
 
     switches: z.array(z.object({

@@ -1,6 +1,7 @@
 import { DiscordSnowflake } from "@sapphire/snowflake";
 import {
 	ImportNotation,
+	maxAlterCount,
 	type PAlter,
 	PAlterObject,
 	type PTag,
@@ -108,7 +109,7 @@ export async function add(
 				}) satisfies PAlter,
 		);
 
-	if (newAlters.length + input.existing.alters.length >= 2000)
+	if (newAlters.length + input.existing.alters.length >= maxAlterCount)
 		throw new Error("Too many alters");
 
 	const newTags = input.import.tags

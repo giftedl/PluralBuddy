@@ -4,6 +4,7 @@ import { DiscordSnowflake } from "@sapphire/snowflake";
 import {
 	AlterProtectionFlags,
 	assetStringGeneration,
+	maxAlterCount,
 	type PTag,
 } from "plurography";
 import {
@@ -139,10 +140,10 @@ export default class CreateAlterCommand extends SubCommand {
 			assignableTag = await query;
 		}
 
-		if (user.system.alterIds.length >= 2000) {
+		if (user.system.alterIds.length >= maxAlterCount) {
 			return await ctx.editResponse({
-				components: new AlertView(await ctx.userTranslations()).errorView(
-					"TOO_MANY_ALTERS",
+				components: new AlertView(await ctx.userTranslations()).errorViewCustom(
+					(await ctx.userTranslations()).TOO_MANY_ALTERS.replace("{{ maxAlterCount }}", maxAlterCount.toString())
 				),
 				flags: MessageFlags.Ephemeral + MessageFlags.IsComponentsV2,
 			});

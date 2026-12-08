@@ -303,7 +303,7 @@ PluralBuddy uses a **username/display name** system.
 	WAITING_INDEXING:
 		"PluralBuddy is currently trying to process your system. **This may take a while.**\n-# **Current Status:** {{ percentage }} indexed.",
 	TOO_MANY_ALTERS:
-		"There are too many alters in your PluralBuddy system (2000 alters). Please contact PluralBuddy Support if you believe that is incorrect.",
+		"There are too many alters in your PluralBuddy system ({{ maxAlterCount }} alters). Please contact PluralBuddy Support if you believe that is incorrect.",
 	TOO_MANY_TAGS:
 		"There are too many tags in your PluralBuddy system (500 tags).Please contact PluralBuddy Support if you believe that is incorrect. ",
 

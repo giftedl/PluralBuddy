@@ -15,6 +15,7 @@ import {
 } from "seyfert/lib/types";
 import { InteractionIdentifier } from "@/lib/interaction-ids";
 import { AlertView } from "@/views/alert";
+import { maxAlterCount } from "plurography/dist/pluralbuddy/system";
 
 export default class CreateNewAlterBtn extends ComponentCommand {
 	componentType = "Button" as const;
@@ -37,7 +38,7 @@ export default class CreateNewAlterBtn extends ComponentCommand {
 			});
 		}
 
-		if (user.system.alterIds.length >= 2000) {
+		if (user.system.alterIds.length >= maxAlterCount) {
 			return await ctx.write({
 				components: new AlertView(await ctx.userTranslations()).errorView(
 					"TOO_MANY_ALTERS",

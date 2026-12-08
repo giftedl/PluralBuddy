@@ -6,6 +6,7 @@ import {
 	type PImportTranscript,
 	type POperation,
 	type PUser,
+	maxAlterCount,
 	possibleConverters,
 	SystemFlags,
 } from "plurography";
@@ -1281,12 +1282,12 @@ export class SystemSettingsView extends TranslatedView {
 				existingCounts.alters +
 				existingTranscript.alters.add.length -
 				existingTranscript.tags.remove.length >
-				2000,
+				maxAlterCount,
 
 			nonDestructiveTags:
 				existingCounts.tags + existingTranscript.tags.add.length > 1000,
 			nonDestructiveAlters:
-				existingCounts.alters + existingTranscript.alters.add.length > 2000,
+				existingCounts.alters + existingTranscript.alters.add.length > maxAlterCount,
 		};
 		const anyPossiblyTooMuch =
 			possiblyTooMuch.destructiveAlters ||
