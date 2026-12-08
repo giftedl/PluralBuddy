@@ -3,7 +3,7 @@
 import z from "zod";
 import { PAutoProxyObj } from "./auto-proxy";
 
-export const maxAlterCount = 2000;
+export const maxAlterCount = 5000;
 
 const publicDescription = `This is a bitwise operation-based number which determines the protection flags that are public. By default, everything on PluralBuddy is private.
 

@@ -1098,4 +1098,6 @@ You are attempting to edit a message with the 📝 emoji. Please enter the conte
 	PT_CREATE_NEW: "Create New Proxy Tag",
 	PT_DELETE: "Delete Proxy Tag",
 	PT_LIMIT: "-# You can create up to 6 proxy tags.",
+
+	ALTER_COUNT_WARNING: "Creating more than 3,000 alters may lead to longer loading and proxy times. We will not stop you, but please be mindful of that."
 };
