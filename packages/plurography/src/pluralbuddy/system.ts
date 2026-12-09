@@ -72,7 +72,7 @@ export const PSystemObject = z
 					"1444187699924963350": "string",
 				},
 			}),
-		systemDescription: z.string().max(4000).optional(),
+		systemDescription: z.string().max(4000).optional().nullable(),
 		systemAvatar: z.string().optional().nullable(),
 		systemBanner: z.string().optional().nullable(),
 		systemPronouns: z.string().optional().nullable(),
