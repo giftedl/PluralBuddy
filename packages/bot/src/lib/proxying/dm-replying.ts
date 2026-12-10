@@ -58,7 +58,7 @@ export async function handleDMReply(message: Message) {
               .setCustomId(InteractionIdentifier.Nudge.ToggleServerReplies.create("true")),
 			new Button()
 			.setStyle(ButtonStyle.Link)
-			.setLabel("Jump to message")
+			.setLabel(`Jump to ${(await message.guild())?.name}`)
 			.setURL(`https://discord.com/${message.guildId}/${message.channelId}/${message.id}`),
 			new Button()
 			.setStyle(ButtonStyle.Link)
