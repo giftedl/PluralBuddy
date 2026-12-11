@@ -5,6 +5,12 @@ import { MongoClient, ObjectId } from "mongodb";
 import { waitUntil } from "@vercel/functions";
 import { PIntegrationFront } from "plurography";
 
+export const IntegrationMetadata = z.object({
+  aaid: z.string().optional(),
+  openWithAlterReplacement: z.string().optional(),
+  openWithTagReplacement: z.string().optional()
+})
+
 const parkedIds = [
   "status",
   "alter",
