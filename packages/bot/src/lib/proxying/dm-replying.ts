@@ -59,11 +59,11 @@ export async function handleDMReply(message: Message) {
 			new Button()
 			.setStyle(ButtonStyle.Link)
 			.setLabel(`Jump to ${(await message.guild())?.name}`)
-			.setURL(`https://discord.com/${message.guildId}/${message.channelId}/${message.id}`),
+			.setURL(`https://discord.com/channels/${message.guildId}/${message.channelId}/${message.id}`),
 			new Button()
 			.setStyle(ButtonStyle.Link)
 			.setLabel("Jump to reply")
-			.setURL(`https://discord.com/${message.guildId}/${message.channelId}/${messageObj.messageId}`),
+			.setURL(`https://discord.com/channels/${message.guildId}/${message.channelId}/${messageObj.messageId}`),
           ),
         ],
         allowed_mentions: { parse: [] },
