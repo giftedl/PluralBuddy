@@ -1,8 +1,21 @@
 /**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
-import { Declare, Options, type CommandContext, SubCommand, createBooleanOption } from "seyfert";
-import { ApplicationIntegrationType, MessageFlags } from "seyfert/lib/types";
+import {
+  Declare,
+  Options,
+  type CommandContext,
+  SubCommand,
+  createBooleanOption,
+  SelectMenu,
+  StringSelectMenu,
+  ActionRow,
+  StringSelectOption,
+  Button,
+} from "seyfert";
+import { ApplicationIntegrationType, ButtonStyle, MessageFlags } from "seyfert/lib/types";
 import { SystemView } from "@/views/system";
 import { AlertView } from "@/views/alert";
+import { getOpenInActions } from "@/lib/applications/get-open-in-actions";
+import { InteractionIdentifier } from "@/lib/interaction-ids";
 
 const options = {
   public: createBooleanOption({
@@ -42,6 +55,12 @@ export default class SystemInfoCommand extends SubCommand {
       );
     }
 
+    const contextMenuActions = await getOpenInActions({ userId: ctx.author.id, type: "system" });
+
+    setTimeout(() => {
+      contextMenuActions.forEach((app) => app.cleanUp());
+    }, 1000);
+
     return ctx.ephemeral(
       {
         components: [
@@ -51,6 +70,39 @@ export default class SystemInfoCommand extends SubCommand {
             user.system.associatedUserId !== ctx.author.id,
           ),
           ...new SystemView(await ctx.userTranslations()).systemConfigureButton(user.system),
+          new ActionRow().setComponents(
+            contextMenuActions.length <= 3
+              ? await Promise.all(
+                  contextMenuActions.map(async (v) =>
+                    new Button()
+                      .setStyle(ButtonStyle.Link)
+                      .setLabel(
+                        (await ctx.userTranslations()).OPEN_IN_BTN.replace(
+                          "{{ name }}",
+                          v.name ?? "",
+                        ),
+                      )
+                      .setEmoji(v.icon ?? "")
+                      .setURL(v.url.replaceAll("%i", ctx.author.id)),
+                  ),
+                )
+              : [
+                  new StringSelectMenu()
+                    .setCustomId(InteractionIdentifier.Systems.OpenWith.create())
+                    .setOptions(
+                      await Promise.all(
+                        contextMenuActions.map(async (v) => {
+                          const opt = new StringSelectOption()
+                            .setLabel(v.name ?? "?")
+                            .setDescription((await ctx.userTranslations()).SYSTEM_OPEN_IN)
+                            .setValue(`${v.name}/${v.url.replaceAll("%i", ctx.author.id)}`);
+                          if (v.icon) return opt.setEmoji(v.icon);
+                          return opt;
+                        }),
+                      ),
+                    ),
+                ],
+          ),
         ],
         flags:
           MessageFlags.IsComponentsV2 + (ctx.options.public !== true ? MessageFlags.Ephemeral : 0),
