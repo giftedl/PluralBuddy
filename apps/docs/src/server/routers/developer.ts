@@ -20,6 +20,7 @@ export const IntegrationMetadata = z.object({
     .optional(),
   openWithAlterReplacement: z.url().max(500).optional(),
   openWithTagReplacement: z.url().max(500).optional(),
+  openWithSystemReplacement: z.url().max(500).optional(),
 });
 
 const parkedIds = [
