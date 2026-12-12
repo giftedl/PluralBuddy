@@ -820,5 +820,8 @@ Estás intentando editar un mensaje marcado con el emoji 📝. Por favor, introd
   EDIT_MESSAGE_BTN: "Editar mensaje",
   PT_CREATE_NEW: "Crear nueva etiqueta de proxy",
   PT_DELETE: "Eliminar etiqueta de proxy",
-  PT_LIMIT: "-# Puedes crear hasta 6 etiquetas proxy."
+  PT_LIMIT: "-# Puedes crear hasta 6 etiquetas proxy.",
+  SYSTEM_OPEN_IN: "Click to open the system here.",
+  OPEN_IN_TEXT: "Click below to open with {{ name }}.",
+  OPEN_IN_BTN: "Open with {{ name }}"
 };
