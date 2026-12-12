@@ -290,7 +290,7 @@ PluralBuddy usa un sistema de **nombre de usuario/nombre para mostrar**.
 -# Developed all major parts of PluralBuddy
 
 **Art made by @planettitan**
--# Created Tsumino, the mascot of PluralBuddy
+-# Created Tsukino, the mascot of PluralBuddy
 
 **OSS Contributions** - [PluralBuddy is Apache 2.0 licensed](https://github.com/giftedl/PluralBuddy/blob/main/LICENSE)
 -# Bot: [@LTappleseed](https://github.com/LTappleseed) (@causticdisco), [@Cosmic-Foxes](https://github.com/Cosmic-Foxes) (@cosmic.rainbow.)
