@@ -80,7 +80,7 @@ export async function runStatusCommand(
 										new TextDisplay().setContent(
 											translations.AP_SYNTAX.replace(
 												"{{ aiap }}",
-												(await getOAuthConsents(ctx.author.id))
+												(await getOAuthConsents(ctx.author.id, true))
 													.map((v) => v.metadata?.aaid)
 													.join("|"),
 											),
@@ -113,7 +113,7 @@ export async function runStatusCommand(
 										new TextDisplay().setContent(
 											translations.AP_SYNTAX.replace(
 												"{{ aiap }}",
-												(await getOAuthConsents(ctx.author.id))
+												(await getOAuthConsents(ctx.author.id, true))
 													.map((v) => v.metadata?.aaid)
 													.join("|"),
 											),
@@ -213,7 +213,7 @@ export async function runStatusCommand(
 								new TextDisplay().setContent(
 									translations.AP_SYNTAX.replace(
 										"{{ aiap }}",
-										(await getOAuthConsents(ctx.author.id))
+										(await getOAuthConsents(ctx.author.id, true))
 											.map((v) => v.metadata?.aaid)
 											.join("|"),
 									),

@@ -23,6 +23,8 @@ export const IntegrationMetadata = z.object({
   openWithSystemReplacement: z.url().max(500).optional(),
 });
 
+export type IntegrationMetadataType = z.infer<typeof IntegrationMetadata>;
+
 const parkedIds = [
   "status",
   "alter",
