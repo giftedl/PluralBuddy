@@ -810,5 +810,8 @@ You are attempting to edit a message with the 📝 emoji. Please enter the conte
   EDIT_MESSAGE_BTN: "Edit Message",
   PT_CREATE_NEW: "Create New Proxy Tag",
   PT_DELETE: "Delete Proxy Tag",
-  PT_LIMIT: "-# You can create up to 6 proxy tags."
+  PT_LIMIT: "-# You can create up to 6 proxy tags.",
+  SYSTEM_OPEN_IN: "Click to open the system here.",
+  OPEN_IN_TEXT: "Click below to open with {{ name }}.",
+  OPEN_IN_BTN: "Open with {{ name }}"
 };
