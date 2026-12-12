@@ -65,46 +65,4 @@ export const DeveloperRouter = router({
 
       return { success: true };
     }),
-
-  // updateAIAPID: baseProcedure
-  //   .input(
-  //     z.object({
-  //       newId: z
-  //         .string()
-  //         .min(1)
-  //         .max(40)
-  //         .refine((id) => !parkedIds.includes(id as (typeof parkedIds)[0]), {
-  //           message: "ID cannot be a native auto-proxy command.",
-  //         })
-  //         .refine((id) => !id.includes(" "), {
-  //           message: "Cannot contain spaces.",
-  //         }),
-  //       integrationId: z.string(),
-  //     }),
-  //   )
-  //   .mutation(async ({ ctx, input }) => {
-  //     const session = ctx.session;
-
-  //     if (!session) throw new Error("Session error.");
-
-  //     const clients = ctx.webDatabase.collection("oauthClient");
-  //     const db = ctx.botDatabase;
-  //     const fronts = db.collection<PIntegrationFront>("fronts");
-  //     const existing = await clients.findOne({ "metadata.aaid": input.newId });
-
-  //     if (existing) throw new Error("Already taken.");
-
-  //     const modified = await clients.updateOne(
-  //       {
-  //         $and: [{ userId: new ObjectId(session.user.id) }, { clientId: input.integrationId }],
-  //       },
-  //       { $set: { "metadata.aaid": input.newId } },
-  //     );
-
-  //     if (modified.modifiedCount !== 1) throw new Error("Failed to find OAuth client");
-
-  //     await fronts.updateMany({ clientId: input.integrationId }, { $set: { aiapId: input.newId } });
-
-  //     return { success: true };
-  //   }),
 });

@@ -52,9 +52,9 @@ const formSchema = z.object({
 export function AIAPCard({ integrationId, existingId }: { integrationId: string, existingId: string }) {
     const trpcClient = useTRPCClient();
     const submitMutation = useMutation({
-        mutationFn: async (id: string) => trpcClient.developers.updateAIAPID.mutate({
-            newId: id,
-            integrationId
+        mutationFn: async (id: string) => trpcClient.developers.updateApplicationMetadata.mutate({
+            data: { aaid: id, },
+            id: integrationId
         })
     })
 	const form = useForm({
