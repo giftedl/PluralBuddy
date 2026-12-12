@@ -20,7 +20,7 @@ export const customOptions = {
 		description: "Integration used as auto-proxy mode.",
 		required: true,
 		autocomplete: async (ctx) => {
-			const oauthConsents = await getOAuthConsents(ctx.user.id);
+			const oauthConsents = await getOAuthConsents(ctx.user.id, true);
 			const focus = ctx.getInput();
 
 			return ctx.respond(
@@ -77,7 +77,7 @@ export async function runCustomProviderCommand(
 
 	const { provider } = ctx.options;
 	const translations = await ctx.userTranslations();
-	const oauthConsents = await getOAuthConsents(ctx.author.id);
+	const oauthConsents = await getOAuthConsents(ctx.author.id, true);
 	const providerApp = oauthConsents.find((v) => v.clientId === provider);
 
 	if (

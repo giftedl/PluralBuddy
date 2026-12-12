@@ -89,7 +89,7 @@ export default class AutoProxyCommand extends Command {
 						...new AlertView(translations).errorViewCustom(
 							translations.AP_ALTER_INVALID_SYNTAX.replace(
 								"{{ aiap }}",
-								(await getOAuthConsents(ctx.author.id))
+								(await getOAuthConsents(ctx.author.id, true))
 									.map((v) => v.metadata?.aaid)
 									.join("|"),
 							),
@@ -116,7 +116,7 @@ export default class AutoProxyCommand extends Command {
 					$or: [{ username: firstAlter }, { alterId: Number(firstAlter) }],
 					systemId: ctx.author.id,
 				}));
-		const oauthConsents = await getOAuthConsents(ctx.author.id);
+		const oauthConsents = await getOAuthConsents(ctx.author.id, true);
 		if (
 			oauthConsents.some((c) => c.metadata?.aaid === (args.split(" ")[0] ?? ""))
 		) {
@@ -147,7 +147,7 @@ export default class AutoProxyCommand extends Command {
 				...new AlertView(translations).errorViewCustom(
 					translations.AP_INVALID_SYNTAX.replace(
 						"{{ aiap }}",
-						(await getOAuthConsents(ctx.author.id))
+						(await getOAuthConsents(ctx.author.id, true))
 							.map((v) => v.metadata?.aaid)
 							.join("|"),
 					).replace("{{ mode }}", args.split(" ")[0] ?? ""),

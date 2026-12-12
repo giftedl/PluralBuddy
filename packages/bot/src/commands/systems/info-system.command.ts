@@ -1,8 +1,21 @@
 /**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
-import { Declare, Options, type CommandContext, SubCommand, createBooleanOption } from "seyfert";
-import { ApplicationIntegrationType, MessageFlags } from "seyfert/lib/types";
+import {
+  Declare,
+  Options,
+  type CommandContext,
+  SubCommand,
+  createBooleanOption,
+  SelectMenu,
+  StringSelectMenu,
+  ActionRow,
+  StringSelectOption,
+  Button,
+} from "seyfert";
+import { ApplicationIntegrationType, ButtonStyle, MessageFlags } from "seyfert/lib/types";
 import { SystemView } from "@/views/system";
 import { AlertView } from "@/views/alert";
+import { getOpenInActions, getOpenInComponents } from "@/lib/applications/get-open-in-actions";
+import { InteractionIdentifier } from "@/lib/interaction-ids";
 
 const options = {
   public: createBooleanOption({
@@ -51,6 +64,11 @@ export default class SystemInfoCommand extends SubCommand {
             user.system.associatedUserId !== ctx.author.id,
           ),
           ...new SystemView(await ctx.userTranslations()).systemConfigureButton(user.system),
+          ...(await getOpenInComponents({
+            userId: ctx.author.id,
+            type: "system",
+            translations: await ctx.userTranslations(),
+          })),
         ],
         flags:
           MessageFlags.IsComponentsV2 + (ctx.options.public !== true ? MessageFlags.Ephemeral : 0),

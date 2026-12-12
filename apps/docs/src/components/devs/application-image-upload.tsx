@@ -23,8 +23,9 @@ export function ApplicationImageUpload({ application }: { application: OAuthClie
             client_id: application.client_id,
             update: { logo_uri: "" },
           });
+        } else {
+          setLogoUrl(i.id);
         }
-        else setLogoUrl(i.id)
       }}
       adapter={{
         ...adapter,

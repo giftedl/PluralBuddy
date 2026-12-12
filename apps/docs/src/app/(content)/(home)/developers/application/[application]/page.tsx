@@ -51,6 +51,7 @@ import { AvatarUpload } from "@/components/avatar-upload";
 import { ApplicationImageUpload } from "@/components/devs/application-image-upload";
 import { ApplicationNameChanger } from "@/components/devs/application-name-change";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { OpenInOAuth } from "@/components/devs/open-in";
 
 export const metadata: Metadata = {
   title: "Developer Application | PluralBuddy",
@@ -185,6 +186,8 @@ export default async function ApplicationPage({
       {/** Whoops :3 Probably should have put this provider in the layout, oh well. */}
       <TRPCReactProvider>
         <AIAPCard integrationId={app.client_id} existingId={(app.aaid as string) ?? ""} />
+
+        <OpenInOAuth integrationId={app.client_id} existing={app} />
       </TRPCReactProvider>
     </main>
   );
