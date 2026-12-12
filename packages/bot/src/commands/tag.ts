@@ -1,5 +1,6 @@
 /**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
 
+import { getOpenInComponents } from "@/lib/applications/get-open-in-actions";
 import { tagCollection } from "@/mongodb";
 import { AlertView } from "@/views/alert";
 import { AlterView } from "@/views/alters";
@@ -109,6 +110,13 @@ export default class TagCommand extends Command {
           ...(tag.systemId === ctx.author.id
             ? new TagView(await ctx.userTranslations()).tagConfigureButton(tag)
             : []),
+          ...(await getOpenInComponents({
+            userId: ctx.author.id,
+            type: "tags",
+            translations: await ctx.userTranslations(),
+            tagId: tag.tagId.toString(),
+            integrationField: tag.fields,
+          })),
         ],
         flags:
           MessageFlags.IsComponentsV2 + (ctx.options.public !== true ? MessageFlags.Ephemeral : 0),
