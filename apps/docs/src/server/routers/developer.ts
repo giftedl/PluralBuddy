@@ -18,8 +18,8 @@ export const IntegrationMetadata = z.object({
       message: "Cannot contain spaces.",
     })
     .optional(),
-  openWithAlterReplacement: z.string().max(500).optional(),
-  openWithTagReplacement: z.string().max(500).optional(),
+  openWithAlterReplacement: z.url().max(500).optional(),
+  openWithTagReplacement: z.url().max(500).optional(),
 });
 
 const parkedIds = [
