@@ -1,9 +1,9 @@
 {
   "title": "Authentication",
   "pages": [
-    "oauth2/token/post",
     "oauth2/revoke/post",
     "oauth2/authorize/get",
+    "oauth2/token/post",
     "oauth2/introspect/post",
     "device/code/post"
   ],
