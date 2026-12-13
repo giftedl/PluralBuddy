@@ -23,6 +23,11 @@ export const GET = createOAuthFunction<
 				type: "max-too-high",
 				friendly: "At most, you can only get 250 alters.",
 			});
+		if (skipAlters > 2000)
+			return ctx.error({
+				type: "skip-too-high",
+				friendly: "You cannot skip over 2000 alters because that is the maximum amount of alters."
+			})
 
 		const applicationsList = await ctx.alterCollection
 			.find({ systemId: ctx.auth.accountId })

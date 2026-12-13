@@ -244,6 +244,7 @@ export const InteractionIdentifier = {
 		},
 	},
 	Systems: {
+		OpenWith: createStatic("systems/open-in"),
 		Syncing: {
 			ApplyTranscript: createFromAdditionalArg(
 				"systems/syncing/apply-transcript",

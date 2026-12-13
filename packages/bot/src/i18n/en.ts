@@ -397,6 +397,9 @@ PluralBuddy uses a **username/display name** system.
 **Programmed w/ :heart_hands: by @giftedly**
 -# Developed all major parts of PluralBuddy
 
+**Art made by @planettitan**
+-# Created Tsukino, the mascot of PluralBuddy
+
 **OSS Contributions** - [PluralBuddy is Apache 2.0 licensed](https://github.com/giftedl/PluralBuddy/blob/main/LICENSE)
 -# Bot: [@LTappleseed](https://github.com/LTappleseed) (@causticdisco), [@Cosmic-Foxes](https://github.com/Cosmic-Foxes) (@cosmic.rainbow.)
 -# Docs: [@Cosmic-Foxes](https://github.com/Cosmic-Foxes) (@cosmic.rainbow.), [@Stjernesys](https://github.com/Stjernesys) (@thatskymaridelrosynthia)
@@ -1101,5 +1104,8 @@ You are attempting to edit a message with the 📝 emoji. Please enter the conte
 	PT_LIMIT: "-# You can create up to 6 proxy tags.",
 
 	ALTER_COUNT_WARNING: "Creating more than 3,000 alters may lead to longer loading and proxy times (**{{ maxAlterCount }} is the maximum**). We will not stop you, but please be mindful of that.",
-	WARNING_RESPONSE: "Okay!"
+	WARNING_RESPONSE: "Okay!",
+	SYSTEM_OPEN_IN: "Click to open the system here.",
+	OPEN_IN_TEXT: "Click below to open with {{ name }}.",
+	OPEN_IN_BTN: "Open with {{ name }}",
 };

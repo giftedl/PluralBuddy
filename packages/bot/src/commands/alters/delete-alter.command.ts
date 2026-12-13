@@ -14,7 +14,7 @@ import {
   Declare,
   Options,
 } from "seyfert";
-import { ButtonStyle, MessageFlags } from "seyfert/lib/types";
+import { ApplicationIntegrationType, ButtonStyle, MessageFlags } from "seyfert/lib/types";
 
 const options = {
   "alter-name": createStringOption({
@@ -32,7 +32,11 @@ const options = {
   name: "delete",
   description: "Remove an alter",
   aliases: ["remove", "r"],
-  contexts: ["BotDM", "Guild"],
+  contexts: ["BotDM", "Guild", "PrivateChannel"],
+  integrationTypes: [
+    ApplicationIntegrationType.GuildInstall,
+    ApplicationIntegrationType.UserInstall,
+  ],
 })
 @Options(options)
 export default class DeleteAlterCommand extends SubCommand {

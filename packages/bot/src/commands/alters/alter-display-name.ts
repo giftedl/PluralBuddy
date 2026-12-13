@@ -10,7 +10,7 @@ import {
 	SubCommand,
 	TextDisplay,
 } from "seyfert";
-import { MessageFlags } from "seyfert/lib/types";
+import { ApplicationIntegrationType, MessageFlags } from "seyfert/lib/types";
 import { autocompleteAlters } from "@/lib/autocomplete-alters";
 import { writeBack } from "@/lib/pk-sync-engine";
 import { alterCollection } from "@/mongodb";
@@ -37,7 +37,11 @@ const options = {
 	name: "display-name",
 	description: "Edit the display name of an alter",
 	aliases: ["dn"],
-	contexts: ["BotDM", "Guild"],
+  contexts: ["BotDM", "Guild", "PrivateChannel"],
+  integrationTypes: [
+    ApplicationIntegrationType.GuildInstall,
+    ApplicationIntegrationType.UserInstall,
+  ],
 })
 @Options(options)
 export default class EditAlterDisplayNameCommand extends SubCommand {

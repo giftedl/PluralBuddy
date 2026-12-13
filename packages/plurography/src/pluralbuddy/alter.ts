@@ -94,7 +94,8 @@ export const PAlterObject = z
 		fields: z
 			.record(z.string().max(20), z.string().max(150))
 			.optional()
-			.default({}),
+			.default({})
+			.meta({ description: "To use integration fields, set a field in this map to the current integration ID equal to the integration field you want set for this alter."}),
 	})
 	.meta({ id: "PAlter" });
 
