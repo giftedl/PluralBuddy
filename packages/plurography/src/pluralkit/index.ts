@@ -7,7 +7,7 @@ import z from "zod";
 import { PluralKitMember } from "./member";
 import { PluralKitGroup } from "./group";
 import { PrivacyLevel } from "./privacy";
-import { maxAlterCount } from "@/pluralbuddy/system";
+import { maxAlterCount } from "../pluralbuddy/system";
 
 export { PrivacyLevel } from "./privacy";
 
