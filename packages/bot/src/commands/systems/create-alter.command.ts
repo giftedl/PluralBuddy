@@ -1,8 +1,10 @@
 /**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
 
 import { DiscordSnowflake } from "@sapphire/snowflake";
-import { AlterProtectionFlags, assetStringGeneration, type PTag } from "plurography";
+import { AlterProtectionFlags, assetStringGeneration, maxAlterCount, warnAlterCount, type PTag } from "plurography";
 import {
+  ActionRow,
+  Button,
   type CommandContext,
   Container,
   createBooleanOption,
@@ -16,7 +18,7 @@ import {
   SubCommand,
   TextDisplay,
 } from "seyfert";
-import { ApplicationIntegrationType, MessageFlags, Spacing } from "seyfert/lib/types";
+import { ApplicationIntegrationType, ButtonStyle, MessageFlags, Spacing } from "seyfert/lib/types";
 import { Shortcut } from "yunaforseyfert";
 import z from "zod";
 import { getSpecificAutoProxy, getWiderAutoProxy } from "@/lib/autoproxy-util";
@@ -25,10 +27,11 @@ import { getSystemFeatures } from "@/lib/get-system-flags";
 import { writeBack } from "@/lib/pk-sync-engine";
 import { getMaxAlterPublicValue } from "@/lib/privacy-bitmask";
 import { w } from "@/webhooks";
-import { alterCollection, tagCollection, userCollection } from "@/mongodb";
+import { alterCollection, mainDb, mongoClient, tagCollection, userCollection } from "@/mongodb";
 import { PAlterObject } from "@/types/alter";
 import { getUserById, writeUserById } from "@/types/user";
 import { AlertView } from "@/views/alert";
+import { InteractionIdentifier } from "@/lib/interaction-ids";
 
 const options = {
   username: createStringOption({
@@ -125,9 +128,15 @@ export default class CreateAlterCommand extends SubCommand {
       assignableTag = await query;
     }
 
-    if (user.system.alterIds.length >= 2000) {
+
+    if (user.system.alterIds.length >= maxAlterCount) {
       return await ctx.editResponse({
-        components: new AlertView(await ctx.userTranslations()).errorView("TOO_MANY_ALTERS"),
+        components: new AlertView(await ctx.userTranslations()).errorViewCustom(
+          (await ctx.userTranslations()).TOO_MANY_ALTERS.replace(
+            "{{ maxAlterCount }}",
+            maxAlterCount.toString(),
+          ),
+        ),
         flags: MessageFlags.Ephemeral + MessageFlags.IsComponentsV2,
       });
     }
@@ -153,6 +162,7 @@ export default class CreateAlterCommand extends SubCommand {
       tagIds: assignableTag !== null ? [assignableTag.tagId] : [],
     });
 
+
     if (alter.error) {
       return await ctx.editResponse({
         components: [
@@ -163,6 +173,28 @@ export default class CreateAlterCommand extends SubCommand {
 ${z.prettifyError(alter.error)}
 \`\`\`                        `),
         ],
+      });
+    }
+    if (user.system.alterIds.length === warnAlterCount) {
+      const tempAlters = mainDb.collection("alter-cap/warning-alters")
+      const { insertedId } = await tempAlters.insertOne({alter, assignableTag, now, displayName, username, assign, pronouns, desc});
+
+      return await ctx.editResponse({
+        components: [
+          ...new AlertView(await ctx.userTranslations()).questionViewCustom(
+            (await ctx.userTranslations()).ALTER_COUNT_WARNING.replace(
+              "{{ maxAlterCount }}",
+              maxAlterCount.toString(),
+            ),
+          ),
+          new ActionRow().setComponents(
+            new Button()
+              .setCustomId(InteractionIdentifier.Systems.Configuration.ForceCreateNewAlter.create(insertedId.toString()))
+              .setStyle(ButtonStyle.Primary)
+              .setLabel((await ctx.userTranslations()).WARNING_RESPONSE),
+          ),
+        ],
+        flags: MessageFlags.Ephemeral + MessageFlags.IsComponentsV2,
       });
     }
 
@@ -285,6 +317,6 @@ ${z.prettifyError(alter.error)}
   }
 }
 
-function not_empty(string: string) {
+export function not_empty(string: string) {
   return string.trim().length === 0 ? " -- " : string;
 }

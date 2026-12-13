@@ -263,6 +263,7 @@ export const InteractionIdentifier = {
 			PluralKit: createStatic("systems/external-export/pluralkit"),
 		},
 		Configuration: {
+			ForceCreateNewAlter: createFromAdditionalArg("systems/config/force-new-alter"),
 			TerminologyTab: {
 				Index: createStatic("systems/config/terminology/index"),
 				EditNormalTerms: createStatic(
