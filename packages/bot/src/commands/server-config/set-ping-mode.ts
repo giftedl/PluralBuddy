@@ -1,7 +1,7 @@
 import { InteractionIdentifier } from "@/lib/interaction-ids";
 import { guildCollection } from "@/mongodb";
 import { ServerConfigView } from "@/views/server-cfg";
-import { Command, Declare, Middlewares, type CommandContext, OptionsBuilder } from "seyfert";
+import { Command, createStringOption, Declare, Middlewares, Options, type CommandContext } from "seyfert";
 import { MessageFlags } from "seyfert/lib/types";
 import z from "zod";
 
@@ -13,8 +13,7 @@ const pingModeSchema = z.enum([
 ]);
 
 const options = {
-    mode: OptionsBuilder.string({
-        name: "mode",
+    mode: createStringOption({
         description: "The ping mode to set for the server",
         required: true,
         choices: [
