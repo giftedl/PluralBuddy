@@ -247,7 +247,7 @@ export const clientRoutes = app
           ).setColor(parseInt(emoji.majorityColor?.slice(1) ?? "FFFFFF", 16)),
         ],
         flags: MessageFlags.IsComponentsV2
-      });
+      }).catch(() => {});
 
       await emoji.cleanUp();
       return await json({ message: "done." })
