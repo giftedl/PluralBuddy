@@ -1,4 +1,5 @@
 import { authenticateOAuth, userlessOAuth } from "@/lib/oauth";
+import clientPromise from "@/server/db";
 import { waitUntil } from "@vercel/functions";
 import { MongoClient } from "mongodb";
 import { NextRequest } from "next/server";
@@ -13,8 +14,7 @@ export async function GET(
 	const oauthResponse = await userlessOAuth(request, []);
 
 	if ("response" in oauthResponse) return oauthResponse.response;
-	const client = new MongoClient(process.env.MONGO ?? "");
-	await client.connect();
+	const client = await clientPromise;
 
 	const db = client.db(
 		`pluralbuddy${process.env.ENV === "canary" ? "-canary" : ""}`,
@@ -24,7 +24,6 @@ export async function GET(
 
 	if (!message) return Response.json({ message: null });
 
-	waitUntil(client.close());
 	return Response.json({
 		message: {
 			...message,

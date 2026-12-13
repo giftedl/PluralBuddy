@@ -1,7 +1,7 @@
 /**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
 
 import { type CommandContext, Declare, SubCommand } from "seyfert";
-import { MessageFlags } from "seyfert/lib/types";
+import { ApplicationIntegrationType, MessageFlags } from "seyfert/lib/types";
 import { getSystemFeatures } from "@/lib/get-system-flags";
 import { AlertView } from "@/views/alert";
 import { SystemSettingsView } from "@/views/system-settings";
@@ -10,7 +10,11 @@ import { SystemSettingsView } from "@/views/system-settings";
 	name: "terminology",
 	description: "Configure the system's terminology",
 	aliases: ["terms"],
-	contexts: ["BotDM", "Guild"],
+	  contexts: ["BotDM", "Guild", "PrivateChannel"],
+	  integrationTypes: [
+		ApplicationIntegrationType.GuildInstall,
+		ApplicationIntegrationType.UserInstall,
+	  ],
 })
 export default class SystemConfigCommand extends SubCommand {
 	override async run(ctx: CommandContext) {

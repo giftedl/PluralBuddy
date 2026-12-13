@@ -1,4 +1,4 @@
-import { oauthProvider } from "@better-auth/oauth-provider";
+import { oauthDeviceAuthorization, oauthProvider } from "@better-auth/oauth-provider";
 import { dash } from "@better-auth/infra";
 import { DiscordSnowflake } from "@sapphire/snowflake";
 import { betterAuth } from "better-auth";
@@ -6,8 +6,11 @@ import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { jwt } from "better-auth/plugins"
 import { RESTGetAPICurrentUserResult } from "discord-api-types/v10"
 import { MongoClient } from "mongodb";
+import { deviceAuthorization } from "better-auth/plugins"; 
+import { openAPI } from "better-auth/plugins"
+import clientPromise from "@/server/db";
 
-const client = new MongoClient(process.env.MONGO ?? "");
+const client = await clientPromise;
 
 export const auth = betterAuth({
 	database: mongodbAdapter(client.db(`${process.env.ENV}-pluralbuddy-app`)),
@@ -36,6 +39,9 @@ export const auth = betterAuth({
 	plugins: [
 		jwt(),
 		dash(),
+		oauthDeviceAuthorization({ 
+			verificationUri: "/auth/device", 
+		}),
 		oauthProvider({
 			enforcePerClientResources: false,
 			customAccessTokenClaims: ({user}) => {

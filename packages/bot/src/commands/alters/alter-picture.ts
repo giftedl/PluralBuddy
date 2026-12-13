@@ -13,7 +13,7 @@ import {
 	Options,
 	SubCommand,
 } from "seyfert";
-import { MessageFlags } from "seyfert/lib/types";
+import { ApplicationIntegrationType, MessageFlags } from "seyfert/lib/types";
 import { FileTooBigException } from "@/lib/file-too-big";
 import { writeBack } from "@/lib/pk-sync-engine";
 import {
@@ -61,7 +61,11 @@ const options = {
 	name: "avatar",
 	description: "Set an alter's avatar.",
 	aliases: ["pfp", "pic"],
-	contexts: ["BotDM", "Guild"],
+  contexts: ["BotDM", "Guild", "PrivateChannel"],
+  integrationTypes: [
+    ApplicationIntegrationType.GuildInstall,
+    ApplicationIntegrationType.UserInstall,
+  ],
 })
 @Options(options)
 export default class EditAlterPictureCommand extends SubCommand {

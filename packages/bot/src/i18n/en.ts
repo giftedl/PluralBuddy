@@ -303,7 +303,7 @@ PluralBuddy uses a **username/display name** system.
 	WAITING_INDEXING:
 		"PluralBuddy is currently trying to process your system. **This may take a while.**\n-# **Current Status:** {{ percentage }} indexed.",
 	TOO_MANY_ALTERS:
-		"There are too many alters in your PluralBuddy system (2000 alters). Please contact PluralBuddy Support if you believe that is incorrect.",
+		"There are too many alters in your PluralBuddy system ({{ maxAlterCount }} alters). Please contact PluralBuddy Support if you believe that is incorrect.",
 	TOO_MANY_TAGS:
 		"There are too many tags in your PluralBuddy system (500 tags).Please contact PluralBuddy Support if you believe that is incorrect. ",
 
@@ -396,6 +396,9 @@ PluralBuddy uses a **username/display name** system.
 -# **CREDITS**
 **Programmed w/ :heart_hands: by @giftedly**
 -# Developed all major parts of PluralBuddy
+
+**Art made by @planettitan**
+-# Created Tsukino, the mascot of PluralBuddy
 
 **OSS Contributions** - [PluralBuddy is Apache 2.0 licensed](https://github.com/giftedl/PluralBuddy/blob/main/LICENSE)
 -# Bot: [@LTappleseed](https://github.com/LTappleseed) (@causticdisco), [@Cosmic-Foxes](https://github.com/Cosmic-Foxes) (@cosmic.rainbow.)
@@ -739,6 +742,7 @@ Please download the JSON file sent to you and use the button to upload the attac
 > You can log messages proxied by PluralBuddy to provide insight on users sending messages. You can have one channel that you are using for proxy logging.`,
 	SRV_CFG_LOGS_DESC: `> This guild's current logging channel is: {{ logChannel }}`,
 	SRV_CFG_LOGS_UNSET: "_Unset_",
+	WARNING_EXPIRED: "This warning expired.",
 	SRV_CFG_LOGS_BTN: "Set Logging Channel",
 	SRV_CFG_PROXY_DELAY: "Set Proxy Delay",
 	SRV_CFG_PROXY_DELAY_DESC: `**Proxy Delay**
@@ -1098,4 +1102,11 @@ You are attempting to edit a message with the 📝 emoji. Please enter the conte
 	PT_CREATE_NEW: "Create New Proxy Tag",
 	PT_DELETE: "Delete Proxy Tag",
 	PT_LIMIT: "-# You can create up to 6 proxy tags.",
+
+	ALTER_COUNT_WARNING: "Creating more than 3,000 alters may lead to longer loading and proxy times (**{{ maxAlterCount }} is the maximum**). We will not stop you, but please be mindful of that.",
+	WARNING_INITIATION: "-# This warning was initiated via the API from {{ emoji }} {{ application_name }}.",
+	WARNING_RESPONSE: "Okay!",
+	SYSTEM_OPEN_IN: "Click to open the system here.",
+	OPEN_IN_TEXT: "Click below to open with {{ name }}.",
+	OPEN_IN_BTN: "Open with {{ name }}",
 };

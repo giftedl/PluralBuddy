@@ -4,11 +4,12 @@ import { requestToResourceInput, verifyAccessTokenRequest } from "better-auth/oa
 import { MongoClient, ObjectId } from "mongodb";
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "./auth";
+import clientPromise from "@/server/db";
 
 export async function authenticateOAuth(
 	request: NextRequest,
 	requiredScopes: string[],
-	mongoClient?: MongoClient
+	mongoClient: MongoClient
 ): Promise<
 	| { response: NextResponse }
 	| { mongo: MongoClient; accountId: string; clientId: string | null; scopes: string[]; }
@@ -106,11 +107,6 @@ export async function authenticateOAuth(
 		};
 	}
 
-	const client = mongoClient ?? new MongoClient(process.env.MONGO ?? "");
-
-	if (!mongoClient)
-		await client.connect();
-
 	if (!token) {
 		return {
 			response: NextResponse.json(
@@ -121,13 +117,19 @@ export async function authenticateOAuth(
 			),
 		};
 	}
-	const discordAccountId = await client
+
+    const result = await mongoClient.db().command({ ping: 1 }).catch(async (v) => {
+      console.warn(v);
+      await mongoClient.connect();
+    });
+	console.log('v', result)
+	const discordAccountId = await mongoClient
 		.db(`${process.env.ENV}-pluralbuddy-app`)
 		.collection("account")
 		.findOne({ userId: new ObjectId(token.sub) });
 
 	return {
-		mongo: client,
+		mongo: mongoClient,
 		accountId: discordAccountId?.accountId,
 		clientId: (token.client_id as string) ?? token.azp ?? null,
 		scopes
@@ -162,7 +164,6 @@ export async function userlessOAuth(
       		typ: "at+jwt",
       		requiredClaims: ["azp"],
 		},
-		jwksUrl: `${process.env.BETTER_AUTH_URL}/api/auth/jwks`,
 		requiredScopes,
 	}).catch((e) => {
 		if (e?.body?.code === "INVALID_SCOPE_SYSTEMREAD")
