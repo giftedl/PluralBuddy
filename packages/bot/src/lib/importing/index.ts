@@ -1,14 +1,14 @@
-import { PAlterObject, PTagObject } from "plurography";
+import { maxAlterCount, PAlterObject, PTagObject } from "plurography";
 import z from "zod";
 
 export const ImportEntry = z.object({
-	alters: PAlterObject.array().max(2000),
+	alters: PAlterObject.array().max(maxAlterCount),
 	tags: PTagObject.array().max(500),
 	userId: z.string(),
 });
 
 export const ImportOutput = z.object({
-	alters: PAlterObject.array().max(2000),
+	alters: PAlterObject.array().max(maxAlterCount),
 	tags: PTagObject.array().max(500),
 	userId: z.string(),
 

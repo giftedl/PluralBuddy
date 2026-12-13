@@ -1,9 +1,16 @@
-import z from "zod";
-import { ImportEntry, ImportOutput } from ".";
-import { ImportNotation, type PAlter, type PTag } from "plurography";
 import { DiscordSnowflake } from "@sapphire/snowflake";
+import {
+	ImportNotation,
+	maxAlterCount,
+	type PAlter,
+	PAlterObject,
+	type PTag,
+} from "plurography";
+import z from "zod";
 import { alterCollection, tagCollection, userCollection } from "@/mongodb";
 import { createRandomId } from "../random-id";
+import { ImportEntry, ImportOutput } from ".";
+import { airgap, airgapOne } from "../airgap-database";
 
 const PluralBuddyImportEntry = z.object({
 	existing: ImportEntry,
@@ -36,7 +43,7 @@ export async function replace(
 
 	for (const replacedAlter of newAlters) {
 		await alterCollection.replaceOne(
-			{ alterId: replacedAlter.alterId },
+			{ $and: [{ alterId: replacedAlter.alterId }, { systemId: input.existing.userId }] },
 			replacedAlter,
 		);
 	}
@@ -62,7 +69,10 @@ export async function replace(
 		);
 
 	for (const replacedTag of newTags) {
-		await tagCollection.replaceOne({ tagId: replacedTag.tagId }, replacedTag);
+		await tagCollection.replaceOne(
+			{ $and: [{ tagId: replacedTag.tagId }, { systemId: input.existing.userId }]},
+			airgapOne(input.existing.userId, replacedTag),
+		);
 	}
 
 	return ImportOutput.parse({
@@ -87,7 +97,7 @@ export async function add(
 		)
 		.map(
 			(v, i) =>
-				({
+				PAlterObject.parse({
 					...v,
 					systemId: input.existing.userId,
 					lastMessageTimestamp: null,
@@ -99,7 +109,7 @@ export async function add(
 				}) satisfies PAlter,
 		);
 
-	if (newAlters.length + input.existing.alters.length >= 2000)
+	if (newAlters.length + input.existing.alters.length >= maxAlterCount)
 		throw new Error("Too many alters");
 
 	const newTags = input.import.tags
@@ -128,16 +138,24 @@ export async function add(
 	if (newTags.length + input.existing.tags.length >= 1000)
 		throw new Error("Too many tags");
 
-	for (const replacedAlter of newAlters) {
-		await alterCollection.replaceOne(
-			{ alterId: replacedAlter.alterId },
-			replacedAlter,
-		);
-	}
+	console.log(newAlters.length);
 
-	for (const replacedTag of newTags) {
-		await tagCollection.replaceOne({ tagId: replacedTag.tagId }, replacedTag);
-	}
+	if (newAlters.length > 0)
+		await alterCollection.insertMany(airgap(input.existing.userId, newAlters));
+	if (newTags.length > 0)
+		await tagCollection.insertMany(airgap(input.existing.userId, newTags));
+
+	await userCollection.updateOne(
+		{
+			userId: input.existing.userId,
+		},
+		{
+			$push: {
+				"system.alterIds": { $each: newAlters.map((c) => c.alterId) },
+				"system.tagIds": { $each: newTags.map((c) => c.tagId) },
+			},
+		},
+	);
 
 	return ImportOutput.parse({
 		alters: newAlters,
@@ -178,7 +196,12 @@ export async function deleteM(
 	);
 
 	await alterCollection.deleteMany({
-		alterId: { $in: pendingDeletedAlters.map((v) => v.alterId) },
+		$and: [
+			{
+				alterId: { $in: pendingDeletedAlters.map((v) => v.alterId) },
+			},
+			{ systemId: input.existing.userId }
+		],
 	});
 
 	const pendingDeletedTags = input.existing.tags.filter((v) =>
@@ -186,7 +209,14 @@ export async function deleteM(
 	);
 
 	await tagCollection.deleteMany({
-		tagId: { $in: pendingDeletedTags.map((v) => v.tagId) },
+		$and: [
+			{
+				tagId: { $in: pendingDeletedTags.map((v) => v.tagId) },
+			},
+			{
+				systemId: input.existing.userId,
+			},
+		],
 	});
 	await userCollection.updateOne(
 		{

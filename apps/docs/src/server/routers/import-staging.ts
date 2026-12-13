@@ -9,7 +9,7 @@ import {
 } from "plurography";
 import z from "zod";
 import { auth } from "@/lib/auth";
-import { getDiscordIdBySessionId } from "@/lib/discord-id";
+
 import { api } from "@/lib/rpc";
 import { baseProcedure } from "../init";
 import { router } from "../trpc";
@@ -76,9 +76,7 @@ export const ImportStagingRouter = router({
 
 			if (!session) throw new Error("Session error.");
 
-			const mongo = new MongoClient(process.env.MONGO ?? "");
-			const staging = await mongo
-				.db(`${process.env.ENV}-pluralbuddy-app`)
+			const staging = await ctx.webDatabase
 				.collection<ImportStage>("import-staging")
 				.findOne(
 					// @ts-ignore
@@ -86,27 +84,23 @@ export const ImportStagingRouter = router({
 				);
 
 			if (
-				staging?.originatingSystemId !==
-				(await getDiscordIdBySessionId(session.user.id))
+				staging?.originatingSystemId !== ctx.discordAccountId
 			) {
 				throw new Error("Session doesn't match staging.");
 			}
 
-			await mongo
-				.db(`${process.env.ENV}-pluralbuddy-app`)
-				.collection<ImportStage>("import-staging")
-				.updateOne(
-					// @ts-ignore
-					{ "webhook.id": input.importStagingId },
-					{
-						$set: {
-							response: {
-								data: input.data,
-								dataType: input.from,
-							},
+			await ctx.webDatabase.collection<ImportStage>("import-staging").updateOne(
+				// @ts-ignore
+				{ "webhook.id": input.importStagingId },
+				{
+					$set: {
+						response: {
+							data: input.data,
+							dataType: input.from,
 						},
 					},
-				);
+				},
+			);
 
 			waitUntil(
 				api["import-staging-reminder"].$post({
@@ -123,8 +117,7 @@ export const ImportStagingRouter = router({
 
 			if (!session) throw new Error("Session error.");
 
-			const mongoClient = ctx.db;
-			const mongoDb = mongoClient.db(`${process.env.ENV}-pluralbuddy-app`);
+			const mongoDb = ctx.webDatabase
 
 			let result = (await mongoDb
 				.collection<ImportStage>("import-staging")
@@ -134,7 +127,7 @@ export const ImportStagingRouter = router({
 			}
 			if (
 				result.originatingSystemId !==
-				(await getDiscordIdBySessionId(session.user.id))
+				ctx.discordAccountId
 			) {
 				throw new Error("Unauthorized.");
 			}
@@ -147,7 +140,7 @@ export const ImportStagingRouter = router({
 				} as ImportStage;
 			}
 
-			waitUntil(mongoClient.close());
+			// waitUntil(ctx.mongoClient.close());
 
 			return result;
 		}),

@@ -1,4 +1,4 @@
-/**  * PluralBuddy Discord Bot  *  - is licensed under MIT License.  */
+/**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
 
 import { StringSelectOption } from "seyfert";
 import type { TranslationString } from "../lang";
@@ -159,7 +159,7 @@ export const tagColorSelection = (
 ) => [
 	...tagColors.map((color) =>
 		new StringSelectOption()
-			// @ts-ignore
+			// @ts-expect-error
 			.setLabel(translations[`TAG_COLOR_${color}`])
 			.setEmoji(getEmojiFromTagColor(color))
 			.setValue(

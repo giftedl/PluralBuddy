@@ -1,7 +1,7 @@
-/**  * PluralBuddy Discord Bot  *  - is licensed under MIT License.  */
+/**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
 
 import {
-	CommandContext,
+	type CommandContext,
 	createStringOption,
 	Declare,
 	IgnoreCommand,

@@ -1,4 +1,4 @@
-/**  * PluralBuddy Discord Bot  *  - is licensed under MIT License.  */
+/**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
 
 import { z } from "zod";
 
@@ -53,7 +53,7 @@ export const PAlterObject = z
 			.array(),
 		color: z
 			.string()
-			.regex(/^#[0-9A-F]{6}$/i)
+			.regex(/^#[0-9A-Fa-f]{6}$/i)
 			.nullable(),
 		description: z.string().max(1000).nullable(),
 		created: z.coerce.date(),
@@ -94,7 +94,8 @@ export const PAlterObject = z
 		fields: z
 			.record(z.string().max(20), z.string().max(150))
 			.optional()
-			.default({}),
+			.default({})
+			.meta({ description: "To use integration fields, set a field in this map to the current integration ID equal to the integration field you want set for this alter."}),
 	})
 	.meta({ id: "PAlter" });
 

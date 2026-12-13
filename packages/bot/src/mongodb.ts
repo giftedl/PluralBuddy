@@ -1,13 +1,18 @@
-/**  * PluralBuddy Discord Bot  *  - is licensed under MIT License.  */
+/**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
 
-import { type Collection, type Db, MongoClient } from "mongodb";
-import type {
-	PAlterOperation,
-	PExpressApplication,
-	PGuildError,
-	PImportTranscript,
-	PIntegrationFront,
+import { type Collection, Db, MongoClient } from "mongodb";
+import {
+	PAlterObject,
+	PSystemObject,
+	PTagObject,
+	PUserObject,
+	type PAlterOperation,
+	type PExpressApplication,
+	type PGuildError,
+	type PImportTranscript,
+	type PIntegrationFront,
 } from "plurography";
+import { generateAlterSchema, generateTagSchema, generateUserSchema, type MongoSchema } from "./lib/db/create-db-schemas";
 import { connectMongo } from "./lib/libby";
 import type { PAlter } from "./types/alter";
 import type { PAnalytics } from "./types/analytics";
@@ -31,6 +36,8 @@ export let frontsCollection: Collection<PIntegrationFront>;
 export let messagesCollection: Collection<PMessage>;
 export let applicationsCollection: Collection<PExpressApplication>;
 export let analyticsCollection: Collection<PAnalytics>;
+
+const readOnly = false;
 
 export async function setupMongoDB() {
 	mongoClient = new MongoClient(process.env.MONGO ?? "");
@@ -70,6 +77,20 @@ export async function createPeriodicExpirationDates() {
 	await alterCollection.createIndex({ username: "text" });
 }
 
+export async function setValidation() {
+	const setValidator = async (collection: string, json: MongoSchema) => 
+		await mainDb.command({
+			collMod: collection,
+			validator: { $jsonSchema: json },
+			validationLevel: "strict",
+			validationAction: "error"
+		})
+
+	await setValidator("users", generateUserSchema());
+	await setValidator("alters", generateAlterSchema());
+	await setValidator("tags", generateTagSchema());
+}
+
 export async function setupDatabases() {
 	mainDb = mongoClient.db(process.env.MONGO_DB);
 
@@ -86,5 +107,8 @@ export async function setupDatabases() {
 	frontsCollection = mainDb.collection("fronts");
 	importTranscriptCollection = mainDb.collection("import-transcripts");
 
-	await createPeriodicExpirationDates();
+	if (!readOnly) {
+		await createPeriodicExpirationDates();
+		await setValidation();
+	}
 }

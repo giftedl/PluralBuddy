@@ -1,6 +1,6 @@
-/**  * PluralBuddy Discord Bot  *  - is licensed under MIT License.  */ /**  * PluralBuddy Discord Bot  *  - is licensed under MIT License.  */
+/**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */ /**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
 
-import { PluralKitSystem, terminologyDefaults } from "plurography";
+import { PluralKitConverter, PluralKitSystem, terminologyDefaults } from "plurography";
 import {
 	ActionRow,
 	Button,
@@ -27,10 +27,11 @@ import {
 	terminologyMemoryCache,
 	writeUserById,
 } from "@/types/user";
-import { InteractionIdentifier } from "../../../../lib/interaction-ids";
-import { type PSystem, PSystemObject } from "../../../../types/system";
-import { AlertView } from "../../../../views/alert";
-import { LoadingView } from "../../../../views/loading";
+import { InteractionIdentifier } from "@/lib/interaction-ids";
+import { type PSystem, PSystemObject } from "@/types/system";
+import { AlertView } from "@/views/alert";
+import { LoadingView } from "@/views/loading";
+import { airgap } from "@/lib/airgap-database";
 
 export default class PluralBuddyImportModal extends ModalCommand {
 	override filter(ctx: ModalContext) {
@@ -239,7 +240,7 @@ export default class PluralBuddyImportModal extends ModalCommand {
 					),
 					avatarUrlMap: {},
 					fields: {
-						"@pk": member.id.substring(0, 30),
+						"@/converter/pk": member.uuid,
 					},
 					flags: 0,
 				} satisfies PAlter),
@@ -304,22 +305,20 @@ export default class PluralBuddyImportModal extends ModalCommand {
 		systemData.tagIds = parsedGroupsSafe
 			.filter((v) => v.success)
 			.map((v) => v.data.tagId);
+			
+		const newExport = new PluralKitConverter().toImport(parsed.data, ctx.author.id);
 
 		if (parsedSafe.filter((v) => v.zodData.success).length !== 0)
 			await alterCollection.insertMany(
-				parsedSafe
-					.map((v) => v.zodData)
-					.filter((v) => v.success)
-					.map((v) => v.data),
+				airgap(ctx.author.id, newExport.alters)
 			);
 		if (parsedGroupsSafe.filter((v) => v.success).length !== 0)
-			await tagCollection.insertMany(
-				parsedGroupsSafe.filter((v) => v.success).map((v) => v.data),
-			);
+			await tagCollection.insertMany(airgap(ctx.author.id, newExport.tags));
+
 
 		await writeUserById(ctx.author.id, {
 			...(await getUserById(ctx.author.id)),
-			system: systemData,
+			system: newExport.system ?? systemData,
 		});
 
 		ctx.client.logger.info("Possible PK errors (Zod): {errors}", {

@@ -1,10 +1,10 @@
-/**  * PluralBuddy Discord Bot  *  - is licensed under MIT License.  */
+/**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
 
 import {
 	ContextMenuCommand,
 	Declare,
-	MenuCommandContext,
-	MessageCommandInteraction,
+	type MenuCommandContext,
+	type MessageCommandInteraction,
 } from "seyfert";
 import { ApplicationCommandType, MessageFlags } from "seyfert/lib/types";
 import { getSimilarWebhooks } from "@/lib/proxying/util";

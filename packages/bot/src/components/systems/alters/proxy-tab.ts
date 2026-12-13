@@ -1,11 +1,11 @@
-/**  * PluralBuddy Discord Bot  *  - is licensed under MIT License.  */
+/**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
 
 import { ComponentCommand, type ComponentContext } from "seyfert";
-import { InteractionIdentifier } from "../../../lib/interaction-ids";
-import { alterCollection } from "../../../mongodb";
-import { AlertView } from "../../../views/alert";
+import { InteractionIdentifier } from "@/lib/interaction-ids";
+import { alterCollection } from "@/mongodb";
+import { AlertView } from "@/views/alert";
 import { MessageFlags } from "seyfert/lib/types";
-import { AlterView } from "../../../views/alters";
+import { AlterView } from "@/views/alters";
 
 export default class ProxyTabButton extends ComponentCommand {
 	componentType = "Button" as const;

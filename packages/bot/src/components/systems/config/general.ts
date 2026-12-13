@@ -1,11 +1,11 @@
-/**  * PluralBuddy Discord Bot  *  - is licensed under MIT License.  */
+/**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
 
 import { ComponentCommand, type ComponentContext } from "seyfert";
 import { MessageFlags } from "seyfert/lib/types";
 import { getSystemFeatures } from "@/lib/get-system-flags";
-import { InteractionIdentifier } from "../../../lib/interaction-ids";
-import { AlertView } from "../../../views/alert";
-import { SystemSettingsView } from "../../../views/system-settings";
+import { InteractionIdentifier } from "@/lib/interaction-ids";
+import { AlertView } from "@/views/alert";
+import { SystemSettingsView } from "@/views/system-settings";
 
 export default class GeneralTab extends ComponentCommand {
 	componentType = "Button" as const;

@@ -1,16 +1,17 @@
-/**  * PluralBuddy Discord Bot  *  - is licensed under MIT License.  */
+/**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
 
-import { Command, type CommandContext, Container, Declare, LocalesT, Message, TextDisplay } from "seyfert";
-import { MessageFlags } from "seyfert/lib/types";
+import { Command, type CommandContext, Container, Declare, LocalesT, type Message, TextDisplay } from "seyfert";
+import { ApplicationIntegrationType, MessageFlags } from "seyfert/lib/types";
+import { emojis } from "@/lib/emojis";
 import { mentionCommand } from "@/lib/mention-command";
 import { AlertView } from "@/views/alert";
 import { build } from "..";
-import { emojis } from "../lib/emojis";
 
 @Declare({
 	name: "about",
 	description: "PluralBuddy!",
-	contexts: ["BotDM", "Guild"],
+	contexts: ["BotDM", "Guild", "PrivateChannel"],
+	integrationTypes: [ ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall ],
 	aliases: ["info"],
 })
 export default class SystemCommand extends Command {

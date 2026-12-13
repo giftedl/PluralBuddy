@@ -6,7 +6,7 @@ import {
 import { Double, MongoClient } from "mongodb";
 import { PAlter, PExpressApplication } from "plurography";
 import z from "zod";
-import { getDiscordIdBySessionId } from "@/lib/discord-id";
+
 import { baseProcedure } from "../init";
 import { router } from "../trpc";
 
@@ -23,24 +23,18 @@ export const ExpressRouter = router({
 
 			if (!session) throw new Error("Session error.");
 
-			const client = new MongoClient(process.env.MONGO ?? "");
-			await client.connect();
-
-			const db = client.db(
-				`pluralbuddy${process.env.ENV === "canary" ? "-canary" : ""}`,
-			);
+			const db = ctx.botDatabase;
 			const applications = db.collection<PExpressApplication>("applications");
 			const alters = db.collection<PAlter>("alters");
-			const owner = await getDiscordIdBySessionId(session.user.id);
 			const applicationsList = await applications
-				.find({ owner })
+				.find({ owner: ctx.discordAccountId ?? "" })
 				.skip(input.skip ?? 0)
 				.limit(input.max ?? 0)
 				.toArray();
 			const alterList = await alters
 				.find({
 					alterId: { $in: applicationsList.map((v) => v.alterId) },
-					systemId: owner,
+					systemId: ctx.discordAccountId ?? "" ,
 				})
 				.toArray();
 
@@ -168,50 +162,49 @@ export const ExpressRouter = router({
 	// 		return {};
 	// 	}),
 
-	edit: baseProcedure
-		.input(
-			z.object({
-				alter_id: z.string(),
-				options: z.object({
-					usesContainer: z.boolean().optional().default(false),
-					profileName: z.string().optional()
-				}),
-			}),
-		)
-		.query(async ({ input, ctx }) => {
-			const session = ctx.session;
+	// edit: baseProcedure
+	// 	.input(
+	// 		z.object({
+	// 			alter_id: z.string(),
+	// 			options: z.object({
+	// 				usesContainer: z.boolean().optional().default(false),
+	// 				profileName: z.string().optional(),
+	// 			}),
+	// 		}),
+	// 	)
+	// 	.query(async ({ input, ctx }) => {
+	// 		const session = ctx.session;
 
-			if (!session) throw new Error("Session error.");
+	// 		if (!session) throw new Error("Session error.");
 
-			const client = new MongoClient(process.env.MONGO ?? "");
-			await client.connect();
+	// 		const client = new MongoClient(process.env.MONGO ?? "");
+	// 		await client.connect();
 
-			const db = client.db(
-				`pluralbuddy${process.env.ENV === "canary" ? "-canary" : ""}`,
-			);
-			const applications = db.collection<PExpressApplication>("applications");
-			const owner = await getDiscordIdBySessionId(session.user.id);
-			const application = await applications
-				.find({ owner, alterId: Number(input.alter_id) })
-				.toArray();
+	// 		const db = client.db(
+	// 			`pluralbuddy${process.env.ENV === "canary" ? "-canary" : ""}`,
+	// 		);
+	// 		const applications = db.collection<PExpressApplication>("applications");
+	// 		const owner = await getDiscordIdBySessionId(session.user.id);
+	// 		const application = await applications
+	// 			.find({ owner, alterId: Number(input.alter_id) })
+	// 			.toArray();
 
-			if (!application) throw new Error("Doesn't exist");
+	// 		if (!application) throw new Error("Doesn't exist");
 
-			if (input.options.profileName === "")
-				input.options.profileName = undefined;
+	// 		if (input.options.profileName === "")
+	// 			input.options.profileName = undefined;
 
-			await applications.updateOne(
-				{
-					owner,
-					alterId: Number(input.alter_id),
-				},
-				{
-					$set: input.options,
-				},
-			);
+	// 		await applications.updateOne(
+	// 			{
+	// 				$and: [{ owner }, { alterId: Number(input.alter_id) }],
+	// 			},
+	// 			{
+	// 				$set: input.options,
+	// 			},
+	// 		);
 
-			return { ...application, ...input.options };
-		}),
+	// 		return { ...application, ...input.options };
+	// 	}),
 });
 
 function hexToBuffer(hex: string) {

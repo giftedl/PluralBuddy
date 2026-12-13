@@ -1,4 +1,4 @@
-/**  * PluralBuddy Discord Bot  *  - is licensed under MIT License.  */
+/**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
 
 import { emojis } from "@/lib/emojis";
 import { InteractionIdentifier } from "@/lib/interaction-ids";
@@ -10,7 +10,7 @@ import {
 	Button,
 	ContextMenuCommand,
 	Declare,
-	MessageCommandInteraction,
+	type MessageCommandInteraction,
 } from "seyfert";
 import {
 	ApplicationCommandType,

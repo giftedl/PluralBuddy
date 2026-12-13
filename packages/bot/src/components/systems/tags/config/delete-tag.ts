@@ -1,4 +1,4 @@
-import { ActionRow, Button, ComponentCommand, ComponentContext } from "seyfert";
+import { ActionRow, Button, ComponentCommand, type ComponentContext } from "seyfert";
 import { ButtonStyle, MessageFlags } from "seyfert/lib/types";
 import { emojis } from "@/lib/emojis";
 import { InteractionIdentifier } from "@/lib/interaction-ids";
@@ -68,7 +68,7 @@ export default class ConfigureAlter extends ComponentCommand {
 			});
 		}
 
-		await tagCollection.deleteOne({ tagId: tag.tagId });
+		await tagCollection.deleteOne({ tagId: tag.tagId, systemId: systemId });
 		await userCollection.updateOne(
 			{ userId: ctx.author.id },
 			{ $pull: { "system.tagIds": tag.tagId } },

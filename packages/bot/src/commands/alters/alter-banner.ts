@@ -1,4 +1,4 @@
-/**  * PluralBuddy Discord Bot  *  - is licensed under MIT License.  */
+/**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
 
 import {
 	type Attachment,
@@ -12,7 +12,7 @@ import {
 	Options,
 	SubCommand,
 } from "seyfert";
-import { MessageFlags } from "seyfert/lib/types";
+import { ApplicationIntegrationType, MessageFlags } from "seyfert/lib/types";
 import { FileTooBigException } from "@/lib/file-too-big";
 import { writeBack } from "@/lib/pk-sync-engine";
 import {
@@ -21,14 +21,14 @@ import {
 	uploadAttachment,
 } from "@/object-storage";
 import { w } from "@/webhooks";
-import { autocompleteAlters } from "../../lib/autocomplete-alters";
-import { alterCollection } from "../../mongodb";
+import { autocompleteAlters } from "@/lib/autocomplete-alters";
+import { alterCollection } from "@/mongodb";
 import {
 	assetStringGeneration,
 	operationStringGeneration,
-} from "../../types/operation";
-import { AlertView } from "../../views/alert";
-import { LoadingView } from "../../views/loading";
+} from "@/types/operation";
+import { AlertView } from "@/views/alert";
+import { LoadingView } from "@/views/loading";
 
 const options = {
 	"alter-name": createStringOption({
@@ -55,7 +55,11 @@ const options = {
 	name: "banner",
 	description: "Set an alter's banner.",
 	aliases: ["b"],
-	contexts: ["BotDM", "Guild"],
+  contexts: ["BotDM", "Guild", "PrivateChannel"],
+  integrationTypes: [
+    ApplicationIntegrationType.GuildInstall,
+    ApplicationIntegrationType.UserInstall,
+  ],
 })
 @Options(options)
 export default class EditAlterPictureCommand extends SubCommand {
@@ -98,7 +102,7 @@ export default class EditAlterPictureCommand extends SubCommand {
 			});
 
 			await alterCollection.updateOne(
-				{ alterId: alter.alterId },
+				{ $and: [{ alterId: alter.alterId }, { systemId: systemId }] },
 				{ $set: { banner: null } },
 			);
 
@@ -173,7 +177,7 @@ export default class EditAlterPictureCommand extends SubCommand {
 			});
 
 		await alterCollection.updateOne(
-			{ alterId: alter.alterId },
+			{ $and: [{ alterId: alter.alterId }, { systemId: systemId }] },
 			{ $set: { banner: attachmentText } },
 		);
 
