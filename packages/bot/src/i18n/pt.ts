@@ -219,7 +219,7 @@ PluralBuddy uses a **username/display name** system.
   TAG_COLOR_rose: "rosé",
   NO_GCP_SE: "Você não pode fazer upload de anexos diretamente com recursos específicos de servidores. Você deve usar uma URL direta devido a problemas técnicos para recursos específicos de servidores.",
   WAITING_INDEXING: "PluralBuddy está tentando processar seu sistema. **Isso pode demorar um pouco.**\n-# **Status atual:** {{ percentage }} indexado.",
-  TOO_MANY_ALTERS: "Há integrantes demais no seu sistema PluralBuddy (2000 integrantes). Entre em contato com o suporte PluralBuddy se você achar que isso está incorreto.",
+  TOO_MANY_ALTERS: "Há integrantes demais no seu sistema PluralBuddy ({{ maxAlterCount }} integrantes). Entre em contato com o suporte PluralBuddy se você achar que isso está incorreto.",
   TOO_MANY_TAGS: "Há tags demais no seu sistema PluralBuddy (500 tags). Entre em contato com o suporte PluralBuddy se você achar que isso está incorreto. ",
   SEARCH_FORM_TITLE: "Procurando Recursos",
   SEARCH_QUERY: "Search Query",

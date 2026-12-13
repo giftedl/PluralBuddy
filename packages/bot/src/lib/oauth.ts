@@ -1,6 +1,18 @@
 import { ObjectId } from "mongodb";
 import { mongoClient } from "@/mongodb";
 
+export type OAuthClient = {
+    clientId: string;
+    metadata: {
+      aaid?: string | undefined;
+      openWithAlterReplacement?: string | undefined;
+      openWithTagReplacement?: string | undefined;
+      openWithSystemReplacement?: string | undefined;
+    };
+    icon?: string | undefined;
+    name: string;
+  }
+
 export const getOAuthConsents = async (userId: string, requiresScopeMatch?: boolean) => {
   const appDb = mongoClient.db(process.env.WEBSITE_DB ?? "");
   const accounts = appDb.collection<{ accountId: string; userId: ObjectId }>("account");
@@ -13,17 +25,7 @@ export const getOAuthConsents = async (userId: string, requiresScopeMatch?: bool
     userId: ObjectId;
     scopes: string | string[];
   }>("oauthConsent");
-  const clients = appDb.collection<{
-    clientId: string;
-    metadata: {
-      aaid?: string | undefined;
-      openWithAlterReplacement?: string | undefined;
-      openWithTagReplacement?: string | undefined;
-      openWithSystemReplacement?: string | undefined;
-    };
-    icon?: string | undefined;
-    name: string;
-  }>("oauthClient");
+  const clients = appDb.collection<OAuthClient>("oauthClient");
 
   const userConsents = await consents
     .find({ userId: new ObjectId(matchingAccount.userId) })

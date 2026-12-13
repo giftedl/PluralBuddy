@@ -1,10 +1,10 @@
 /**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
 
-import { Middlewares, SubCommand } from "seyfert";
+import { createBooleanOption, Middlewares, SubCommand } from "seyfert";
 import { autocompleteAlters } from "@/lib/autocomplete-alters";
 import { emojis } from "@/lib/emojis";
 import { InteractionIdentifier } from "@/lib/interaction-ids";
-import { alterCollection } from "@/mongodb";
+import { alterCollection, userCollection } from "@/mongodb";
 import { AlertView } from "@/views/alert";
 import {
   ActionRow,
@@ -22,6 +22,10 @@ const options = {
     required: true,
     autocomplete: autocompleteAlters,
   }),
+  y: createBooleanOption({
+    description: "Skip warnings.",
+    required: false,
+  }),
 };
 
 @Declare({
@@ -38,7 +42,7 @@ const options = {
 export default class DeleteAlterCommand extends SubCommand {
   override async run(ctx: CommandContext<typeof options>) {
     await ctx.deferReply(true);
-    const { "alter-name": alterName } = ctx.options;
+    const { "alter-name": alterName, y } = ctx.options;
     const systemId = ctx.author.id;
     const alter =
       ctx.contextAlter() ??
@@ -57,6 +61,36 @@ export default class DeleteAlterCommand extends SubCommand {
           components: new AlertView(await ctx.userTranslations()).errorView(
             "ERROR_ALTER_DOESNT_EXIST",
           ),
+          flags: MessageFlags.Ephemeral + MessageFlags.IsComponentsV2,
+        },
+        undefined,
+        undefined,
+        ctx,
+      );
+    }
+
+    if (y) {
+      await alterCollection.findOneAndDelete({
+        $and: [{ alterId: alter.alterId }, { systemId: systemId }],
+      });
+
+      await userCollection.updateOne(
+        { userId: ctx.author.id },
+        { $pull: { "system.alterIds": Number(alter.alterId) } },
+      );
+
+      return await ctx.ephemeral(
+        {
+          components: [
+            ...new AlertView(await ctx.userTranslations()).successView("ALTER_DELETION_FINISHED"),
+            new ActionRow().setComponents(
+              new Button()
+                .setEmoji(emojis.undo)
+                .setStyle(ButtonStyle.Secondary)
+                .setLabel((await ctx.userTranslations()).PAGINATION_PREVIOUS_PAGE)
+                .setCustomId(InteractionIdentifier.Systems.Configuration.GeneralTab.Index.create()),
+            ),
+          ],
           flags: MessageFlags.Ephemeral + MessageFlags.IsComponentsV2,
         },
         undefined,
