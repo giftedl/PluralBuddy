@@ -219,7 +219,7 @@
     },
     "packages/plurography": {
       "name": "plurography",
-      "version": "0.6.0",
+      "version": "0.6.1",
       "dependencies": {
         "@sapphire/snowflake": "^3.5.5",
         "moment-timezone": "^0.6.0",
@@ -229,8 +229,6 @@
         "@asteasolutions/zod-to-openapi": "^8.4.3",
         "@types/bun": "latest",
         "bumpp": "^10.4.1",
-      },
-      "peerDependencies": {
         "typescript": "^5",
       },
     },
@@ -241,7 +239,7 @@
         "@udohjeremiah/zod-mongo-schema": "^2.0.1",
         "mongodb": "^7.0.0",
         "ora": "^9.1.0",
-        "plurography": "../plurography",
+        "plurography": "workspace:*",
       },
       "devDependencies": {
         "@types/bun": "^1.3.13",
@@ -3431,8 +3429,6 @@
 
     "router/path-to-regexp": ["path-to-regexp@8.4.2", "", {}, "sha512-qRcuIdP69NPm4qbACK+aDogI5CBDMi1jKe0ry5rSQJz8JVLsC7jV8XpiJjGRLLol3N+R5ihGYcrPLTno6pAdBA=="],
 
-    "scripts/plurography": ["plurography@file:packages/plurography", { "dependencies": { "@sapphire/snowflake": "^3.5.5", "moment-timezone": "^0.6.0", "zod": "^4.1.12" }, "devDependencies": { "@asteasolutions/zod-to-openapi": "^8.4.3", "@types/bun": "latest", "bumpp": "^10.4.1" }, "peerDependencies": { "typescript": "^5" } }],
-
     "send/mime-types": ["mime-types@3.0.2", "", { "dependencies": { "mime-db": "^1.54.0" } }, "sha512-Lbgzdk0h4juoQ9fCKXW4by0UJqj+nOOrI9MJ1sSj4nI8aI2eo1qmvQEie4VD1glsS250n15LsWsYtCugiStS5A=="],
 
     "shadcn/commander": ["commander@14.0.3", "", {}, "sha512-H+y0Jo/T1RZ9qPP4Eh1pkcQcLRglraJaSLoyOtHxu6AapkjWVCy2Sit1QQ4x3Dng8qDlSsZEet7g5Pq06MvTgw=="],
@@ -3978,8 +3974,6 @@
     "radix-ui/@radix-ui/react-scroll-area/@radix-ui/number": ["@radix-ui/number@1.1.1", "", {}, "sha512-MkKCwxlXTgz6CFoJx3pCwn07GKp36+aZyu/u2Ln2VrA5DcdyCZkASEDBTd8x5whTQQL5CiYf4prXKLcgQdv29g=="],
 
     "radix-ui/@radix-ui/react-tabs/@radix-ui/react-id": ["@radix-ui/react-id@1.1.1", "", { "dependencies": { "@radix-ui/react-use-layout-effect": "1.1.1" }, "peerDependencies": { "@types/react": "*", "react": "^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc" }, "optionalPeers": ["@types/react"] }, "sha512-kGkGegYIdQsOb4XjsfM97rXsiHaBwco+hFI66oO4s9LU+PLAC5oJ7khdOVFxkhsmlbpUqDAvXw11CluXP+jkHg=="],
-
-    "scripts/plurography/@types/bun": ["@types/bun@1.4.3", "", { "dependencies": { "bun-types": "1.4.3" } }, "sha512-N67Pqy8JXbAY/j0tNraS3V5mubGvc6rrrNDmDCtZLlFzccbUJPDb0tvgUBC5q4m8ybkP93Jcn1QB+RYQ6PvBhw=="],
 
     "send/mime-types/mime-db": ["mime-db@1.54.0", "", {}, "sha512-aU5EJuIN2WDemCcAp2vFBfp/m4EAhWJnUNSSw0ixs7/kXbd6Pg64EmwJkNdFhB8aWt1sH2CTXrLxo/iAGV3oPQ=="],
 

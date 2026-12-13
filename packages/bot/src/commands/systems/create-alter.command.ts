@@ -33,7 +33,7 @@ import { getSystemFeatures } from "@/lib/get-system-flags";
 import { writeBack } from "@/lib/pk-sync-engine";
 import { getMaxAlterPublicValue } from "@/lib/privacy-bitmask";
 import { w } from "@/webhooks";
-import { alterCollection, tagCollection, userCollection } from "@/mongodb";
+import { alterCollection, mainDb, mongoClient, tagCollection, userCollection } from "@/mongodb";
 import { PAlterObject } from "@/types/alter";
 import { getUserById, writeUserById } from "@/types/user";
 import { AlertView } from "@/views/alert";
@@ -130,25 +130,6 @@ export default class CreateAlterCommand extends SubCommand {
       assignableTag = await query;
     }
 
-    if (user.system.alterIds.length === warnAlterCount) {
-      return await ctx.editResponse({
-        components: [
-          ...new AlertView(await ctx.userTranslations()).questionViewCustom(
-            (await ctx.userTranslations()).ALTER_COUNT_WARNING.replace(
-              "{{ maxAlterCount }}",
-              maxAlterCount.toString(),
-            ),
-          ),
-          new ActionRow().setComponents(
-            new Button()
-              .setCustomId(InteractionIdentifier.Systems.Configuration.ForceCreateNewAlter.create())
-              .setStyle(ButtonStyle.Primary)
-              .setLabel((await ctx.userTranslations()).WARNING_RESPONSE),
-          ),
-        ],
-        flags: MessageFlags.Ephemeral + MessageFlags.IsComponentsV2,
-      });
-    }
 
     if (user.system.alterIds.length >= maxAlterCount) {
       return await ctx.editResponse({
@@ -183,6 +164,7 @@ export default class CreateAlterCommand extends SubCommand {
       tagIds: assignableTag !== null ? [assignableTag.tagId] : [],
     });
 
+
     if (alter.error) {
       return await ctx.editResponse({
         components: [
@@ -193,6 +175,28 @@ export default class CreateAlterCommand extends SubCommand {
 ${z.prettifyError(alter.error)}
 \`\`\`                        `),
         ],
+      });
+    }
+    if (user.system.alterIds.length === warnAlterCount) {
+      const tempAlters = mainDb.collection("alter-cap/warning-alters")
+      const { insertedId } = await tempAlters.insertOne({alter, assignableTag, now, displayName, username, assign, pronouns, desc});
+
+      return await ctx.editResponse({
+        components: [
+          ...new AlertView(await ctx.userTranslations()).questionViewCustom(
+            (await ctx.userTranslations()).ALTER_COUNT_WARNING.replace(
+              "{{ maxAlterCount }}",
+              maxAlterCount.toString(),
+            ),
+          ),
+          new ActionRow().setComponents(
+            new Button()
+              .setCustomId(InteractionIdentifier.Systems.Configuration.ForceCreateNewAlter.create(insertedId.toString()))
+              .setStyle(ButtonStyle.Primary)
+              .setLabel((await ctx.userTranslations()).WARNING_RESPONSE),
+          ),
+        ],
+        flags: MessageFlags.Ephemeral + MessageFlags.IsComponentsV2,
       });
     }
 
@@ -315,6 +319,6 @@ ${z.prettifyError(alter.error)}
   }
 }
 
-function not_empty(string: string) {
+export function not_empty(string: string) {
   return string.trim().length === 0 ? " -- " : string;
 }
