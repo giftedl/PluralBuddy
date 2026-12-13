@@ -739,6 +739,7 @@ Please download the JSON file sent to you and use the button to upload the attac
 > You can log messages proxied by PluralBuddy to provide insight on users sending messages. You can have one channel that you are using for proxy logging.`,
 	SRV_CFG_LOGS_DESC: `> This guild's current logging channel is: {{ logChannel }}`,
 	SRV_CFG_LOGS_UNSET: "_Unset_",
+	WARNING_EXPIRED: "This warning expired.",
 	SRV_CFG_LOGS_BTN: "Set Logging Channel",
 	SRV_CFG_PROXY_DELAY: "Set Proxy Delay",
 	SRV_CFG_PROXY_DELAY_DESC: `**Proxy Delay**

@@ -19,7 +19,7 @@ const { values } = parseArgs({
 
 if (!values.userId) throw new Error("no user id");
 
-const mongodb = new MongoClient(process.env.MONGO as string);
+const mongodb = new MongoClient(process.env.MONGO_LOCAL as string);
 const normalDb = mongodb.db("pluralbuddy-canary");
 const alters = await normalDb.collection<PAlter>("alters");
 const ids = [...Array(Number(values.alterAmount ?? 0)).keys()].map((_, i) =>{
