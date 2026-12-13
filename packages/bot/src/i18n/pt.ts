@@ -1,4 +1,5 @@
 import { emojis } from "@/lib/emojis";
+import type { DefaultLocale } from "seyfert";
 export default {
   INTRODUCTION_MESSAGE: `## Bem-vindo ao PluralBuddy
 PluralBuddy é um bot feito para preencher a falta de bots de pluralidade personalizáveis de qualidade para servidores e usuários.
@@ -288,13 +289,17 @@ PluralBuddy uses a **username/display name** system.
 **Programmed w/ :heart_hands: by @giftedly**
 -# Developed all major parts of PluralBuddy
 
+**Art made by @planettitan**
+-# Created Tsukino, the mascot of PluralBuddy
+
 **OSS Contributions** - [PluralBuddy is Apache 2.0 licensed](https://github.com/giftedl/PluralBuddy/blob/main/LICENSE)
 -# Bot: [@LTappleseed](https://github.com/LTappleseed) (@causticdisco), [@Cosmic-Foxes](https://github.com/Cosmic-Foxes) (@cosmic.rainbow.)
 -# Docs: [@Cosmic-Foxes](https://github.com/Cosmic-Foxes) (@cosmic.rainbow.), [@Stjernesys](https://github.com/Stjernesys) (@thatskymaridelrosynthia)
 
 **Translated on Crowdin**
--# 🇩🇪 German translations by @mira.mizuki (thank you, fren)
+-# 🇩🇪 German translations by @.ayake & @mira.mizuki
 -# 🇪🇸 Spanish translations by @cosmic.rainbow.
+-# 🇳🇴 Norweigan translations by @zeondev
 
 -# **LINKS**
 > -# %github% [GitHub](https://github.com) · %docs% [Docs](https://pluralbuddy.app)
@@ -560,6 +565,7 @@ Please download the JSON file sent to you and use the button to upload the attac
 > Depois que PluralBuddy adquiri dados de uma nova mensagem sendo enviada, em condições perfeitas, PluralBuddy geralmente pode fazer o proxy de uma mensagem em <600ms. No entanto, se você usar um bot de moderação que é mais devagar que <600ms, você pode definir esse atraso para um valor mais alto.`,
   SRV_CFG_PROXY_DELAY_SEC: `> Não é recomendado passar o atraso de proxy de 1 segundo.
 > O atraso do proxy deste servidor é **{{ delay }} segundos** ({{ delayMs }}ms)`,
+  SRV_CFG_PING_MODE: "**Reply Ping Mode**\n> Choose whether proxy replies preserve, always include, omit, or reverse the original ping behavior.",
   ERROR_LOG_TITLE: `## Relatório de Erros - {{ serverName }}`,
   NO_ERRORS: "{{ catJamming }}   Legal! Seu servidor não encontrou nenhum erro!",
   ERROR_TRIGGERED_BY: `Causado por <@{{ userId }}>.`,
@@ -804,5 +810,16 @@ You are attempting to edit a message with the 📝 emoji. Please enter the conte
   EDIT_MESSAGE_BTN: "Edit Message",
   PT_CREATE_NEW: "Create New Proxy Tag",
   PT_DELETE: "Delete Proxy Tag",
-  PT_LIMIT: "-# You can create up to 6 proxy tags."
-};
+  PT_LIMIT: "-# You can create up to 6 proxy tags.",
+
+
+  ALTER_COUNT_WARNING:
+    "Creating more than 3,000 alters may lead to longer loading and proxy times (**{{ maxAlterCount }} is the maximum**). We will not stop you, but please be mindful of that.",
+  WARNING_EXPIRED: "This warning expired.",
+  WARNING_INITIATION:
+    "-# This warning was initiated via the API from {{ emoji }} {{ application_name }}.",
+  WARNING_RESPONSE: "Okay!",
+  SYSTEM_OPEN_IN: "Click to open the system here.",
+  OPEN_IN_TEXT: "Click below to open with {{ name }}.",
+  OPEN_IN_BTN: "Open with {{ name }}",
+} satisfies DefaultLocale;
