@@ -18,7 +18,8 @@ const config = {
 	experimental: {
 		serverActions: {
 			bodySizeLimit: "5mb"
-		}
+		},
+		agentUpgrade: false
 	},
 	// Please go away :3
 	agentRules: false,
