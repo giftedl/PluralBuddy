@@ -1,13 +1,7 @@
 /**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
 
 import { DiscordSnowflake } from "@sapphire/snowflake";
-import {
-  AlterProtectionFlags,
-  assetStringGeneration,
-  maxAlterCount,
-  warnAlterCount,
-  type PTag,
-} from "plurography";
+import { AlterProtectionFlags, assetStringGeneration, maxAlterCount, warnAlterCount, type PTag } from "plurography";
 import {
   ActionRow,
   Button,
@@ -24,7 +18,7 @@ import {
   SubCommand,
   TextDisplay,
 } from "seyfert";
-import { ButtonStyle, MessageFlags, Spacing } from "seyfert/lib/types";
+import { ApplicationIntegrationType, ButtonStyle, MessageFlags, Spacing } from "seyfert/lib/types";
 import { Shortcut } from "yunaforseyfert";
 import z from "zod";
 import { getSpecificAutoProxy, getWiderAutoProxy } from "@/lib/autoproxy-util";
@@ -84,7 +78,11 @@ const options = {
   name: "create-alter",
   description: "Creates a new alter",
   aliases: ["ca", "alter", "new-alter"],
-  contexts: ["BotDM", "Guild"],
+  contexts: ["BotDM", "Guild", "PrivateChannel"],
+  integrationTypes: [
+    ApplicationIntegrationType.GuildInstall,
+    ApplicationIntegrationType.UserInstall,
+  ],
 })
 @Options(options)
 @Shortcut()
