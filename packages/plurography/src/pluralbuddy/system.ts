@@ -1,7 +1,10 @@
-/**  * PluralBuddy Discord Bot  *  - is licensed under MIT License.  */
+/**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
 
 import z from "zod";
 import { PAutoProxyObj } from "./auto-proxy";
+
+export const maxAlterCount = 5000;
+export const warnAlterCount = 3000;
 
 const publicDescription = `This is a bitwise operation-based number which determines the protection flags that are public. By default, everything on PluralBuddy is private.
 
@@ -72,14 +75,14 @@ export const PSystemObject = z
 					"1444187699924963350": "string",
 				},
 			}),
-		systemDescription: z.string().max(4000).optional(),
+		systemDescription: z.string().max(4000).optional().nullable(),
 		systemAvatar: z.string().optional().nullable(),
 		systemBanner: z.string().optional().nullable(),
 		systemPronouns: z.string().optional().nullable(),
 
 		nicknameFormat: z.string().optional().nullable(),
 
-		alterIds: z.array(z.number()).max(2000).default([]),
+		alterIds: z.array(z.number()).max(maxAlterCount).default([]),
 		tagIds: z.array(z.string()).max(500).default([]),
 		createdAt: z.coerce.date(),
 

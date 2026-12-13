@@ -8,6 +8,7 @@ import {
 	type PluralKitGroup,
 	type PluralKitMember,
 	type PSystem,
+	PSystemObject,
 	type PTag,
 	PTagObject,
 	type PUser,
@@ -68,11 +69,13 @@ export function runSandboxActions({
 		systemDisplayTag:
 			systemParsed.tag ?? pluralbuddy.system.systemDisplayTag ?? undefined,
 	};
-	logger?.info("parsed system")
+	logger?.info("parsed system");
 
 	const usernames = pluralbuddy.alters.map((c) => c.username);
 	const displayNames = pluralbuddy.alters.map((c) => c.displayName);
-	const existingPkIds = pluralbuddy.alters.map(c => (c.fields ?? {})["@/converter/pk"] ?? "")
+	const existingPkIds = pluralbuddy.alters.map(
+		(c) => (c.fields ?? {})["@/converter/pk"] ?? "",
+	);
 	const pkUsernames = pluralkit.members.map((c) => c.name);
 	const converter = new PluralKitConverter();
 
@@ -84,7 +87,9 @@ export function runSandboxActions({
 		.filter(
 			(c) =>
 				!(
-					existingPkIds.includes(c.uuid) || displayNames.includes(c.display_name ?? "") || usernames.includes(c.name)
+					existingPkIds.includes(c.uuid) ||
+					displayNames.includes(c.display_name ?? "") ||
+					usernames.includes(c.name)
 				),
 		)
 		.forEach((c, i) => creationAlters.push(converter.toAlter(c, i, authorId)));
@@ -92,11 +97,16 @@ export function runSandboxActions({
 	pluralkit.members
 		.filter(
 			(c) =>
-				existingPkIds.includes(c.uuid) || displayNames.includes(c.display_name ?? "") || usernames.includes(c.name)
+				existingPkIds.includes(c.uuid) ||
+				displayNames.includes(c.display_name ?? "") ||
+				usernames.includes(c.name),
 		)
 		.forEach((v, i) => {
 			const possibleAlter = pluralbuddy.alters.find(
-				(c) => (c.fields ?? {})["@/converter/pk"] === v.uuid || c.displayName === v.display_name || c.username === v.name,
+				(c) =>
+					(c.fields ?? {})["@/converter/pk"] === v.uuid ||
+					c.displayName === v.display_name ||
+					c.username === v.name,
 			);
 			const newAlter = converter._syncUpdateAlter(v, i);
 
@@ -128,7 +138,9 @@ export function runSandboxActions({
 					pkUsernames.includes(c.username)
 				),
 		)
-		.forEach((v, i) => deletionAlters.push(v));
+		.forEach((v, i) => {
+			deletionAlters.push(v);
+		});
 
 	const tagFriendlyNames = pluralbuddy.tags.map((c) => c.tagFriendlyName);
 	const pkGroupNames = pluralkit.groups.map((c) => c.name);
@@ -144,7 +156,8 @@ export function runSandboxActions({
 					tagFriendlyNames.includes(c.display_name ?? "") ||
 					tagFriendlyNames.includes(c.name)
 				),
-		).filter(v => v !== undefined)
+		)
+		.filter((v) => v !== undefined)
 		.forEach((c, i) => creationTags.push(converter.toTag(c, i, authorId)));
 
 	pluralkit.groups
@@ -181,7 +194,9 @@ export function runSandboxActions({
 
 	pluralbuddy.tags
 		.filter((c) => !pkGroupNames.includes(c.tagFriendlyName))
-		.forEach((v, i) => deletionTags.push(v));
+		.forEach((v) => {
+			deletionTags.push(v);
+		});
 
 	return {
 		system: {
@@ -201,7 +216,7 @@ export function runSandboxActions({
 					...creationTags.map((v) => v.tagId),
 				],
 			},
-			nondestructive: {
+			nondestructive: PSystemObject.parse({
 				...pluralbuddy.system,
 				...simulatedSystemChange,
 				alterIds: [
@@ -212,7 +227,7 @@ export function runSandboxActions({
 					...pluralbuddy.system.tagIds,
 					...creationTags.map((v) => v.tagId),
 				],
-			},
+			} as z.infer<PSystem>),
 		},
 		alters: {
 			add: creationAlters,
@@ -226,15 +241,15 @@ export function runSandboxActions({
 function sortObject(
 	obj:
 		| Record<
-			string,
-			| string
-			| number
-			| unknown[]
-			| Record<string, string | undefined>
-			| Date
-			| undefined
-			| null
-		>
+				string,
+				| string
+				| number
+				| unknown[]
+				| Record<string, string | undefined>
+				| Date
+				| undefined
+				| null
+		  >
 		| Date
 		| unknown[],
 ) {
@@ -255,27 +270,27 @@ function sortObject(
 
 export type WriteBackArguments = (
 	| {
-		type: "system";
-		id: "@me";
-		change: Partial<PSystem>;
-	}
+			type: "system";
+			id: "@me";
+			change: Partial<PSystem>;
+	  }
 	| {
-		type: "alter" | "create-alter";
-		/**  The PluralKit ID of the member. */
-		id: string;
-		change: Partial<PAlter> & { userId?: string };
-	}
+			type: "alter" | "create-alter";
+			/**  The PluralKit ID of the member. */
+			id: string;
+			change: Partial<PAlter> & { userId?: string };
+	  }
 	| {
-		type: "tag" | "create-tag";
-		/**  The PluralKit ID of the group. */
-		id: string;
-		change: Partial<PTag> & { userId?: string };
-	}
+			type: "tag" | "create-tag";
+			/**  The PluralKit ID of the group. */
+			id: string;
+			change: Partial<PTag> & { userId?: string };
+	  }
 	| {
-		type: "member-group-relationship";
-		id: string;
-		change: { groupId: string; type: "add" | "remove" };
-	}
+			type: "member-group-relationship";
+			id: string;
+			change: { groupId: string; type: "add" | "remove" };
+	  }
 ) & { syncConfig: PUser["syncConfiguration"] };
 
 export async function writeBack({
@@ -342,7 +357,7 @@ export async function writeBack({
 
 		await alterCollection.updateOne(
 			{ alterId: new Double(Number(id)), systemId: userId },
-			{ $set: { 'fields.@/converter/pk': uuid } },
+			{ $set: { "fields.@/converter/pk": uuid } },
 		);
 	}
 
@@ -361,7 +376,7 @@ export async function writeBack({
 
 		await tagCollection.updateOne(
 			{ tagId: id, systemId: userId },
-			{ $set: { 'fields.@/converter/pk': uuid } },
+			{ $set: { "fields.@/converter/pk": uuid } },
 		);
 	}
 
@@ -386,22 +401,29 @@ export async function automaticallySync({
 	userId,
 	system: systemPB,
 }: PUser) {
+	const lastSynced = syncConfiguration?.pluralkit?.lastSynced;
 	if (
 		!syncConfiguration?.pluralkit?.automatic?.enabled ||
 		!syncConfiguration.pluralkit.token ||
 		!systemPB ||
-		Date.now() -
-		(syncConfiguration.pluralkit.lastSynced ?? new Date()).valueOf() <
-		1800000
+		(lastSynced && Date.now() - lastSynced.valueOf() < 1800000)
 	) {
 		return;
 	}
 
-	// update first to avoid duplicate requests from subsequent messages
-	await userCollection.updateOne(
-		{ userId },
-		{ $set: { "syncConfiguration.pluralkit.lastSynced": new Date() } },
+	// Claim the sync atomically so concurrent message events can't both insert the same alters.
+	const syncClaim = await userCollection.updateOne(
+		{
+			userId,
+			"syncConfiguration.pluralkit.lastSynced": lastSynced ?? null,
+		},
+		{
+			$set: {
+				"syncConfiguration.pluralkit.lastSynced": new Date(),
+			},
+		},
 	);
+	if (syncClaim.matchedCount === 0) return;
 	console.log("sync", userId);
 
 	const token = await decryptToken(
@@ -454,10 +476,8 @@ export async function automaticallySync({
 			systemId: userId,
 		});
 
-
 	if (transcript.tags.add.length > 0)
 		await tagCollection.insertMany(transcript.tags.add);
-
 
 	await Promise.all(
 		transcript.tags.update.map(async (element) => {
@@ -476,26 +496,38 @@ export async function automaticallySync({
 			systemId: userId,
 		});
 
-	[...transcript.alters.update, ...transcript.alters.remove].forEach((v) => clearProxyCacheIfNeeded(v))
+	[...transcript.alters.update, ...transcript.alters.remove].forEach((v) =>
+		clearProxyCacheIfNeeded(v),
+	);
 
-	await userCollection.updateOne({ userId }, { $set: { "system": destructive ? transcript.system.destructive : transcript.system.nondestructive } })
-
-
+	await userCollection
+		.updateOne(
+			{ userId },
+			{
+				$set: {
+					system: destructive
+						? transcript.system.destructive
+						: transcript.system.nondestructive,
+				},
+			},
+		)
+		.catch((v) => console.error("error while updating", v));
 }
 
-export async function clearProxyCacheIfNeeded(alter: PAlter | { alterId: string, systemId: string }) {
+export async function clearProxyCacheIfNeeded(
+	alter: PAlter | { alterId: string; systemId: string },
+) {
 	if (!("proxyTags" in alter)) {
-		client.cache.alterProxy.remove(String(alter.alterId))
+		client.cache.alterProxy.remove(String(alter.alterId));
 		return;
 	}
 
-	client.cache.alterProxy.set(CacheFrom.Rest, String(alter.alterId),
-		{
-			pt: JSON.stringify(
-				alter.proxyTags.map((c) => ({
-					p: c.prefix,
-					s: c.suffix,
-				})),
-			),
-		},)
+	client.cache.alterProxy.set(CacheFrom.Rest, String(alter.alterId), {
+		pt: JSON.stringify(
+			alter.proxyTags.map((c) => ({
+				p: c.prefix,
+				s: c.suffix,
+			})),
+		),
+	});
 }

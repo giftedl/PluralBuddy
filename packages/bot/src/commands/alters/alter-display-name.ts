@@ -1,4 +1,4 @@
-/**  * PluralBuddy Discord Bot  *  - is licensed under MIT License.  */
+/**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
 
 import {
 	type CommandContext,
@@ -10,7 +10,7 @@ import {
 	SubCommand,
 	TextDisplay,
 } from "seyfert";
-import { MessageFlags } from "seyfert/lib/types";
+import { ApplicationIntegrationType, MessageFlags } from "seyfert/lib/types";
 import { autocompleteAlters } from "@/lib/autocomplete-alters";
 import { writeBack } from "@/lib/pk-sync-engine";
 import { alterCollection } from "@/mongodb";
@@ -37,7 +37,11 @@ const options = {
 	name: "display-name",
 	description: "Edit the display name of an alter",
 	aliases: ["dn"],
-	contexts: ["BotDM", "Guild"],
+  contexts: ["BotDM", "Guild", "PrivateChannel"],
+  integrationTypes: [
+    ApplicationIntegrationType.GuildInstall,
+    ApplicationIntegrationType.UserInstall,
+  ],
 })
 @Options(options)
 export default class EditAlterDisplayNameCommand extends SubCommand {
@@ -129,7 +133,7 @@ ${alter.displayName}
 			if (nameMapHasServer) {
 				// Update the name for this server using $[<identifier>] and pass arrayFilters outside $set
 				await alterCollection.updateOne(
-					{ alterId: Number(alter.alterId), systemId },
+					{ $and: [{ alterId: alter.alterId }, { systemId: systemId }] },
 					{
 						$set: {
 							"nameMap.$[serverEntry].name": alterNewName as string,
@@ -150,7 +154,7 @@ ${alter.displayName}
 			} else {
 				// Append a new mapping to the nameMap array
 				await alterCollection.updateOne(
-					{ alterId: Number(alter.alterId), systemId },
+					{ $and: [{ alterId: alter.alterId }, { systemId: systemId }] },
 					{
 						$push: {
 							nameMap: {
@@ -180,7 +184,7 @@ ${alter.displayName}
 		} else {
 			// Not server specific
 			await alterCollection.updateOne(
-				{ alterId: alter.alterId },
+				{ $and: [{ alterId: alter.alterId }, { systemId: systemId }] },
 				{ $set: { displayName: alterNewName } },
 			);
 

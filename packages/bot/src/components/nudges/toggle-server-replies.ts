@@ -1,4 +1,4 @@
-import { ComponentCommand, ComponentContext } from "seyfert";
+import { ComponentCommand, type ComponentContext } from "seyfert";
 import { MessageFlags } from "seyfert/lib/types";
 import { InteractionIdentifier } from "@/lib/interaction-ids";
 import { writeUserById } from "@/types/user";
@@ -15,7 +15,7 @@ export default class AddUserBlockListNudge extends ComponentCommand {
 	}
 
 	override async run(ctx: ComponentContext<typeof this.componentType>) {
-		let user = await ctx.retrievePUser();
+		const user = await ctx.retrievePUser();
 		
 		// Update database property to serverReplying
 		await writeUserById(user.userId, {
@@ -28,6 +28,15 @@ export default class AddUserBlockListNudge extends ComponentCommand {
 
 		// Reflect the state change in the local object variable
 		user.nudging.serverReplying = !(user.nudging.serverReplying ?? false);
+
+		if (ctx.message.content !== "") {
+			return await ctx.write({
+				components: new NudgePreferences(
+					await ctx.userTranslations(),
+				).nudgePreferences(user),
+				flags: MessageFlags.IsComponentsV2 + MessageFlags.Ephemeral,
+			});
+		}
 
 		return await ctx.update({
 			components: new NudgePreferences(

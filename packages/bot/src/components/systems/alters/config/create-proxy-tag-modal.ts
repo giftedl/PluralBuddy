@@ -1,14 +1,14 @@
-/**  * PluralBuddy Discord Bot  *  - is licensed under MIT License.  */
+/**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
 
 import { DiscordSnowflake } from "@sapphire/snowflake";
 import { ModalCommand, type ModalContext } from "seyfert";
 import { MessageFlags } from "seyfert/lib/types";
 import { writeBack } from "@/lib/pk-sync-engine";
 import { w } from "@/webhooks";
-import { InteractionIdentifier } from "../../../../lib/interaction-ids";
-import { alterCollection } from "../../../../mongodb";
-import { AlertView } from "../../../../views/alert";
-import { AlterView } from "../../../../views/alters";
+import { InteractionIdentifier } from "@/lib/interaction-ids";
+import { alterCollection } from "@/mongodb";
+import { AlertView } from "@/views/alert";
+import { AlterView } from "@/views/alters";
 
 export default class CreateProxyTagModal extends ModalCommand {
 	override filter(context: ModalContext) {

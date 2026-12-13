@@ -1,11 +1,11 @@
-/**  * PluralBuddy Discord Bot  *  - is licensed under MIT License.  */
+/**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
 
 import { sendAutoproxyOperationDM } from "@/lib/autoproxy-operation";
 import { userCollection } from "@/mongodb";
 import type { PAutoProxy } from "@/types/auto-proxy";
 import { AlertView } from "@/views/alert";
 import {
-	CommandContext,
+	type CommandContext,
 	createStringOption,
 	Declare,
 	IgnoreCommand,

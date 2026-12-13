@@ -1,4 +1,4 @@
-/**  * PluralBuddy Discord Bot  *  - is licensed under MIT License.  */
+/**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
 
 import {
 	type Attachment,
@@ -12,12 +12,12 @@ import {
 	Options,
 	SubCommand,
 } from "seyfert";
-import { MessageFlags } from "seyfert/lib/types";
+import { ApplicationIntegrationType, MessageFlags } from "seyfert/lib/types";
 import { writeBack } from "@/lib/pk-sync-engine";
 import { svix, w } from "@/webhooks";
-import { autocompleteAlters } from "../../lib/autocomplete-alters";
-import { alterCollection } from "../../mongodb";
-import { AlertView } from "../../views/alert";
+import { autocompleteAlters } from "@/lib/autocomplete-alters";
+import { alterCollection } from "@/mongodb";
+import { AlertView } from "@/views/alert";
 
 const options = {
 	"alter-name": createStringOption({
@@ -39,7 +39,11 @@ const options = {
 	name: "color",
 	description: "Set an alter's color.",
 	aliases: ["c"],
-	contexts: ["BotDM", "Guild"],
+  contexts: ["BotDM", "Guild", "PrivateChannel"],
+  integrationTypes: [
+    ApplicationIntegrationType.GuildInstall,
+    ApplicationIntegrationType.UserInstall,
+  ],
 })
 @Options(options)
 export default class EditAlterColorCommand extends SubCommand {
@@ -73,7 +77,7 @@ export default class EditAlterColorCommand extends SubCommand {
 
 		if (color === undefined) {
 			await alterCollection.updateOne(
-				{ alterId: alter.alterId },
+				{ $and: [{ alterId: alter.alterId }, { systemId: systemId }] },
 				{ $set: { color: null } },
 			);
 
@@ -109,7 +113,7 @@ export default class EditAlterColorCommand extends SubCommand {
 		}
 
 		await alterCollection.updateOne(
-			{ alterId: alter.alterId },
+			{ $and: [{ alterId: alter.alterId }, { systemId: systemId }] },
 			{ $set: { color } },
 		);
 

@@ -1,6 +1,6 @@
 import {
 	Command,
-	CommandContext,
+	type CommandContext,
 	Container,
 	createStringOption,
 	Declare,
@@ -10,11 +10,11 @@ import {
 } from "seyfert";
 import { MessageFlags } from "seyfert/lib/types";
 import { DeclareParserConfig } from "yunaforseyfert";
-import { alterOptions, runAlterCommand } from "@/lib/ap-cmds/alter";
+import { type alterOptions, runAlterCommand } from "@/lib/ap-cmds/alter";
 import { runClearLatch } from "@/lib/ap-cmds/clear-latch";
-import { customOptions, runCustomProviderCommand } from "@/lib/ap-cmds/custom";
-import { latchOptions, runLatchCommand } from "@/lib/ap-cmds/latch";
-import { offOptions, runOffCommand } from "@/lib/ap-cmds/off";
+import { type customOptions, runCustomProviderCommand } from "@/lib/ap-cmds/custom";
+import { type latchOptions, runLatchCommand } from "@/lib/ap-cmds/latch";
+import { type offOptions, runOffCommand } from "@/lib/ap-cmds/off";
 import { runStatusCommand } from "@/lib/ap-cmds/status";
 import { getOAuthConsents } from "@/lib/oauth";
 import { parseOffScope, parseScope } from "@/lib/scope-parsing";
@@ -89,7 +89,7 @@ export default class AutoProxyCommand extends Command {
 						...new AlertView(translations).errorViewCustom(
 							translations.AP_ALTER_INVALID_SYNTAX.replace(
 								"{{ aiap }}",
-								(await getOAuthConsents(ctx.author.id))
+								(await getOAuthConsents(ctx.author.id, true))
 									.map((v) => v.metadata?.aaid)
 									.join("|"),
 							),
@@ -116,7 +116,7 @@ export default class AutoProxyCommand extends Command {
 					$or: [{ username: firstAlter }, { alterId: Number(firstAlter) }],
 					systemId: ctx.author.id,
 				}));
-		const oauthConsents = await getOAuthConsents(ctx.author.id);
+		const oauthConsents = await getOAuthConsents(ctx.author.id, true);
 		if (
 			oauthConsents.some((c) => c.metadata?.aaid === (args.split(" ")[0] ?? ""))
 		) {
@@ -147,7 +147,7 @@ export default class AutoProxyCommand extends Command {
 				...new AlertView(translations).errorViewCustom(
 					translations.AP_INVALID_SYNTAX.replace(
 						"{{ aiap }}",
-						(await getOAuthConsents(ctx.author.id))
+						(await getOAuthConsents(ctx.author.id, true))
 							.map((v) => v.metadata?.aaid)
 							.join("|"),
 					).replace("{{ mode }}", args.split(" ")[0] ?? ""),

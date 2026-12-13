@@ -1,15 +1,15 @@
-/**  * PluralBuddy Discord Bot  *  - is licensed under MIT License.  */
+/**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
 
+import { requestToResourceInput, verifyAccessTokenRequest } from "better-auth/oauth2";
 import { MongoClient, ObjectId } from "mongodb";
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "./auth";
-import { verifyAccessToken } from "better-auth/oauth2";
+import clientPromise from "@/server/db";
 
 export async function authenticateOAuth(
 	request: NextRequest,
 	requiredScopes: string[],
-	origin: string | undefined = process.env.BETTER_AUTH_URL,
-	mongoClient?: MongoClient
+	mongoClient: MongoClient
 ): Promise<
 	| { response: NextResponse }
 	| { mongo: MongoClient; accountId: string; clientId: string | null; scopes: string[]; }
@@ -32,23 +32,31 @@ export async function authenticateOAuth(
 
 	// Prevent double rate-limit access attacks by requiring Bearer to start all tokens.
 	// Since Vercel only rate limits based on what exactly is in the Authorization header. (regardless of if Bearer is preceeding or not.)
-	if (!authorization?.startsWith("Bearer")) {
-		return {
-			response: NextResponse.json(
-				{
-					errors: [{ type: "no-access-token", friendly: "no access token" }],
-				},
-				{ status: 401 },
-			),
-		};
-	}
-	const token = await verifyAccessToken(accessToken, {
+	// if (!authorization?.startsWith("Bearer")) {
+	// 	return {
+	// 		response: NextResponse.json(
+	// 			{
+	// 				errors: [{ type: "no-access-token", friendly: "no access token" }],
+	// 			},
+	// 			{ status: 401 },
+	// 		),
+	// 	};
+	// }
+
+  // Goes to Better Auth to actually verify the token. If it fails, send it back to the request depending on the error.
+	const token = await verifyAccessTokenRequest(
+		requestToResourceInput(request), {
 		verifyOptions: {
 			issuer: `${process.env.BETTER_AUTH_URL}/api/auth`,
-			audience: origin ?? ""
+			audience: process.env.BETTER_AUTH_URL ?? "",
+      		typ: "at+jwt",
+      		requiredClaims: ["azp"],
 		},
-		jwksUrl: `${origin}/api/auth/jwks`,
+		jwksUrl: `${process.env.BETTER_AUTH_URL}/api/auth/jwks`,
+		// Does not use Better Auth's scope management
+		requiredScopes: [],
 	}).catch((e) => {
+		console.log(e)
 		if (e?.body?.code === "INVALID_SCOPE_SYSTEMREAD")
 			return {
 				response: NextResponse.json(
@@ -58,6 +66,8 @@ export async function authenticateOAuth(
 					{ status: 401 },
 				),
 			};
+
+		console.warn("error while oauth authenticating:", e);
 		return {
 			response: NextResponse.json(
 				{ errors: [{ type: "invalid-auth", friendly: "invalid auth token." }] },
@@ -97,11 +107,6 @@ export async function authenticateOAuth(
 		};
 	}
 
-	const client = mongoClient ?? new MongoClient(process.env.MONGO ?? "");
-
-	if (!mongoClient)
-		await client.connect();
-
 	if (!token) {
 		return {
 			response: NextResponse.json(
@@ -113,13 +118,18 @@ export async function authenticateOAuth(
 		};
 	}
 
-	const discordAccountId = await client
+    const result = await mongoClient.db().command({ ping: 1 }).catch(async (v) => {
+      console.warn(v);
+      await mongoClient.connect();
+    });
+	console.log('v', result)
+	const discordAccountId = await mongoClient
 		.db(`${process.env.ENV}-pluralbuddy-app`)
 		.collection("account")
 		.findOne({ userId: new ObjectId(token.sub) });
 
 	return {
-		mongo: client,
+		mongo: mongoClient,
 		accountId: discordAccountId?.accountId,
 		clientId: (token.client_id as string) ?? token.azp ?? null,
 		scopes
@@ -146,13 +156,15 @@ export async function userlessOAuth(
 		};
 	}
 
-	const token = await verifyAccessToken(accessToken, {
+	const token = await verifyAccessTokenRequest(
+		requestToResourceInput(request), {
 		verifyOptions: {
 			issuer: `${process.env.BETTER_AUTH_URL}/api/auth`,
 			audience: process.env.BETTER_AUTH_URL ?? "",
+      		typ: "at+jwt",
+      		requiredClaims: ["azp"],
 		},
-		scopes: requiredScopes,
-		jwksUrl: `${process.env.BETTER_AUTH_URL}/api/auth/jwks`,
+		requiredScopes,
 	}).catch((e) => {
 		if (e?.body?.code === "INVALID_SCOPE_SYSTEMREAD")
 			return {

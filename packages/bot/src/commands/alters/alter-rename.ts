@@ -1,4 +1,4 @@
-/**  * PluralBuddy Discord Bot  *  - is licensed under MIT License.  */
+/**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
 
 import type { Document } from "mongodb";
 import {
@@ -9,13 +9,13 @@ import {
 	Options,
 	SubCommand,
 } from "seyfert";
-import { MessageFlags } from "seyfert/lib/types";
+import { ApplicationIntegrationType, MessageFlags } from "seyfert/lib/types";
 import { writeBack } from "@/lib/pk-sync-engine";
 import { w } from "@/webhooks";
-import { autocompleteAlters } from "../../lib/autocomplete-alters";
-import { alterCollection } from "../../mongodb";
-import { getUserById } from "../../types/user";
-import { AlertView } from "../../views/alert";
+import { autocompleteAlters } from "@/lib/autocomplete-alters";
+import { alterCollection } from "@/mongodb";
+import { getUserById } from "@/types/user";
+import { AlertView } from "@/views/alert";
 
 const options = {
 	"alter-name": createStringOption({
@@ -39,7 +39,11 @@ const options = {
 	name: "rename",
 	description: "Modify the username of an alter",
 	aliases: ["name", "rn", "n"],
-	contexts: ["BotDM", "Guild"],
+  contexts: ["BotDM", "Guild", "PrivateChannel"],
+  integrationTypes: [
+    ApplicationIntegrationType.GuildInstall,
+    ApplicationIntegrationType.UserInstall,
+  ],
 })
 @Options(options)
 export default class EditAlterNameCommand extends SubCommand {
@@ -72,7 +76,7 @@ export default class EditAlterNameCommand extends SubCommand {
 		}
 
 		await alterCollection.updateOne(
-			{ alterId: alter.alterId },
+			{ $and: [{ alterId: alter.alterId }, { systemId: systemId }] },
 			{ $set: { username: alterNewName } },
 		);
 

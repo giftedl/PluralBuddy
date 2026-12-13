@@ -1,4 +1,4 @@
-/**  * PluralBuddy Discord Bot  *  - is licensed under MIT License.  */ /**  * PluralBuddy Discord Bot  *  - is licensed under MIT License.  */
+/**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */ /**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
 
 import {
 	ComponentCommand,
@@ -7,9 +7,9 @@ import {
 	TextInput,
 	type ComponentContext,
 } from "seyfert";
-import { InteractionIdentifier } from "../../../lib/interaction-ids";
+import { InteractionIdentifier } from "@/lib/interaction-ids";
 import { MessageFlags, TextInputStyle } from "seyfert/lib/types";
-import { AlertView } from "../../../views/alert";
+import { AlertView } from "@/views/alert";
 
 export default class SetName extends ComponentCommand {
 	componentType = "Button" as const;

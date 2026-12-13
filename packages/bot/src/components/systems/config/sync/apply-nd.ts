@@ -1,7 +1,7 @@
 import { ObjectId } from "bson";
 import {
 	ComponentCommand,
-	ComponentContext,
+	type ComponentContext,
 	ModalCommand,
 	ModalContext,
 } from "seyfert";
@@ -30,7 +30,7 @@ export default class SetPronounsButton extends ComponentCommand {
 	}
 
 	override async run(ctx: ComponentContext<typeof this.componentType>) {
-		let user = await ctx.retrievePUser();
+		const user = await ctx.retrievePUser();
 
 		if (user.system === undefined) {
 			return await ctx.write({
@@ -144,7 +144,8 @@ export default class SetPronounsButton extends ComponentCommand {
 		await userCollection.updateOne(
 			{ userId: ctx.author.id },
 			{ $set: { "syncConfiguration.pluralkit.lastSynced": new Date() } },
-		);
+		)
+			.catch((v) => console.error("error while updating u2", v));
 
 		await ctx.interaction.editResponse({
 			components: new AlertView(await ctx.userTranslations()).successViewCustom(

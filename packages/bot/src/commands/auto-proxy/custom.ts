@@ -5,7 +5,7 @@ import { userCollection } from "@/mongodb";
 import { AlertView } from "@/views/alert";
 import type { PAutoProxy } from "plurography";
 import {
-	CommandContext,
+	type CommandContext,
 	Container,
 	createStringOption,
 	Declare,
@@ -20,7 +20,7 @@ const options = {
 		description: "Integration used as auto-proxy mode.",
 		required: true,
 		autocomplete: async (ctx) => {
-			const oauthConsents = await getOAuthConsents(ctx.user.id);
+			const oauthConsents = await getOAuthConsents(ctx.user.id, true);
 			const focus = ctx.getInput();
 
 			return ctx.respond(

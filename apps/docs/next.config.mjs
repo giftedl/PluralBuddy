@@ -18,8 +18,11 @@ const config = {
 	experimental: {
 		serverActions: {
 			bodySizeLimit: "5mb"
-		}
+		},
+		agentUpgrade: false
 	},
+	// Please go away :3
+	agentRules: false,
 	serverExternalPackages: ["node:fs"],
 	allowedDevOrigins: ['192.168.0.234'],
 	headers() {

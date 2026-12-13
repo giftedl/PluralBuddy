@@ -1,4 +1,4 @@
-/**  * PluralBuddy Discord Bot  *  - is licensed under MIT License.  */
+/**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
 
 import z from "zod";
 
@@ -47,7 +47,7 @@ export const PGuildObject = z
 
 		/** users allowed to use, channels allowed to proxy */
 		blockedRoles: z.string().array().max(25).default([]),
-		blockedChannels: z.string().array().max(25).default([]),
+		blockedChannels: z.string().array().default([]),
 		blockedCategories: z.string().array().max(25).default([]).catch([]),
 
 		managerRoles: z.string().array().max(25).default([]),

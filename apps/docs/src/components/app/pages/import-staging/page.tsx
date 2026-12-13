@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/empty";
 import { Separator } from "@/components/ui/separator";
 import { Spinner } from "@/components/ui/spinner";
-import { getDiscordIdBySessionId } from "@/lib/discord-id";
+
 import { getImportDataById } from "@/lib/get-import";
 import { useTRPCClient } from "@/server/client";
 import { useQuery } from "@tanstack/react-query";

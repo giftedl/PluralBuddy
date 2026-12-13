@@ -1,4 +1,5 @@
 import { emojis } from "@/lib/emojis";
+import type { DefaultLocale } from "seyfert";
 export default {
   INTRODUCTION_MESSAGE: `## Welcome to PluralBuddy
 PluralBuddy is a bot designed to fill the gap for quality customizable plurality exchanges for Discord servers and users.
@@ -219,7 +220,7 @@ PluralBuddy uses a **username/display name** system.
   TAG_COLOR_rose: "rose",
   NO_GCP_SE: "You cannot upload attachments directly with server specific assets. You must use a direct URL due to technical issues for server-specific assets.",
   WAITING_INDEXING: "PluralBuddy is currently trying to process your system. **This may take a while.**\n-# **Current Status:** {{ percentage }} indexed.",
-  TOO_MANY_ALTERS: "There are too many alters in your PluralBuddy system (2000 alters). Please contact PluralBuddy Support if you believe that is incorrect.",
+  TOO_MANY_ALTERS: "There are too many alters in your PluralBuddy system ({{ maxAlterCount }} alters). Please contact PluralBuddy Support if you believe that is incorrect.",
   TOO_MANY_TAGS: "There are too many tags in your PluralBuddy system (500 tags).Please contact PluralBuddy Support if you believe that is incorrect. ",
   SEARCH_FORM_TITLE: "Searching Resources",
   SEARCH_QUERY: "Search Query",
@@ -811,7 +812,15 @@ You are attempting to edit a message with the 📝 emoji. Please enter the conte
   PT_CREATE_NEW: "Create New Proxy Tag",
   PT_DELETE: "Delete Proxy Tag",
   PT_LIMIT: "-# You can create up to 6 proxy tags.",
+
+
+  ALTER_COUNT_WARNING:
+    "Creating more than 3,000 alters may lead to longer loading and proxy times (**{{ maxAlterCount }} is the maximum**). We will not stop you, but please be mindful of that.",
+  WARNING_EXPIRED: "This warning expired.",
+  WARNING_INITIATION:
+    "-# This warning was initiated via the API from {{ emoji }} {{ application_name }}.",
+  WARNING_RESPONSE: "Okay!",
   SYSTEM_OPEN_IN: "Click to open the system here.",
   OPEN_IN_TEXT: "Click below to open with {{ name }}.",
-  OPEN_IN_BTN: "Open with {{ name }}"
-};
+  OPEN_IN_BTN: "Open with {{ name }}",
+} satisfies DefaultLocale;

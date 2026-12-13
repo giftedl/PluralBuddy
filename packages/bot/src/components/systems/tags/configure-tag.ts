@@ -1,4 +1,4 @@
-/**  * PluralBuddy Discord Bot  *  - is licensed under MIT License.  */ /**  * PluralBuddy Discord Bot  *  - is licensed under MIT License.  */
+/**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */ /**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
 
 import {
 	ComponentCommand,
@@ -11,9 +11,9 @@ import { MessageFlags } from "seyfert/lib/types";
 import { alterCollection, tagCollection } from "@/mongodb";
 import { AlterView } from "@/views/alters";
 import { TagView } from "@/views/tags";
-import { InteractionIdentifier } from "../../../lib/interaction-ids";
-import { AlertView } from "../../../views/alert";
-import { SystemSettingsView } from "../../../views/system-settings";
+import { InteractionIdentifier } from "@/lib/interaction-ids";
+import { AlertView } from "@/views/alert";
+import { SystemSettingsView } from "@/views/system-settings";
 
 export default class ConfigureTag extends ComponentCommand {
 	componentType = "Button" as const;

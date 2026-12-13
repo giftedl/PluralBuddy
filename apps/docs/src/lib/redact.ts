@@ -1,10 +1,10 @@
-/**  * PluralBuddy Discord Bot  *  - is licensed under MIT License.  */
+/**  * PluralBuddy Discord Bot  *  - is licensed under Apache License 2.0.  */
 
 import {
-	type Redacted,
-	type PAlter,
 	AlterProtectionFlags,
+	type PAlter,
 	type PTag,
+	type Redacted,
 	TagProtectionFlags,
 } from "plurography";
 import { has } from "./privacy-bitmask";
@@ -16,7 +16,12 @@ export function redactAlter(
 ): Redacted<PAlter> {
 	if (!alter) return null;
 
-	if (isSelf) return alter;
+	if (isSelf) return {
+		...alter,
+		fields: {
+			[clientId]: alter.fields[clientId],
+		},
+	};
 
 	if (!has(AlterProtectionFlags.VISIBILITY, alter.public)) {
 		return { redacted: true };
