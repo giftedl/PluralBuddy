@@ -293,7 +293,7 @@ components:
           type: array
           items: 
             type: number
-          maxItems: 2000
+          maxItems: 5000
           default: 
             []
         tagIds: 
