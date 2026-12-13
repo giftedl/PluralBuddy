@@ -1,7 +1,5 @@
 import { fileTypeFromBuffer } from "file-type";
 import { S3mini } from "s3mini";
-import type { Attachment } from "seyfert";
-import sharp from "sharp";
 import { FileTooBigException } from "./file-too-big";
 
 let s3: S3mini | null = null;

@@ -29,6 +29,15 @@ export default class AddUserBlockListNudge extends ComponentCommand {
 		// Reflect the state change in the local object variable
 		user.nudging.serverReplying = !(user.nudging.serverReplying ?? false);
 
+		if (ctx.message.content !== "") {
+			return await ctx.write({
+				components: new NudgePreferences(
+					await ctx.userTranslations(),
+				).nudgePreferences(user),
+				flags: MessageFlags.IsComponentsV2 + MessageFlags.Ephemeral,
+			});
+		}
+
 		return await ctx.update({
 			components: new NudgePreferences(
 				await ctx.userTranslations(),
