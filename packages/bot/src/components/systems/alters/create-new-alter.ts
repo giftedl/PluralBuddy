@@ -13,7 +13,7 @@ import {
 import { type APIFileUploadComponent, ButtonStyle, ComponentType, MessageFlags, TextInputStyle } from "seyfert/lib/types";
 import { InteractionIdentifier } from "@/lib/interaction-ids";
 import { AlertView } from "@/views/alert";
-import { maxAlterCount, warnAlterCount } from "plurography/dist/pluralbuddy/system";
+import { maxAlterCount, warnAlterCount } from "plurography";
 
 export default class CreateNewAlterBtn extends ComponentCommand {
   componentType = "Button" as const;
