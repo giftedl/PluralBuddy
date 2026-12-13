@@ -1,5 +1,4 @@
 import { emojis } from "@/lib/emojis";
-import type { DefaultLocale } from "seyfert";
 export default {
   INTRODUCTION_MESSAGE: `## Bem-vindo ao PluralBuddy
 PluralBuddy é um bot feito para preencher a falta de bots de pluralidade personalizáveis de qualidade para servidores e usuários.
@@ -220,7 +219,7 @@ PluralBuddy uses a **username/display name** system.
   TAG_COLOR_rose: "rosé",
   NO_GCP_SE: "Você não pode fazer upload de anexos diretamente com recursos específicos de servidores. Você deve usar uma URL direta devido a problemas técnicos para recursos específicos de servidores.",
   WAITING_INDEXING: "PluralBuddy está tentando processar seu sistema. **Isso pode demorar um pouco.**\n-# **Status atual:** {{ percentage }} indexado.",
-  TOO_MANY_ALTERS: "Há integrantes demais no seu sistema PluralBuddy ({{ maxAlterCount }} integrantes). Entre em contato com o suporte PluralBuddy se você achar que isso está incorreto.",
+  TOO_MANY_ALTERS: "Há integrantes demais no seu sistema PluralBuddy (2000 integrantes). Entre em contato com o suporte PluralBuddy se você achar que isso está incorreto.",
   TOO_MANY_TAGS: "Há tags demais no seu sistema PluralBuddy (500 tags). Entre em contato com o suporte PluralBuddy se você achar que isso está incorreto. ",
   SEARCH_FORM_TITLE: "Procurando Recursos",
   SEARCH_QUERY: "Search Query",
@@ -290,7 +289,7 @@ PluralBuddy uses a **username/display name** system.
 -# Developed all major parts of PluralBuddy
 
 **Art made by @planettitan**
--# Created Tsukino, the mascot of PluralBuddy
+-# Created Tsumino, the mascot of PluralBuddy
 
 **OSS Contributions** - [PluralBuddy is Apache 2.0 licensed](https://github.com/giftedl/PluralBuddy/blob/main/LICENSE)
 -# Bot: [@LTappleseed](https://github.com/LTappleseed) (@causticdisco), [@Cosmic-Foxes](https://github.com/Cosmic-Foxes) (@cosmic.rainbow.)
@@ -559,6 +558,7 @@ Please download the JSON file sent to you and use the button to upload the attac
 > Você pode registrar mensagens de proxy feitas pelo PluralBuddy para fornecer informações sobre usuários que enviam mensagens. Você pode ter um canal que você está usando para registro de proxy.`,
   SRV_CFG_LOGS_DESC: `> O canal atual de logs desta guilda é: {{ logChannel }}`,
   SRV_CFG_LOGS_UNSET: "_Removed seleção_",
+  WARNING_EXPIRED: "This warning expired.",
   SRV_CFG_LOGS_BTN: "Definir Canal de Registro",
   SRV_CFG_PROXY_DELAY: "Definir atraso do proxy",
   SRV_CFG_PROXY_DELAY_DESC: `**Atraso do proxy**
@@ -811,15 +811,10 @@ You are attempting to edit a message with the 📝 emoji. Please enter the conte
   PT_CREATE_NEW: "Create New Proxy Tag",
   PT_DELETE: "Delete Proxy Tag",
   PT_LIMIT: "-# You can create up to 6 proxy tags.",
-
-
-  ALTER_COUNT_WARNING:
-    "Creating more than 3,000 alters may lead to longer loading and proxy times (**{{ maxAlterCount }} is the maximum**). We will not stop you, but please be mindful of that.",
-  WARNING_EXPIRED: "This warning expired.",
-  WARNING_INITIATION:
-    "-# This warning was initiated via the API from {{ emoji }} {{ application_name }}.",
+  ALTER_COUNT_WARNING: "Creating more than 3,000 alters may lead to longer loading and proxy times (**{{ maxAlterCount }} is the maximum**). We will not stop you, but please be mindful of that.",
+  WARNING_INITIATION: "-# This warning was initiated via the API from {{ emoji }} {{ application_name }}.",
   WARNING_RESPONSE: "Okay!",
   SYSTEM_OPEN_IN: "Click to open the system here.",
   OPEN_IN_TEXT: "Click below to open with {{ name }}.",
-  OPEN_IN_BTN: "Open with {{ name }}",
-} satisfies DefaultLocale;
+  OPEN_IN_BTN: "Open with {{ name }}"
+};
