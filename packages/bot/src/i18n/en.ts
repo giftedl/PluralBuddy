@@ -1104,6 +1104,7 @@ You are attempting to edit a message with the 📝 emoji. Please enter the conte
 	PT_LIMIT: "-# You can create up to 6 proxy tags.",
 
 	ALTER_COUNT_WARNING: "Creating more than 3,000 alters may lead to longer loading and proxy times (**{{ maxAlterCount }} is the maximum**). We will not stop you, but please be mindful of that.",
+	WARNING_INITIATION: "-# This warning was initiated via the API from {{ emoji }} {{ application_name }}.",
 	WARNING_RESPONSE: "Okay!",
 	SYSTEM_OPEN_IN: "Click to open the system here.",
 	OPEN_IN_TEXT: "Click below to open with {{ name }}.",
