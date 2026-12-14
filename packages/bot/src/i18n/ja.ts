@@ -1,5 +1,4 @@
 import { emojis } from "@/lib/emojis";
-import type { DefaultLocale } from "seyfert";
 export default {
   INTRODUCTION_MESSAGE: `## Welcome to PluralBuddy
 PluralBuddy is a bot designed to fill the gap for quality customizable plurality exchanges for Discord servers and users.
@@ -166,163 +165,119 @@ PluralBuddy uses a **username/display name** system.
 -# Both values can be changed at any time! Just come back to this with \`pb;edit-alter config <username>\`.
 -# Usernames can **not** have @'s or any slashes.
 -# Scroll down to see the rest of this modal.`,
-	ALTER_AFTER: `-# 🎀 Good job! Your alter is awesome!`,
-	ALTER_DISPLAY_NAME_FORM_LABEL: "Display Name",
-	ALTER_USERNAME_FORM_LABEL: "Username",
-	ALTER_SEARCH_STRING_FORM_LABEL: "Search String (max 4 chars.)",
-	ALTER_SET_PRONOUNS: "Set Pronouns",
-	TAG_DELETE: "Delete Tag",
-	ALTER_SET_DESCRIPTION: "Set Description",
-	ALTER_SET_ORDER_STRING: "Set Order String",
-	ALTER_SET_PFP: "Set Profile Picture",
-	ALTER_CREATE_PFP_DESC: "(new!) Optional.",
-	ALTER_SET_PFP_SE: "Is server-specific",
-	ALTER_SET_PFP_SE_DESC:
-		"This profile picture will only be specific to this server.",
-	ALTER_SET_TAG: "Set System Tag",
-	ALTER_SET_BANNER: "Set Banner",
-
-	TOKEN_INPUT: "PluralKit Token",
-	TOKEN_DESC: "Input the token from pk;token here.",
-
-	STORE_TOKEN_INPUT: "Store Token",
-	STORE_TOKEN_INPUT_DESC:
-		"The token will be autofilled everytime you sync and encrypted in the database.",
-	STORE_TOKEN_INPUT_DESC_2:
-		"-# Manually sync again to change the token or tell PluralBuddy to stop storing it by unchecking this box.",
-
-	INVALID_URL:
-		"This is not a valid URL. Make sure you aren't enclosing your URL in `<` or `>`",
-	ALTER_SET_PRIVACY: "Set Privacy",
-	ERROR_INVALID_ATTACHMENT_TYPE:
-		"2s – The attachment you uploaded is not an image.",
-	ERROR_INVALID_COLOR: "2t – The color you entered is not a valid hex color.",
-	ERROR_INVALID_NUMBER: "2t – The number you entered is not a valid decimal.",
-
-	SP_ERROR:
-		"There was an error while grabbing data about your Simply Plural system. Was this the right token? Did you grant the token the correct scopes?",
-
-	TAG_GENERAL:
-		"## %general% General Settings - %tag%\nTag's are specific groups your alter can be apart of. Certain values of your tag can be configured here.",
-	TAG_SET_DISPLAY_NAME_DESC:
-		"Tag display names are the only form of identification for tags. They can only be less than 100 characters.",
-	TAG_SET_COLOR_DESC:
-		"There are 17 different colors you can pick for your tag all with a unique colored icon to tell them apart.",
-	TAG_SET_PRIVACY_DESC:
-		"By default, all tag values are private. Use the button to set public values.",
-	TAG_FORM_TITLE: "Editing Tag",
-	TAG_SET_COLOR: "Set Tag Color",
-	TAG_COLOR_FORM_LABEL: "Tag Color",
-	TAG_SET_PRIVACY: "Set Tag Privacy",
-	TAG_PRIVACY_FORM_LABEL: "Tag Privacy",
-	TAG_PRIVACY_FORM_DESC: "Select all public privacy values.",
-
-	TAG_COLOR_red: "red",
-	TAG_COLOR_orange: "orange",
-	TAG_COLOR_amber: "amber",
-	TAG_COLOR_yellow: "yellow",
-	TAG_COLOR_lime: "lime",
-	TAG_COLOR_green: "green",
-	TAG_COLOR_emerald: "emerald",
-	TAG_COLOR_teal: "teal",
-	TAG_COLOR_cyan: "cyan",
-	TAG_COLOR_sky: "sky",
-	TAG_COLOR_blue: "blue",
-	TAG_COLOR_indigo: "indigo",
-	TAG_COLOR_violet: "violet",
-	TAG_COLOR_purple: "purple",
-	TAG_COLOR_fuchsia: "fuchsia",
-	TAG_COLOR_pink: "pink",
-	TAG_COLOR_rose: "rose",
-
-	NO_GCP_SE:
-		"You cannot upload attachments directly with server specific assets. You must use a direct URL due to technical issues for server-specific assets.",
-	WAITING_INDEXING:
-		"PluralBuddy is currently trying to process your system. **This may take a while.**\n-# **Current Status:** {{ percentage }} indexed.",
-	TOO_MANY_ALTERS:
-		"There are too many alters in your PluralBuddy system ({{ maxAlterCount }} alters). Please contact PluralBuddy Support if you believe that is incorrect.",
-	TOO_MANY_TAGS:
-		"There are too many tags in your PluralBuddy system (500 tags).Please contact PluralBuddy Support if you believe that is incorrect. ",
-
-	SEARCH_FORM_TITLE: "Searching Resources",
-	SEARCH_QUERY: "Search Query",
-	SEARCH_QUERY_VALUE: "Search Query Value",
-	SEARCH_QUERY_VALUE_DESC: "You can pick to query different values.",
-	SEARCH_QUERY_DISPLAY_NAME: "Display Name",
-	SEARCH_QUERY_USERNAME: "Username",
-	SEARCH_REG_EXPRESSIONS: "You can use regular expressions here.",
-	DISABLED_SYSTEM:
-		"Successfully disabled your system. You will **not** be able to proxy anymore as your entire system has been **disabled**.",
-	ENABLED_SYSTEM:
-		"Successfully enabled your system. You will be able to proxy as your entire system has been **enabled**.",
-
-	NOT_IN_LATCH: "You are not in latch mode.",
-
-	ALTER_SET_COLOR: "Set Alter Color",
-	DELETE_ALTER: "Delete Alter",
-	ALTER_SET_MODE: "Set Proxy Mode",
-	ALTER_SET_MODE_DESC: `Proxy modes describe how the alter proxies. There are three main methods for alter proxying:
+  ALTER_AFTER: `-# 🎀 Good job! Your alter is awesome!`,
+  ALTER_DISPLAY_NAME_FORM_LABEL: "Display Name",
+  ALTER_USERNAME_FORM_LABEL: "Username",
+  ALTER_SEARCH_STRING_FORM_LABEL: "Search String (max 4 chars.)",
+  ALTER_SET_PRONOUNS: "Set Pronouns",
+  TAG_DELETE: "Delete Tag",
+  ALTER_SET_DESCRIPTION: "Set Description",
+  ALTER_SET_ORDER_STRING: "Set Order String",
+  ALTER_SET_PFP: "Set Profile Picture",
+  ALTER_CREATE_PFP_DESC: "(new!) Optional.",
+  ALTER_SET_PFP_SE: "Is server-specific",
+  ALTER_SET_PFP_SE_DESC: "This profile picture will only be specific to this server.",
+  ALTER_SET_TAG: "Set System Tag",
+  ALTER_SET_BANNER: "Set Banner",
+  TOKEN_INPUT: "PluralKit Token",
+  TOKEN_DESC: "Input the token from pk;token here.",
+  STORE_TOKEN_INPUT: "Store Token",
+  STORE_TOKEN_INPUT_DESC: "The token will be autofilled everytime you sync and encrypted in the database.",
+  STORE_TOKEN_INPUT_DESC_2: "-# Manually sync again to change the token or tell PluralBuddy to stop storing it by unchecking this box.",
+  INVALID_URL: "This is not a valid URL. Make sure you aren't enclosing your URL in `<` or `>`",
+  ALTER_SET_PRIVACY: "Set Privacy",
+  ERROR_INVALID_ATTACHMENT_TYPE: "2s – The attachment you uploaded is not an image.",
+  ERROR_INVALID_COLOR: "2t – The color you entered is not a valid hex color.",
+  ERROR_INVALID_NUMBER: "2t – The number you entered is not a valid decimal.",
+  SP_ERROR: "There was an error while grabbing data about your Simply Plural system. Was this the right token? Did you grant the token the correct scopes?",
+  TAG_GENERAL: "## %general% General Settings - %tag%\nTag's are specific groups your alter can be apart of. Certain values of your tag can be configured here.",
+  TAG_SET_DISPLAY_NAME_DESC: "Tag display names are the only form of identification for tags. They can only be less than 100 characters.",
+  TAG_SET_COLOR_DESC: "There are 17 different colors you can pick for your tag all with a unique colored icon to tell them apart.",
+  TAG_SET_PRIVACY_DESC: "By default, all tag values are private. Use the button to set public values.",
+  TAG_FORM_TITLE: "Editing Tag",
+  TAG_SET_COLOR: "Set Tag Color",
+  TAG_COLOR_FORM_LABEL: "Tag Color",
+  TAG_SET_PRIVACY: "Set Tag Privacy",
+  TAG_PRIVACY_FORM_LABEL: "Tag Privacy",
+  TAG_PRIVACY_FORM_DESC: "Select all public privacy values.",
+  TAG_COLOR_red: "red",
+  TAG_COLOR_orange: "orange",
+  TAG_COLOR_amber: "amber",
+  TAG_COLOR_yellow: "yellow",
+  TAG_COLOR_lime: "lime",
+  TAG_COLOR_green: "green",
+  TAG_COLOR_emerald: "emerald",
+  TAG_COLOR_teal: "teal",
+  TAG_COLOR_cyan: "cyan",
+  TAG_COLOR_sky: "sky",
+  TAG_COLOR_blue: "blue",
+  TAG_COLOR_indigo: "indigo",
+  TAG_COLOR_violet: "violet",
+  TAG_COLOR_purple: "purple",
+  TAG_COLOR_fuchsia: "fuchsia",
+  TAG_COLOR_pink: "pink",
+  TAG_COLOR_rose: "rose",
+  NO_GCP_SE: "You cannot upload attachments directly with server specific assets. You must use a direct URL due to technical issues for server-specific assets.",
+  WAITING_INDEXING: "PluralBuddy is currently trying to process your system. **This may take a while.**\n-# **Current Status:** {{ percentage }} indexed.",
+  TOO_MANY_ALTERS: "There are too many alters in your PluralBuddy system (2000 alters). Please contact PluralBuddy Support if you believe that is incorrect.",
+  TOO_MANY_TAGS: "There are too many tags in your PluralBuddy system (500 tags).Please contact PluralBuddy Support if you believe that is incorrect. ",
+  SEARCH_FORM_TITLE: "Searching Resources",
+  SEARCH_QUERY: "Search Query",
+  SEARCH_QUERY_VALUE: "Search Query Value",
+  SEARCH_QUERY_VALUE_DESC: "You can pick to query different values.",
+  SEARCH_QUERY_DISPLAY_NAME: "Display Name",
+  SEARCH_QUERY_USERNAME: "Username",
+  SEARCH_REG_EXPRESSIONS: "You can use regular expressions here.",
+  DISABLED_SYSTEM: "Successfully disabled your system. You will **not** be able to proxy anymore as your entire system has been **disabled**.",
+  ENABLED_SYSTEM: "Successfully enabled your system. You will be able to proxy as your entire system has been **enabled**.",
+  NOT_IN_LATCH: "You are not in latch mode.",
+  ALTER_SET_COLOR: "Set Alter Color",
+  DELETE_ALTER: "Delete Alter",
+  ALTER_SET_MODE: "Set Proxy Mode",
+  ALTER_SET_MODE_DESC: `Proxy modes describe how the alter proxies. There are three main methods for alter proxying:
 > - *Nickname*: Your nickname is adjusted based on this alters display name & the system nickname convention. You are required to have the Change Nickname permission for this to work.
 > - *Webhooks*: A webhook is created with your alter & system data that will replace your message. Similar to bots like PluralKit and Tupperbox. Default mode.
 > - *Both*: Sets both a nickname and sends a webhook based on alter.`,
   ALTER_SET_PRIVACY_DESC: `By default, this alter is completely private besides for server automatic moderation and if you use command publicly. 
 (with \`-public\` at the end) Configuring this values tells PluralBuddy what to show to people that isn't yourself.`,
-
-	ALTER_DELETE: "Delete Alter",
-	SYSTEM_ADVANCED_IMPORT:
-		"Successfully performed an advanced import operation. **{{ alter-count }}** alter(s) and **{{ tag-count }}** tag(s) were affected in this import operation.",
-	ALTER_DELETE_DESC:
-		"Deleting an alter will completely remove the alter from the system without the option to undo.",
-
-	MONGO_REGEX_ERROR:
-		"This is not a valid regular expression. If you are using ( or ) or *, you should try adding two backslashes infront.",
-	PFP_SUCCESS: "Successfully updated the profile picture for @%alter%.",
-	BANNER_SUCCESS: "Successfully updated the banner for @%alter%.",
-	NOT_A_CATEGORY: "This isn't a category.",
-	RENAME_SUCCESS: "Successfully updated the username for @%alter%.",
-	TAG_RENAME_SUCCESS: "Successfully updated the display name for %tag%.",
-	DN_SUCCESS:
-		"Successfully updated the display name for @%alter% to %new-display%.",
-	DN_SUCCESS_SS:
-		"Successfully updated the display name for @%alter% to %new-display% **in %server%**.",
-	COLOR_SUCCESS: "Successfully updated the color for @%alter%.",
-	ERROR_MANUAL_PROXY:
-		"2u – There was an error while manually proxying. Please try again later.",
-	SUCCESS_PROXY: "[Your message](<%message-link%>) has been sent!",
-	CONTENT_ERROR_PROXY:
-		"2v – You must either have some text or an attachment to proxy.",
-
-	ERROR_USER_BLOCKED: "2a – This user is blocked from using PluralBuddy.",
-
-	OPERATION_HEADER: "Operation Transcript:",
-	OPERATION_DISCORD: "%clock% Expires in 30 minutes • %discord% Discord",
-	OPERATION_WEB: "%clock% Expires in 30 minutes • %web% Web (via Exchange)",
-	OPERATION_WEB_NEXT: "%clock% Expires in 30 minutes • %web% Web (via Next)",
-	SERVER_TOO_BIG:
-		"This server is too big to use the /proxy command, as it is disabled for security reasons for servers with over 30 members. Please use automatic proxying instead.",
-	OPERATION_DISCORD_AP:
-		"Switched in %server_name% (`%server_id%`) • %discord% Discord",
-	CLEARED_LATCH: "Successfully cleared the **latch alter** in %server_name%.",
-	NO_PERMISSIONS_PROXY:
-		"I cannot proxy here since I do not have `Manage Webhooks` & `Manage Messages` permissions in this channel.",
-	NICKNAME_MANUAL_PROXY:
-		"You cannot proxy here since the alter you specified is using the Nickname proxy mode, and you cannot send a normal message when using the manual proxy command. Please use automatic proxying instead.",
-	OPERATION_ID: "Operation ID: %id%",
-	OPERATION_CHANGE_NAME: "Set system name to `%name%`.",
-	OPERATION_CHANGE_NICKNAME_FORMAT: "Set nickname format to `%format%`.",
-	OPERATION_CHANGE_SE_TAG:
-		"Changed server-specific tag in %server% to `%tag%`.",
-	OPERATION_CHANGE_DISABLED: "Disabled system",
-	OPERATION_CHANGE_ENABLED: "Enabled system",
-	OPERATION_CHANGE_PRIVACY: "Set system privacy values to %privacy%.",
-	OPERATION_UNDO_SUCCESS:
-		"Successfully updated %value-count% value(s) as result of an undo action.",
-	NEW_ROLE_PREF: "Creating Role Preference...",
-	ROLE_USAGE: "Role",
-	UNABLE_TO_BE_FUNNY: "You are not permitted to use the funny commands.",
-	DISABLED_DM_REPLIES:
-		"Successfully toggled DM replies off. Use `pb;nudge-preferences` to re-enable them.",
-	ABOUT_PB: `-# **DEVELOPMENT INFO**
+  ALTER_DELETE: "Delete Alter",
+  SYSTEM_ADVANCED_IMPORT: "Successfully performed an advanced import operation. **{{ alter-count }}** alter(s) and **{{ tag-count }}** tag(s) were affected in this import operation.",
+  ALTER_DELETE_DESC: "Deleting an alter will completely remove the alter from the system without the option to undo.",
+  MONGO_REGEX_ERROR: "This is not a valid regular expression. If you are using ( or ) or *, you should try adding two backslashes infront.",
+  PFP_SUCCESS: "Successfully updated the profile picture for @%alter%.",
+  BANNER_SUCCESS: "Successfully updated the banner for @%alter%.",
+  NOT_A_CATEGORY: "This isn't a category.",
+  RENAME_SUCCESS: "Successfully updated the username for @%alter%.",
+  TAG_RENAME_SUCCESS: "Successfully updated the display name for %tag%.",
+  DN_SUCCESS: "Successfully updated the display name for @%alter% to %new-display%.",
+  DN_SUCCESS_SS: "Successfully updated the display name for @%alter% to %new-display% **in %server%**.",
+  COLOR_SUCCESS: "Successfully updated the color for @%alter%.",
+  ERROR_MANUAL_PROXY: "2u – There was an error while manually proxying. Please try again later.",
+  SUCCESS_PROXY: "[Your message](<%message-link%>) has been sent!",
+  CONTENT_ERROR_PROXY: "2v – You must either have some text or an attachment to proxy.",
+  ERROR_USER_BLOCKED: "2a – This user is blocked from using PluralBuddy.",
+  OPERATION_HEADER: "Operation Transcript:",
+  OPERATION_DISCORD: "%clock% Expires in 30 minutes • %discord% Discord",
+  OPERATION_WEB: "%clock% Expires in 30 minutes • %web% Web (via Exchange)",
+  OPERATION_WEB_NEXT: "%clock% Expires in 30 minutes • %web% Web (via Next)",
+  SERVER_TOO_BIG: "This server is too big to use the /proxy command, as it is disabled for security reasons for servers with over 30 members. Please use automatic proxying instead.",
+  OPERATION_DISCORD_AP: "Switched in %server_name% (`%server_id%`) • %discord% Discord",
+  CLEARED_LATCH: "Successfully cleared the **latch alter** in %server_name%.",
+  NO_PERMISSIONS_PROXY: "I cannot proxy here since I do not have `Manage Webhooks` & `Manage Messages` permissions in this channel.",
+  NICKNAME_MANUAL_PROXY: "You cannot proxy here since the alter you specified is using the Nickname proxy mode, and you cannot send a normal message when using the manual proxy command. Please use automatic proxying instead.",
+  OPERATION_ID: "Operation ID: %id%",
+  OPERATION_CHANGE_NAME: "Set system name to `%name%`.",
+  OPERATION_CHANGE_NICKNAME_FORMAT: "Set nickname format to `%format%`.",
+  OPERATION_CHANGE_SE_TAG: "Changed server-specific tag in %server% to `%tag%`.",
+  OPERATION_CHANGE_DISABLED: "Disabled system",
+  OPERATION_CHANGE_ENABLED: "Enabled system",
+  OPERATION_CHANGE_PRIVACY: "Set system privacy values to %privacy%.",
+  OPERATION_UNDO_SUCCESS: "Successfully updated %value-count% value(s) as result of an undo action.",
+  NEW_ROLE_PREF: "Creating Role Preference...",
+  ROLE_USAGE: "Role",
+  UNABLE_TO_BE_FUNNY: "You are not permitted to use the funny commands.",
+  DISABLED_DM_REPLIES: "Successfully toggled DM replies off. Use `pb;nudge-preferences` to re-enable them.",
+  ABOUT_PB: `-# **DEVELOPMENT INFO**
 > PluralBuddy Build %version% · \`%branch%\`
 
 -# **ABOUT PLURALBUDDY**
@@ -335,7 +290,7 @@ PluralBuddy uses a **username/display name** system.
 -# Developed all major parts of PluralBuddy
 
 **Art made by @planettitan**
--# Created Tsukino, the mascot of PluralBuddy
+-# Created Tsumino, the mascot of PluralBuddy
 
 **OSS Contributions** - [PluralBuddy is Apache 2.0 licensed](https://github.com/giftedl/PluralBuddy/blob/main/LICENSE)
 -# Bot: [@LTappleseed](https://github.com/LTappleseed) (@causticdisco), [@Cosmic-Foxes](https://github.com/Cosmic-Foxes) (@cosmic.rainbow.)
@@ -349,130 +304,88 @@ PluralBuddy uses a **username/display name** system.
 -# **LINKS**
 > -# %github% [GitHub](https://github.com) · %docs% [Docs](https://pluralbuddy.app)
 > -# [Terms of Service](<https://pluralbuddy.app/docs/policies/terms>) · [Privacy Policy](<https://pluralbuddy.app/docs/policies/privacy>)`,
-
-	TAG_ASSIGN_ALTER: "Assign Tag",
-	SET_AUTO_PROXY_SRV:
-		"Successfully set proxy mode to **%mode%** for your system in **%server_name%**.",
-	SET_AUTO_PROXY_GLOBAL:
-		"Successfully set proxy mode to **%mode%** for your system everywhere.",
-	SET_AUTO_PROXY_CUSTOM:
-		"Successfully changed control of your proxy mode to **%app%** in **%server_name%**. **%app%** will be able to control your front state until you disable this auto proxy mode.",
-	SET_AUTO_PROXY_CUSTOM_GLOBAL:
-		"Successfully changed control of your proxy mode to **%app%** everywhere. **%app%** will be able to control your front state until you disable this auto proxy mode.",
-	SET_AUTO_PROXY_DMS:
-		"Successfully set proxy mode to **%mode%** for your system in that server.",
-	TAG_ALREADY_ASSIGNED: "**%tag%** has already been assigned to **@%alter%.",
-	ASSIGNED_TAG: "**%tag%** has been successfully assigned to **@%alter%**.",
-	FORBIDDEN: "You do not have permission on this server to do this action.",
-	ERROR_FAILED_TO_UPLOAD_TO_GCP:
-		"2d – Failed to upload the image to Google Cloud Platform. Please try again later.",
-	DN_ERROR_SE: "2e – You cannot use this command in DM's.",
-	SYSTEM_SET_NAME: "Successfully changed the name of your system to %name%",
-	SYSTEM_SET_LATCH_DELAY:
-		"Successfully changed the latch delay to %delay%. Latch alters will be cleared after that time period.",
-	SYSTEM_SET_PRONOUNS:
-		"Successfully changed the pronouns of your system to %pronouns%",
-	SYSTEM_SET_SYSTEM_TAG:
-		"Successfully changed the system tag of your system to %tag%",
-	OPERATION_SYSTEM_SET_SYSTEM_TAG:
-		"Changed the system tag of your system to %tag%",
-	OPERATION_AVATAR: "Set system avatar to a **[new image](<%link%>)**.",
-	OPERATION_AVATAR_UNDEFINED: "Reset system avatar",
-	OPERATION_BANNER: "Set system banner to a **[new image](<%link%>)**.",
-	OPERATION_BANNER_UNDEFINED: "Reset system banner",
-	OPERATION_DESCRIPTION: "Set system description to:\n > %description%",
-	OPERATION_PRONOUNS: "Set system pronouns to %pronouns%.",
-	OPERATION_LATCH_DELAY: "Set latch delay to %delay%.",
-	OPERATION_FALLBACK: "Set `%property%` to `%value%`",
-	OPERATION_SYSTEM_TOGGLE_PROXY_TAGS: "Toggled proxy tags on the system.",
-	OPERATION_SYSTEM_TOGGLE_PRONOUNS:
-		"Toggled displaying pronouns on the system.",
-	OPERATION_SYSTEM_TOGGLE_TYPING_STATUS: "Toggled typing status on the system.",
-	OPERATION_SYSTEM_PREFER_ACCESSIBLITY:
-		"Toggled prefer accessiblity mode on the system.",
-	OPERATION_FLIPPED_DT: "Toggled left side display tags on the system.",
-	OPERATION_FLIPPED_CASE_INSENS_PROXIES:
-		"Toggled case insensitive proxying on this system.",
-	OPERATION_FLIPPED_PUBLIC_DEFAULT: "Toggled public defaulting on this system.",
-
-	EDIT_MESSAGE: "Editing message",
-	MESSAGE_CONTENTS: "New Message Contents",
-	BLOCKLIST_USER: "Blocklist User ID",
-	NUDGE_BLOCKLIST: "Nudge Blocklist",
-
-	SUCCESSFULLY_REMOVED_MESSAGE: "Successfully deleted that message.",
-	SUCCESSFULLY_EDITED_MESSAGE:
-		"Successfully edited [that message](<%message%>).",
-
-	NUDGE_SNOOZE: "Permanently snooze nudges",
-	BLOCK_SNOOZE: "Block this user from nudging you",
-
-	ERROR_OWN_MESSAGE:
-		"2c – You do not own this message or this wasn't sent by PluralBuddy.",
-	NOT_RECENT_ENOUGH:
-		"2z – You do not have a message in this channel recent enough in this channel __**or**__ the message you replied to isn't valid anymore.",
-	DISABLE_NUDGING_DONE: "Successfully disabled nudging for yourself.",
-	USER_CANNOT_BE_NUDGED: "2aa – This user cannot be nudged.",
-	USER_ALREADY_BLOCKED: "2ab – This user has already been blocked.",
-	USER_NOT_BLOCKED: "2ac – This user hasn't been blocked yet.",
-
-	SUCCESSFULLY_BLOCKED: "Successfully blocked that user.",
-	MESSAGE_NOT_MINE: "2af – This message isn't mine.",
-	DATA_DOESNT_EXIST:
-		"2ae – The alter or system associated with the message doesn't exist anymore. (?)",
-	INSUFFICIENT_DATA_SIZE:
-		"2ad – There is not a sufficient amount of resources under your user context to continue with this operation.",
-	INSUFFICIENT_USER_PERMISSIONS:
-		"2ag – You do not have permission to edit this information.",
-
-	SUCCESS_CHANGED_SERVER_PREFIXES:
-		"This server now has the following prefixes: \n%prefixes%",
-	SUCCESS_ADD_ITEM_BLOCKED: "%item% has been blocked successfully.",
-	SUCCESS_REMOVE_ITEM_BLOCKED: "%item% has been unblocked successfully.",
-	SUCCESS_CHANGED_SERVER_BLOCKS:
-		"This server now has the following block configuration: \n%block_items%",
-	PREFIX_ALREADY_EXISTS:
-		"That prefix already exists or there is a duplicate in the array.",
-	BLOCK_ALREADY_EXISTS: "That role or channel is already blocked.",
-	SUCCESS_ADD_MANAGER_ROLE:
-		"%item% has been added to the manager role list successfully.",
-	SUCCESS_CHANGED_MANAGER_BLOCKS:
-		"This server now has the following manager role configuration: \n%manager_roles%",
-	LATCH_DELAY_INVALID:
-		"Latch delays cannot be longer than 10 hours, or be an invalid input. ",
-	MANAGER_ALREADY_EXISTS:
-		"That manager role is already on the manager role list.",
-	SUCCESS_REMOVE_MANAGER_ROLE:
-		"%item% has been removed from the manager role list successfully.",
-
-	REQUIRE_TAG_ENABLED:
-		"All systems will now be required to enable display tags in order to proxy.",
-	REQUIRE_TAG_DISABLED:
-		"All systems will no longer be required to enable display tags to proxy.",
-	ERROR_DOESNT_EXIST: "That error doesn't exist. Has it already been cleared?",
-	FEATURE_DISABLED_GUILD: "That feature is disabled on this guild.",
-	FEATURE_DISABLED_CHANNEL: "This channel is disabled from using PluralBuddy.",
-	LOGGING_CHANNEL_SET:
-		"Successfuly set that channel as a logging channel for this guild.",
-	ROLE_PREFERENCE_ALREADY_EXISTS: "That role preference already exists.",
-	ROLE_PREFERENCE_DOESNT_EXIST: "That role preference doesn't exist.",
-	ROLE_PREFERENCE_SEARCH: "Searching Roles",
-	REPROXIED_MESSAGE: "Successfully reproxied the message.",
-	ERRORS_SEARCH: "Searching Errors",
-	ROLE_CONTENTS: "Role Container Contents",
-	ROLE_COLOR: "Role Container Color",
-	ROLE_LOCATION: "Role Container Location",
-	FORM_ROLE_CONFIG: "Editing Role Configuration",
-	DELAY_CHANGED:
-		"The server proxy delay has been updated to %seconds% seconds (%ms%ms).",
-	ROLE_NO_SPECIAL_CONFIG: "This role doesn't have a special configuration.",
-	SET_CONTAINERS_CONTENT:
-		"Successfully set/cleared the role container <@&%role%>'s content. Above is a preview of the new role container.",
-	SET_CONTAINERS_COLOR:
-		"Successfully set/cleared the role container <@&%role%>'s color. Above is a preview of the new role container.",
-	SET_CONTAINERS_LOCATION:
-		"Successfully set/cleared the role container <@&%role%>'s location. Above is a preview of the new role container.",
-	DISABLED_FEATURE: `Successfully disabled that feature.
+  TAG_ASSIGN_ALTER: "Assign Tag",
+  SET_AUTO_PROXY_SRV: "Successfully set proxy mode to **%mode%** for your system in **%server_name%**.",
+  SET_AUTO_PROXY_GLOBAL: "Successfully set proxy mode to **%mode%** for your system everywhere.",
+  SET_AUTO_PROXY_CUSTOM: "Successfully changed control of your proxy mode to **%app%** in **%server_name%**. **%app%** will be able to control your front state until you disable this auto proxy mode.",
+  SET_AUTO_PROXY_CUSTOM_GLOBAL: "Successfully changed control of your proxy mode to **%app%** everywhere. **%app%** will be able to control your front state until you disable this auto proxy mode.",
+  SET_AUTO_PROXY_DMS: "Successfully set proxy mode to **%mode%** for your system in that server.",
+  TAG_ALREADY_ASSIGNED: "**%tag%** has already been assigned to **@%alter%.",
+  ASSIGNED_TAG: "**%tag%** has been successfully assigned to **@%alter%**.",
+  FORBIDDEN: "You do not have permission on this server to do this action.",
+  ERROR_FAILED_TO_UPLOAD_TO_GCP: "2d – Failed to upload the image to Google Cloud Platform. Please try again later.",
+  DN_ERROR_SE: "2e – You cannot use this command in DM's.",
+  SYSTEM_SET_NAME: "Successfully changed the name of your system to %name%",
+  SYSTEM_SET_LATCH_DELAY: "Successfully changed the latch delay to %delay%. Latch alters will be cleared after that time period.",
+  SYSTEM_SET_PRONOUNS: "Successfully changed the pronouns of your system to %pronouns%",
+  SYSTEM_SET_SYSTEM_TAG: "Successfully changed the system tag of your system to %tag%",
+  OPERATION_SYSTEM_SET_SYSTEM_TAG: "Changed the system tag of your system to %tag%",
+  OPERATION_AVATAR: "Set system avatar to a **[new image](<%link%>)**.",
+  OPERATION_AVATAR_UNDEFINED: "Reset system avatar",
+  OPERATION_BANNER: "Set system banner to a **[new image](<%link%>)**.",
+  OPERATION_BANNER_UNDEFINED: "Reset system banner",
+  OPERATION_DESCRIPTION: "Set system description to:\n > %description%",
+  OPERATION_PRONOUNS: "Set system pronouns to %pronouns%.",
+  OPERATION_LATCH_DELAY: "Set latch delay to %delay%.",
+  OPERATION_FALLBACK: "Set `%property%` to `%value%`",
+  OPERATION_SYSTEM_TOGGLE_PROXY_TAGS: "Toggled proxy tags on the system.",
+  OPERATION_SYSTEM_TOGGLE_PRONOUNS: "Toggled displaying pronouns on the system.",
+  OPERATION_SYSTEM_TOGGLE_TYPING_STATUS: "Toggled typing status on the system.",
+  OPERATION_SYSTEM_PREFER_ACCESSIBLITY: "Toggled prefer accessiblity mode on the system.",
+  OPERATION_FLIPPED_DT: "Toggled left side display tags on the system.",
+  OPERATION_FLIPPED_CASE_INSENS_PROXIES: "Toggled case insensitive proxying on this system.",
+  OPERATION_FLIPPED_PUBLIC_DEFAULT: "Toggled public defaulting on this system.",
+  EDIT_MESSAGE: "Editing message",
+  MESSAGE_CONTENTS: "New Message Contents",
+  BLOCKLIST_USER: "Blocklist User ID",
+  NUDGE_BLOCKLIST: "Nudge Blocklist",
+  SUCCESSFULLY_REMOVED_MESSAGE: "Successfully deleted that message.",
+  SUCCESSFULLY_EDITED_MESSAGE: "Successfully edited [that message](<%message%>).",
+  NUDGE_SNOOZE: "Permanently snooze nudges",
+  BLOCK_SNOOZE: "Block this user from nudging you",
+  ERROR_OWN_MESSAGE: "2c – You do not own this message or this wasn't sent by PluralBuddy.",
+  NOT_RECENT_ENOUGH: "2z – You do not have a message in this channel recent enough in this channel __**or**__ the message you replied to isn't valid anymore.",
+  DISABLE_NUDGING_DONE: "Successfully disabled nudging for yourself.",
+  USER_CANNOT_BE_NUDGED: "2aa – This user cannot be nudged.",
+  USER_ALREADY_BLOCKED: "2ab – This user has already been blocked.",
+  USER_NOT_BLOCKED: "2ac – This user hasn't been blocked yet.",
+  SUCCESSFULLY_BLOCKED: "Successfully blocked that user.",
+  MESSAGE_NOT_MINE: "2af – This message isn't mine.",
+  DATA_DOESNT_EXIST: "2ae – The alter or system associated with the message doesn't exist anymore. (?)",
+  INSUFFICIENT_DATA_SIZE: "2ad – There is not a sufficient amount of resources under your user context to continue with this operation.",
+  INSUFFICIENT_USER_PERMISSIONS: "2ag – You do not have permission to edit this information.",
+  SUCCESS_CHANGED_SERVER_PREFIXES: "This server now has the following prefixes: \n%prefixes%",
+  SUCCESS_ADD_ITEM_BLOCKED: "%item% has been blocked successfully.",
+  SUCCESS_REMOVE_ITEM_BLOCKED: "%item% has been unblocked successfully.",
+  SUCCESS_CHANGED_SERVER_BLOCKS: "This server now has the following block configuration: \n%block_items%",
+  PREFIX_ALREADY_EXISTS: "That prefix already exists or there is a duplicate in the array.",
+  BLOCK_ALREADY_EXISTS: "That role or channel is already blocked.",
+  SUCCESS_ADD_MANAGER_ROLE: "%item% has been added to the manager role list successfully.",
+  SUCCESS_CHANGED_MANAGER_BLOCKS: "This server now has the following manager role configuration: \n%manager_roles%",
+  LATCH_DELAY_INVALID: "Latch delays cannot be longer than 10 hours, or be an invalid input. ",
+  MANAGER_ALREADY_EXISTS: "That manager role is already on the manager role list.",
+  SUCCESS_REMOVE_MANAGER_ROLE: "%item% has been removed from the manager role list successfully.",
+  REQUIRE_TAG_ENABLED: "All systems will now be required to enable system tags in order to proxy.",
+  REQUIRE_TAG_DISABLED: "All systems will no longer be required to enable system tags to proxy.",
+  ERROR_DOESNT_EXIST: "That error doesn't exist. Has it already been cleared?",
+  FEATURE_DISABLED_GUILD: "That feature is disabled on this guild.",
+  FEATURE_DISABLED_CHANNEL: "This channel is disabled from using PluralBuddy.",
+  LOGGING_CHANNEL_SET: "Successfuly set that channel as a logging channel for this guild.",
+  ROLE_PREFERENCE_ALREADY_EXISTS: "That role preference already exists.",
+  ROLE_PREFERENCE_DOESNT_EXIST: "That role preference doesn't exist.",
+  ROLE_PREFERENCE_SEARCH: "Searching Roles",
+  REPROXIED_MESSAGE: "Successfully reproxied the message.",
+  ERRORS_SEARCH: "Searching Errors",
+  ROLE_CONTENTS: "Role Container Contents",
+  ROLE_COLOR: "Role Container Color",
+  ROLE_LOCATION: "Role Container Location",
+  FORM_ROLE_CONFIG: "Editing Role Configuration",
+  DELAY_CHANGED: "The server proxy delay has been updated to %seconds% seconds (%ms%ms).",
+  ROLE_NO_SPECIAL_CONFIG: "This role doesn't have a special configuration.",
+  SET_CONTAINERS_CONTENT: "Successfully set/cleared the role container <@&%role%>'s content. Above is a preview of the new role container.",
+  SET_CONTAINERS_COLOR: "Successfully set/cleared the role container <@&%role%>'s color. Above is a preview of the new role container.",
+  SET_CONTAINERS_LOCATION: "Successfully set/cleared the role container <@&%role%>'s location. Above is a preview of the new role container.",
+  DISABLED_FEATURE: `Successfully disabled that feature.
 
 **%name%**
 > %description%`,
@@ -646,6 +559,7 @@ Please download the JSON file sent to you and use the button to upload the attac
 > You can log messages proxied by PluralBuddy to provide insight on users sending messages. You can have one channel that you are using for proxy logging.`,
   SRV_CFG_LOGS_DESC: `> This guild's current logging channel is: {{ logChannel }}`,
   SRV_CFG_LOGS_UNSET: "_Unset_",
+  WARNING_EXPIRED: "This warning expired.",
   SRV_CFG_LOGS_BTN: "Set Logging Channel",
   SRV_CFG_PROXY_DELAY: "Set Proxy Delay",
   SRV_CFG_PROXY_DELAY_DESC: `**Proxy Delay**
@@ -661,12 +575,10 @@ Please download the JSON file sent to you and use the button to upload the attac
   ERROR_LOG_SEARCHING_FOR: "· Searching for {{ query }}",
   FEATURE_FLAGS_TITLE: `## Feature Flags - {{ guildName }}
 > Feature flags allow you to control certain smaller features used on PluralBuddy.`,
-
-	FEATURE_D: "Disable",
-	FEATURE_E: "Enable",
-
-	ROLE_TOP: "-# <@&{{ roleId }}> • ID: `{{ roleId }}`",
-	ROLE_CONFIG_TITLE: `## Role Configuration - <@&{{ roleId }}>
+  FEATURE_D: "Disable",
+  FEATURE_E: "Enable",
+  ROLE_TOP: "-# <@&{{ roleId }}> • ID: `{{ roleId }}`",
+  ROLE_CONFIG_TITLE: `## Role Configuration - <@&{{ roleId }}>
 > The role configuration allows you to add specific containers to proxied messages indicating they are from a user with a specific role.`,
   ROLE_CONTAINER_CONTENTS_BTN: "Edit Container Contents",
   ROLE_CONTAINER_CONTENTS_DESC: `**Role Container Contents**
@@ -697,113 +609,72 @@ There is an example below of what an example proxy with this role would look lik
 > - *Alter Mode*: All messages sent from this system will proxy on an alter. Proxy tags added to the end of your message will mean nothing, as all messages will proxy with an alter regardless of proxy tags. **This requires to select an alter.**
 > - *Latch Mode*: The alter from the last proxied messages featuring proxy tags will be selected for future messages. A starting alter is not required, however can be set.
 > - *Off*: Using proxy tags will proxy an alter, otherwise a normal message is sent.`,
-
-	EXPORT_SYS_BTN: "Export System",
-	EXPORT_SYS_DESC:
-		"Exporting the system will simply export all data from the system and send it to your DM's. Ensure your DM's are open to PluralBuddy before exporting.",
-
-	EXTERNAL_EXPORT_SYS_DESC:
-		"You can externally export to another service by hitting the service you'd like to export to below:",
-
-	IMPORT_SYS_BTN: "Import System",
-	IMPORT_SYS_DESC:
-		"Importing your system will allow you to take data from other bots in various import modes.",
-
-	DANGER_ZONE_TITLE: "## Danger Zone",
-	SYSTEM_E: "Enable System",
-	SYSTEM_D: "Disable System",
-	SYSTEM_D_DESC:
-		"Disabling a system will disable **proxying** in all servers and can be undone at a later date. **All of your alters, tags and other system assets will still be accessible, however __you WILL NOT be able to proxy__**.",
-	DELETE_SYS_BTN: "Delete System",
-	DELETE_SYS_DESC:
-		"**This cannot be undone**. Deleting your system will **delete your system data __along with all other alters, tags, and other system assets__**. **__USE THIS WITH CAUTION__**.",
-
-	ALTERS_TITLE: "## Alters",
-	NO_PUBLIC_ALTERS_DESC: "*There are no public-facing alters in this page.*",
-	ALTERS_PAGINATION: `-# Page {{ page }}/{{ maxPage }} · Found {{ alters }}/{{ maxAlters }} alter(s) in {{ time }}ms{{ possibleSearchQuery }}`,
-	ALTERS_POSSIBLE_SQ: `· Querying for {{ query }}`,
-	ALTER_EDIT: "Edit Alter",
-	NEW_TAG_BTN: "Create new tag",
-
-	TAG_TITLE: "## Tags",
-	TAG_EDIT: "Edit Tag",
-	TAGS_PAGINATION: `-# Page {{ page }}/{{ maxPage }} · Found {{ alters }}/{{ maxAlters }} tag(s) in {{ time }}ms{{ possibleSearchQuery }}`,
-
-	S_PUBLIC_PROFILE_TITLE: `## Public Profile - @{{ systemName }}\nYour public profile is what your system looks like to other users when they identify your messages.`,
-
-	IMPORT_SETTINGS_TITLE: `## Import data from another bot`,
-	IMPORT_SETTINGS_DESC: `Importing from another bot allows you to replace or add data from your other bots, or do both as a combination.`,
-
-	REPLACE_DESC:
-		"Replace will replace existing data in your system with data. Does not make new system data.",
-	REPLACE_NAME: "Replace",
-	ADD_DESC: "Add will add new tags and alters from another bot.",
-	ADD_NAME: "Add",
-	FULL_IMPORT_DESC:
-		"Full import mode will both replace existing alters and add new ones.",
-	FULL_IMPORT_NAME: "Full Import",
-	DELETE_IMPORT_DESC:
-		"Delete import mode will remove existing alters/tags missing from the import.",
-	DELETE_NAME: "Delete",
-
-	EXISTING_ALTER: "An alter with that username already exists. Pick another.",
-
-	ALTER_COUNT_LABEL: "**Alter Count:** ",
-
-	SELF_REACTION_ERR: "Unable to remove self-reaction",
-	SELF_REACTION_DESC:
-		"PluralBuddy was unable to remove the loading emoji when attempting to perform a [Context Menu Action](<https://pluralbuddy.app/docs/pluralbuddy/context-actions>).",
-	REACTION_ERR: "Unable to remove user reaction",
-
-	REPLY_IN_RESPONSE: "-# {{ reply }} In response to: {{ link }}",
-	AWAKE:
-		"Hi! I'm awake, running PluralBuddy `{{ buildNumber }}/{{ branch }}`.",
-
-	LINK_INVITE: "Invite",
-	LINK_SUPPORT: "Support",
-	LINK_DOCS: "Docs",
-
-	DISPLAY_TAG_ENFORCE: "Display Tag Enforcement Policy",
-	DISPLAY_TAG_ENFORCE_DESC:
-		"This user cannot proxy in this server without a system tag due to the system display tag enforcement policy. Enable system tags by using the button on the right.",
-
-	NO_DM_CHANNELS: "You cannot proxy inside of DM channels. Sorry!",
-	NOTIFIED_1:
-		"-# You were notified of this action due to your association with your PluralBuddy alter.",
-	NOTIFIED_2:
-		"-# Developed as open-source software @ [pluralbuddy.app](<https://pluralbuddy.app>)",
-	OPT_OUT_DMS: "Opt-out of DMs",
-	UNDO_BTN: "Undo Operation",
-	EXPIRED: "Expired",
-	NOT_ORIGINAL_RECIPIENT: "You are not the original recipient of the message.",
-
-	IMPORT_REQ_DESC:
-		"In order to submit your import data from another bot, you must put it into the PluralBuddy dashboard.",
-	IMPORT_REQ_WAITING:
-		"-# Waiting for response...\n-# This expires in 15 minutes.",
-
-	VIEW_DASH: "View on Dashboard",
-
-	INCLUDE_PROXY_TAGS_DESC:
-		"Include proxy tags will remove the automatic omitting of proxy tags from the result message sent by PluralBuddy.",
-	INCLUDE_PROXY_TAGS_BTN: "Include Proxy Tags",
-	INCLUDE_PROXY_TAGS_OFF_BTN: "Disable Including Proxy Tags",
-	INCLUDE_PRONOUNS_DESC:
-		"Including pronouns will add pronouns to the webhook name every time you proxy in parentheses.",
-	INCLUDE_PRONOUNS_BTN: "Include Pronouns",
-	INCLUDE_PRONOUNS_OFF_BTN: "Disable Including Pronouns",
-	PREFER_ACCESSIBLITY_BTN: "Prefer Accessiblity",
-	PREFER_ACCESSIBLITY_OFF_BTN: "Disable Prefer Accessibility",
-	PREFER_ACCESSIBLITY_DESC:
-		"PluralBuddy will prefer accessiblity over looks/data visiblity. Some text may be farther apart, bold, or not visible in this mode.",
-
-	VALIDATION_TAG_ERROR: "There was an error while creating that tag:",
-	ERROR_CREATING_WEBHOOK_TITLE:
-		"Error while creating webhook for <#{{ channelId }}>",
-	ERROR_CREATING_WEBHOOK_DESC:
-		"There was an error while creating the corresponding webhook for <#{{ channelId }}>. Check if PluralBuddy has the correct permissions in that channel.",
-
-	SET_LANGUAGE_DESC: `## {{ gear }} Set PluralBuddy language
+  EXPORT_SYS_BTN: "Export System",
+  EXPORT_SYS_DESC: "Exporting the system will simply export all data from the system and send it to your DM's. Ensure your DM's are open to PluralBuddy before exporting.",
+  EXTERNAL_EXPORT_SYS_DESC: "You can externally export to another service by hitting the service you'd like to export to below:",
+  IMPORT_SYS_BTN: "Import System",
+  IMPORT_SYS_DESC: "Importing your system will allow you to take data from other bots in various import modes.",
+  DANGER_ZONE_TITLE: "## Danger Zone",
+  SYSTEM_E: "Enable System",
+  SYSTEM_D: "Disable System",
+  SYSTEM_D_DESC: "Disabling a system will disable **proxying** in all servers and can be undone at a later date. **All of your alters, tags and other system assets will still be accessible, however __you WILL NOT be able to proxy__**.",
+  DELETE_SYS_BTN: "Delete System",
+  DELETE_SYS_DESC: "**This cannot be undone**. Deleting your system will **delete your system data __along with all other alters, tags, and other system assets__**. **__USE THIS WITH CAUTION__**.",
+  ALTERS_TITLE: "## Alters",
+  NO_PUBLIC_ALTERS_DESC: "*There are no public-facing alters in this page.*",
+  ALTERS_PAGINATION: `-# Page {{ page }}/{{ maxPage }} · Found {{ alters }}/{{ maxAlters }} alter(s) in {{ time }}ms{{ possibleSearchQuery }}`,
+  ALTERS_POSSIBLE_SQ: `· Querying for {{ query }}`,
+  ALTER_EDIT: "Edit Alter",
+  NEW_TAG_BTN: "Create new tag",
+  TAG_TITLE: "## Tags",
+  TAG_EDIT: "Edit Tag",
+  TAGS_PAGINATION: `-# Page {{ page }}/{{ maxPage }} · Found {{ alters }}/{{ maxAlters }} tag(s) in {{ time }}ms{{ possibleSearchQuery }}`,
+  S_PUBLIC_PROFILE_TITLE: `## Public Profile - @{{ systemName }}\nYour public profile is what your system looks like to other users when they identify your messages.`,
+  IMPORT_SETTINGS_TITLE: `## Import data from another bot`,
+  IMPORT_SETTINGS_DESC: `Importing from another bot allows you to replace or add data from your other bots, or do both as a combination.`,
+  REPLACE_DESC: "Replace will replace existing data in your system with data. Does not make new system data.",
+  REPLACE_NAME: "Replace",
+  ADD_DESC: "Add will add new tags and alters from another bot. Does not replace existing alter or tag data.",
+  ADD_NAME: "Add",
+  FULL_IMPORT_DESC: "Full import mode will both replace existing alters and add new ones.",
+  FULL_IMPORT_NAME: "Full Import",
+  DELETE_IMPORT_DESC: "Delete import mode will remove existing alters/tags missing from the import.",
+  DELETE_NAME: "Delete",
+  EXISTING_ALTER: "An alter with that username already exists. Pick another.",
+  ALTER_COUNT_LABEL: "**Alter Count:** ",
+  SELF_REACTION_ERR: "Unable to remove self-reaction",
+  SELF_REACTION_DESC: "PluralBuddy was unable to remove the loading emoji when attempting to perform a [Context Menu Action](<https://pb.giftedly.dev/docs/pluralbuddy/context-actions>).",
+  REACTION_ERR: "Unable to remove user reaction",
+  REPLY_IN_RESPONSE: "-# {{ reply }} In response to: {{ link }}",
+  AWAKE: "Hi! I'm awake, running PluralBuddy `{{ buildNumber }}/{{ branch }}`.",
+  LINK_INVITE: "Invite",
+  LINK_SUPPORT: "Support",
+  LINK_DOCS: "Docs",
+  DISPLAY_TAG_ENFORCE: "Display Tag Enforcement Policy",
+  DISPLAY_TAG_ENFORCE_DESC: "This user cannot proxy in this server without a system tag due to the system display tag enforcement policy. Enable system tags by going into `pb;system config` -> \"Public Profile\".",
+  NO_DM_CHANNELS: "You cannot proxy inside of DM channels. Sorry!",
+  NOTIFIED_1: "-# You were notified of this action due to your association with your PluralBuddy alter.",
+  NOTIFIED_2: "-# Developed as open-source software @ [pb.giftedly.dev](<https://pb.giftedly.dev>)",
+  OPT_OUT_DMS: "Opt-out of DMs",
+  UNDO_BTN: "Undo Operation",
+  EXPIRED: "Expired",
+  NOT_ORIGINAL_RECIPIENT: "You are not the original recipient of the message.",
+  IMPORT_REQ_DESC: "In order to submit your import data from another bot, you must put it into the PluralBuddy dashboard.",
+  IMPORT_REQ_WAITING: "-# Waiting for response...\n-# This expires in 15 minutes.",
+  VIEW_DASH: "View on Dashboard",
+  INCLUDE_PROXY_TAGS_DESC: "Include proxy tags will remove the automatic omitting of proxy tags from the result message sent by PluralBuddy.",
+  INCLUDE_PROXY_TAGS_BTN: "Include Proxy Tags",
+  INCLUDE_PROXY_TAGS_OFF_BTN: "Disable Including Proxy Tags",
+  INCLUDE_PRONOUNS_DESC: "Including pronouns will add pronouns to the webhook name every time you proxy in parentheses.",
+  INCLUDE_PRONOUNS_BTN: "Include Pronouns",
+  INCLUDE_PRONOUNS_OFF_BTN: "Disable Including Pronouns",
+  PREFER_ACCESSIBLITY_BTN: "Prefer Accessiblity",
+  PREFER_ACCESSIBLITY_OFF_BTN: "Disable Prefer Accessibility",
+  PREFER_ACCESSIBLITY_DESC: "PluralBuddy will prefer accessiblity over looks/data visiblity. Some text may be farther apart, bold, or not visible in this mode.",
+  VALIDATION_TAG_ERROR: "There was an error while creating that tag:",
+  ERROR_CREATING_WEBHOOK_TITLE: "Error while creating webhook for <#{{ channelId }}>",
+  ERROR_CREATING_WEBHOOK_DESC: "There was an error while creating the corresponding webhook for <#{{ channelId }}>. Check if PluralBuddy has the correct permissions in that channel.",
+  SET_LANGUAGE_DESC: `## {{ gear }} Set PluralBuddy language
 You can set the language that PluralBuddy uses while using commands. If a string isn't found, there is a fallback to the English version.
 
 {{ languages }}`,
@@ -937,20 +808,14 @@ PluralBuddy can sync your PluralKit members either one-way or two-way, automatic
   EDIT_REACTING_TOP: `-# For future reference, you can reply to a message with \`{{ prefix }}edit\` to edit that message.
 	
 You are attempting to edit a message with the 📝 emoji. Please enter the contents of the new message contents with the button below.`,
-
-	EDIT_MESSAGE_BTN: "Edit Message",
-
-	PT_CREATE_NEW: "Create New Proxy Tag",
-	PT_DELETE: "Delete Proxy Tag",
-	PT_LIMIT: "-# You can create up to 6 proxy tags.",
-  
-  ALTER_COUNT_WARNING:
-    "Creating more than 3,000 alters may lead to longer loading and proxy times (**{{ maxAlterCount }} is the maximum**). We will not stop you, but please be mindful of that.",
-  WARNING_EXPIRED: "This warning expired.",
-  WARNING_INITIATION:
-    "-# This warning was initiated via the API from {{ emoji }} {{ application_name }}.",
+  EDIT_MESSAGE_BTN: "Edit Message",
+  PT_CREATE_NEW: "Create New Proxy Tag",
+  PT_DELETE: "Delete Proxy Tag",
+  PT_LIMIT: "-# You can create up to 6 proxy tags.",
+  ALTER_COUNT_WARNING: "Creating more than 3,000 alters may lead to longer loading and proxy times (**{{ maxAlterCount }} is the maximum**). We will not stop you, but please be mindful of that.",
+  WARNING_INITIATION: "-# This warning was initiated via the API from {{ emoji }} {{ application_name }}.",
   WARNING_RESPONSE: "Okay!",
   SYSTEM_OPEN_IN: "Click to open the system here.",
   OPEN_IN_TEXT: "Click below to open with {{ name }}.",
-  OPEN_IN_BTN: "Open with {{ name }}",
-} satisfies DefaultLocale;
+  OPEN_IN_BTN: "Open with {{ name }}"
+};
