@@ -1,35 +1,32 @@
 openapi: 3.1.0
-info: 
+info:
   title: PluralBuddy API
   version: 1.0.0
-servers: 
+servers:
   - url: https://pb.giftedly.dev/api
-security: 
-  - bearerAuth: 
-      []
-    apiKeyCookie: 
-      []
-    oAuth2: 
-      []
-components: 
-  securitySchemes: 
-    apiKeyCookie: 
+security:
+  - bearerAuth: []
+    apiKeyCookie: []
+    oAuth2: []
+components:
+  securitySchemes:
+    apiKeyCookie:
       type: apiKey
       in: cookie
       name: apiKeyCookie
       description: API Key authentication via cookie
-    bearerAuth: 
+    bearerAuth:
       type: http
       scheme: bearer
       description: Bearer token authentication
-    oAuth2: 
+    oAuth2:
       type: oauth2
       description: OAuth 2.1 authentication
-      flows: 
-        authorizationCode: 
+      flows:
+        authorizationCode:
           authorizationUrl: https://pb.giftedly.dev/api/auth/oauth2/authorize
           tokenUrl: https://pb.giftedly.dev/api/auth/oauth2/token
-          scopes: 
+          scopes:
             profile: Read profile
             openid: Read user ID
             email: Read (fake) user email
@@ -42,10 +39,10 @@ components:
             system:read: Read system data
             system:write: Write to system data
             system:admin: "Read/write to alter, tags & system data."
-        clientCredentials: 
+        clientCredentials:
           authorizationUrl: https://pb.giftedly.dev/api/auth/oauth2/authorize
           tokenUrl: https://pb.giftedly.dev/api/auth/oauth2/token
-          scopes: 
+          scopes:
             profile: Read profile
             openid: Read user ID
             email: Read (fake) user email
@@ -58,23 +55,25 @@ components:
             system:read: Read system data
             system:write: Write to system data
             system:admin: "Read/write to alter, tags & system data."
-  schemas: 
-    PTag: 
-      type: object
-      properties: 
-        tagId: 
+  schemas:
+    PTag:
+      type:
+        - object
+        - "null"
+      properties:
+        tagId:
           type: string
-        systemId: 
+        systemId:
           type: string
-        tagFriendlyName: 
+        tagFriendlyName:
           type: string
           maxLength: 100
-        tagDescription: 
+        tagDescription:
           type: string
           maxLength: 1000
-        tagColor: 
+        tagColor:
           type: string
-          enum: 
+          enum:
             - red
             - orange
             - amber
@@ -92,135 +91,130 @@ components:
             - fuchsia
             - pink
             - rose
-        associatedAlters: 
+        associatedAlters:
           type: array
-          items: 
+          items:
             type: string
-        public: 
+        public:
           type: number
           minimum: 0
           description: "This is a bitwise operation-based number which determines the protection flags that are public. By default, everything on PluralBuddy is private.\n\n| Public Flag     | Value                   | Description |\n|-----------------|-------------------------|-------------|\n| NAME            | `1` `(1 << 0)`      | Allows external users to see the tag's name. |\n| DESCRIPTION     | `2` `(1 << 1)`      | Allows external users to see the tag's description. |\n| ALTERS          | `32` `(1 << 5)`     | Allows external users to see the tag's associated alters. |\n| COLOR           | `64` `(1 << 6)`     | Allows external users to see the tag's banner. |"
           example: 0
-      required: 
+      required:
         - tagId
         - systemId
         - tagFriendlyName
         - tagColor
         - associatedAlters
         - public
-    PAlter: 
-      type: 
-        - object
-        - "null"
-      properties: 
-        alterId: 
+    PAlter:
+      type: object
+      properties:
+        alterId:
           type: number
-        systemId: 
+        systemId:
           type: string
-        username: 
+        username:
           type: string
           maxLength: 100
           pattern: "^[^\\s@\\\\/]+$"
-        displayName: 
+        displayName:
           type: string
           maxLength: 100
-        nameMap: 
+        nameMap:
           type: array
-          items: 
+          items:
             type: object
-            properties: 
-              server: 
+            properties:
+              server:
                 type: string
                 maxLength: 20
-              name: 
+              name:
                 type: string
                 maxLength: 100
-            required: 
+            required:
               - server
               - name
-        color: 
-          type: 
+        color:
+          type:
             - string
             - "null"
           pattern: "^#[0-9A-F]{6}$/i"
-        description: 
-          type: 
+        description:
+          type:
             - string
             - "null"
           maxLength: 1000
-        created: 
-          type: 
+        created:
+          type:
             - string
             - "null"
           format: date-time
-        pronouns: 
-          type: 
+        pronouns:
+          type:
             - string
             - "null"
           maxLength: 100
-        avatarUrl: 
-          type: 
+        avatarUrl:
+          type:
             - string
             - "null"
-        avatarUrlMap: 
+        avatarUrlMap:
           type: object
-          additionalProperties: 
+          additionalProperties:
             type: string
-          default: 
-            {}
-        webhookAvatarUrl: 
-          type: 
+          default: {}
+        webhookAvatarUrl:
+          type:
             - string
             - "null"
-        banner: 
-          type: 
+        banner:
+          type:
             - string
             - "null"
-        lastMessageTimestamp: 
-          type: 
+        lastMessageTimestamp:
+          type:
             - string
             - "null"
           format: date-time
-        messageCount: 
+        messageCount:
           type: number
-        alterMode: 
+        alterMode:
           type: string
-          enum: 
+          enum:
             - nickname
             - webhook
             - both
           default: webhook
-        proxyTags: 
+        proxyTags:
           type: array
-          items: 
+          items:
             type: object
-            properties: 
-              prefix: 
+            properties:
+              prefix:
                 type: string
                 maxLength: 100
-              suffix: 
+              suffix:
                 type: string
                 maxLength: 100
-              id: 
+              id:
                 type: string
-            required: 
+            required:
               - prefix
               - suffix
               - id
-          default: 
-            []
-        tagIds: 
+          default: []
+        tagIds:
           type: array
-          items: 
+          items:
             type: string
-          default: 
-            []
-        public: 
+          default: []
+        public:
           type: number
           minimum: 0
           default: 0
           description: "This is a bitwise operation-based number which determines the protection flags that are public. By default, everything on PluralBuddy is private.\n\n| Public Flag     | Value                   | Description |\n|-----------------|-------------------------|-------------|\n| VISIBILITY      | `1` `(1 << 0)`      | Allows external users to see the alter. |\n| NAME            | `2` `(1 << 1)`      | Allows external users to see the alter's name. |\n| DESCRIPTION     | `4` `(1 << 2)`      | Allows external users to see the alter's description. |\n| BANNER          | `8` `(1 << 3)`      | Allows external users to see the alter's banner. |\n| PRONOUNS        | `16` `(1 << 4)`     | Allows external users to see the alter's pronouns. |\n| AVATAR          | `32` `(1 << 5)`     | Allows external users to see the alter's avatar. |\n| TAGS            | `128` `(1 << 7)`    | Allows external users to see the alter's associated tags. |\n| MESSAGE_COUNT   | `256` `(1 << 8)`    | Allows external users to see the alter's message count. |\n| USERNAME        | `512` `(1 << 9)`    | Allows external users to see the alter's username. |"
-      required: 
+      required:
         - alterId
         - systemId
         - username
@@ -235,811 +229,695 @@ components:
         - banner
         - lastMessageTimestamp
         - messageCount
-    PSystem: 
+    PSystem:
       type: object
-      properties: 
-        associatedUserId: 
+      properties:
+        associatedUserId:
           type: string
-        systemName: 
+        systemName:
           type: string
           minLength: 1
           maxLength: 100
-        systemDisplayTag: 
+        systemDisplayTag:
           type: string
-        displayTagMap: 
+        displayTagMap:
           type: object
-          additionalProperties: 
+          additionalProperties:
             type: string
-          default: 
-            {}
+          default: {}
           description: "This is a map that shows the association between a Discord server ID and a custom display tag.\n\n```js\n{ \n  \"1444187699924963350\": \"string\"\n}\n```"
-          example: 
+          example:
             &example
             "1444187699924963350": string
-        systemDescription: 
+        systemDescription:
           type: string
           maxLength: 1000
-        systemAvatar: 
-          type: 
+        systemAvatar:
+          type:
             - string
             - "null"
-        systemBanner: 
-          type: 
+        systemBanner:
+          type:
             - string
             - "null"
-        systemPronouns: 
-          type: 
+        systemPronouns:
+          type:
             - string
             - "null"
-        nicknameFormat: 
+        nicknameFormat:
           type: string
-        alterIds: 
+        alterIds:
           type: array
-          items: 
+          items:
             type: number
           maxItems: 2000
-          default: 
-            []
-        tagIds: 
+          default: []
+        tagIds:
           type: array
-          items: 
+          items:
             type: string
           maxItems: 500
-          default: 
-            []
-        createdAt: 
-          type: 
+          default: []
+        createdAt:
+          type:
             - string
             - "null"
           format: date-time
-        systemAutoproxy: 
+        systemAutoproxy:
           type: array
-          items: 
+          items:
             type: object
-            properties: 
-              autoproxyMode: 
+            properties:
+              autoproxyMode:
                 type: string
-                enum: 
+                enum:
                   - "off"
                   - latch
                   - alter
-              autoproxyAlter: 
+              autoproxyAlter:
                 type: string
-              serverId: 
+              serverId:
                 type: string
-              lastLatchTimestamp: 
-                type: 
+              lastLatchTimestamp:
+                type:
                   - string
                   - "null"
                 format: date-time
-            required: 
+            required:
               - autoproxyMode
               - serverId
-        systemOperationDM: 
+        systemOperationDM:
           type: boolean
           default: true
-        latchExpiration: 
+        latchExpiration:
           type: number
           minimum: 0
           maximum: 36000000
-        public: 
+        public:
           type: number
           minimum: 0
           description: "This is a bitwise operation-based number which determines the protection flags that are public. By default, everything on PluralBuddy is private.\n\n| Public Flag     | Value                   | Description |\n|-----------------|-------------------------|-------------|\n| NAME            | `1` `(1 << 0)`      | Allows external users to see system name. |\n| DISPLAY_TAG     | `2` `(1 << 1)`      | Allows external users to see system display tag. |\n| DESCRIPTION     | `4` `(1 << 2)`      | Allows external users to see system description. |\n| AVATAR          | `8` `(1 << 3)`      | Allows external users to see system avatar. |\n| BANNER          | `16` `(1 << 4)`     | Allows external users to see system banner. |\n| PRONOUNS        | `32` `(1 << 5)`     | Allows external users to see system pronouns. |\n| ALTERS          | `64` `(1 << 6)`     | Allows external users to see alters inside of the system. |\n| TAGS            | `128` `(1 << 7)`    | Allows external users to see tags inside of the system. |"
-        subAccounts: 
+        subAccounts:
           type: array
-          items: 
+          items:
             type: string
-        disabled: 
+        disabled:
           type: boolean
           default: false
-      required: 
+      required:
         - associatedUserId
         - systemName
         - createdAt
         - systemAutoproxy
         - public
         - subAccounts
-  parameters: 
-    {}
-paths: 
-  /v1/stats: 
-    get: 
-      summary: Get PluralBuddy statistics
-      security: 
-        []
-      description: Get data of statistical data related to PluralBuddy.
-      responses: 
-        "200": 
-          description: Successful.
-          content: 
-            application/json: 
-              schema: 
+  parameters: {}
+paths:
+  /auth/oauth2/introspect:
+    post:
+      summary: Introspect an OAuth2 access or refresh token
+      security:
+        - bearerAuth: []
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                client_id:
+                  type: string
+                  description: OAuth2 client ID
+                client_secret:
+                  type: string
+                  description: OAuth2 client secret
+                token:
+                  type: string
+                  description: The token to introspect (access or refresh token)
+                token_type_hint:
+                  type: string
+                  enum:
+                    - access_token
+                    - refresh_token
+                  description: Hint about the type of the token submitted for introspection
+                resource:
+                  type: string
+                  description: Introspects a token for a specific resource.
+              required:
+                - token
+      responses:
+        "200":
+          description: Token introspection response
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  guildCount: 
+                properties:
+                  active:
+                    type: boolean
+                    description: Whether the token is active
+                  scope:
+                    type: string
+                    description: Scopes associated with the token
+                  client_id:
+                    type: string
+                    description: Client ID associated with the token
+                  username:
+                    type: string
+                    description: Username associated with the token
+                  token_type:
+                    type: string
+                    description: Type of the token
+                  exp:
                     type: number
-                  userCount: 
+                    description: Expiration time of the token (seconds since epoch)
+                  iat:
                     type: number
-                  lastDrip: 
+                    description: Issued at time (seconds since epoch)
+                  nbf:
                     type: number
-                required: 
+                    description: Not before time (seconds since epoch)
+                  sub:
+                    type: string
+                    description: Subject of the token
+                  aud:
+                    type: string
+                    description: Audience of the token
+                  iss:
+                    type: string
+                    description: Issuer of the token
+                  jti:
+                    type: string
+                    description: JWT ID
+                required:
+                  - active
+        "400":
+          description: Invalid request or error response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                  error_description:
+                    type: string
+                  error_uri:
+                    type: string
+                required:
+                  - error
+        "401":
+          description: Unauthorized. Due to missing or invalid authentication.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                required:
+                  - message
+        "403":
+          description: Forbidden. You do not have permission to access this resource or to perform this action.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        "404":
+          description: Not Found. The requested resource was not found.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        "429":
+          description: Too Many Requests. You have exceeded the rate limit. Try again later.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        "500":
+          description: Internal Server Error. This is a problem with the server that you cannot fix.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+  /v1/stats:
+    get:
+      summary: Get PluralBuddy statistics
+      security: []
+      description: Get data of statistical data related to PluralBuddy.
+      responses:
+        "200":
+          description: Successful.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  guildCount:
+                    type: number
+                  userCount:
+                    type: number
+                  lastDrip:
+                    type: number
+                required:
                   - guildCount
                   - userCount
                   - lastDrip
-  /auth/oauth2/token: 
-    post: 
+  /auth/oauth2/token:
+    post:
       summary: Obtain an OAuth2.1 access token
-      security: 
-        - bearerAuth: 
-            []
-      parameters: 
-        []
-      requestBody: 
+      security:
+        - bearerAuth: []
+      parameters: []
+      requestBody:
         required: true
-        content: 
-          application/json: 
-            schema: 
+        content:
+          application/json:
+            schema:
               type: object
-              properties: 
-                grant_type: 
+              properties:
+                grant_type:
                   type: string
-                  enum: 
+                  enum:
                     - authorization_code
                     - client_credentials
                     - refresh_token
                   description: OAuth2 grant type
-                client_id: 
+                client_id:
                   type: string
                   description: OAuth2 client ID
-                client_secret: 
+                client_secret:
                   type: string
                   description: OAuth2 client secret
-                code: 
+                code:
                   type: string
                   description: Authorization code (for authorization_code grant)
-                code_verifier: 
+                code_verifier:
                   type: string
                   description: PKCE code verifier (for authorization_code grant)
-                redirect_uri: 
+                redirect_uri:
                   type: string
                   format: uri
                   description: Redirect URI (for authorization_code grant)
-                refresh_token: 
+                refresh_token:
                   type: string
                   description: Refresh token (for refresh_token grant)
-                resource: 
+                resource:
                   type: string
                   description: Requested token resource (ie audience) to obtain a JWT formatted access token
-                  enum: 
+                  enum:
                     - https://pb.giftedly.dev
-                scope: 
+                scope:
                   type: string
                   description: Requested scopes (for client_credentials grant)
-              required: 
+              required:
                 - grant_type
-      responses: 
-        "200": 
+      responses:
+        "200":
           description: Access token response
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  access_token: 
+                properties:
+                  access_token:
                     type: string
                     description: The access token issued by the authorization server
-                  token_type: 
+                  token_type:
                     type: string
                     description: The type of the token issued
-                    enum: 
+                    enum:
                       - Bearer
-                  expires_in: 
+                  expires_in:
                     type: number
                     description: Lifetime in seconds of the access token
-                  refresh_token: 
+                  refresh_token:
                     type: string
                     description: "Refresh token, if issued"
-                  scope: 
+                  scope:
                     type: string
                     description: Scopes granted by the access token
-                  id_token: 
+                  id_token:
                     type: string
                     description: ID Token (if OpenID Connect)
-                required: 
+                required:
                   - access_token
                   - token_type
                   - expires_in
-        "400": 
+        "400":
           description: Invalid request or error response
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  error: 
+                properties:
+                  error:
                     type: string
-                  error_description: 
+                  error_description:
                     type: string
-                  error_uri: 
+                  error_uri:
                     type: string
-                required: 
+                required:
                   - error
-        "401": 
+        "401":
           description: Unauthorized. Due to missing or invalid authentication.
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  message: 
+                properties:
+                  message:
                     type: string
-                required: 
+                required:
                   - message
-        "403": 
+        "403":
           description: Forbidden. You do not have permission to access this resource or to perform this action.
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  message: 
+                properties:
+                  message:
                     type: string
-        "404": 
+        "404":
           description: Not Found. The requested resource was not found.
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  message: 
+                properties:
+                  message:
                     type: string
-        "429": 
+        "429":
           description: Too Many Requests. You have exceeded the rate limit. Try again later.
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  message: 
+                properties:
+                  message:
                     type: string
-        "500": 
+        "500":
           description: Internal Server Error. This is a problem with the server that you cannot fix.
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  message: 
+                properties:
+                  message:
                     type: string
-  /auth/oauth2/authorize: 
-    get: 
+  /auth/oauth2/authorize:
+    get:
       summary: Authorize an OAuth2 request
-      security: 
-        - bearerAuth: 
-            []
-      parameters: 
+      security:
+        - bearerAuth: []
+      parameters:
         - name: response_type
           in: query
           required: true
-          schema: 
+          schema:
             type: string
           description: "OAuth2 response type (e.g., 'code')"
         - name: client_id
           in: query
           required: true
-          schema: 
+          schema:
             type: string
           description: OAuth2 client ID
         - name: redirect_uri
           in: query
           required: false
-          schema: 
+          schema:
             type: string
             format: uri
           description: OAuth2 redirect URI
         - name: scope
           in: query
           required: false
-          schema: 
+          schema:
             type: string
           description: OAuth2 scopes (space-separated)
         - name: state
           in: query
           required: false
-          schema: 
+          schema:
             type: string
           description: OAuth2 state parameter
         - name: code_challenge
           in: query
           required: false
-          schema: 
+          schema:
             type: string
           description: PKCE code challenge
         - name: code_challenge_method
           in: query
           required: false
-          schema: 
+          schema:
             type: string
           description: PKCE code challenge method
         - name: nonce
           in: query
           required: false
-          schema: 
+          schema:
             type: string
           description: OpenID Connect nonce
         - name: prompt
           in: query
           required: false
-          schema: 
+          schema:
             type: string
           description: OAuth2 prompt parameter
-      responses: 
-        "302": 
+      responses:
+        "302":
           description: Redirect to client with code or error
-          headers: 
-            Location: 
+          headers:
+            Location:
               description: Redirect URI with code or error
-              schema: 
+              schema:
                 type: string
                 format: uri
-        "400": 
+        "400":
           description: Invalid request
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  error: 
+                properties:
+                  error:
                     type: string
-                  error_description: 
+                  error_description:
                     type: string
-                  state: 
+                  state:
                     type: string
-                required: 
+                required:
                   - error
-        "401": 
+        "401":
           description: Unauthorized. Due to missing or invalid authentication.
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  message: 
+                properties:
+                  message:
                     type: string
-                required: 
+                required:
                   - message
-        "403": 
+        "403":
           description: Forbidden. You do not have permission to access this resource or to perform this action.
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  message: 
+                properties:
+                  message:
                     type: string
-        "404": 
+        "404":
           description: Not Found. The requested resource was not found.
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  message: 
+                properties:
+                  message:
                     type: string
-        "429": 
+        "429":
           description: Too Many Requests. You have exceeded the rate limit. Try again later.
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  message: 
+                properties:
+                  message:
                     type: string
-        "500": 
+        "500":
           description: Internal Server Error. This is a problem with the server that you cannot fix.
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  message: 
+                properties:
+                  message:
                     type: string
-  /auth/oauth2/introspect: 
-    post: 
-      summary: Introspect an OAuth2 access or refresh token
-      security: 
-        - bearerAuth: 
-            []
-      parameters: 
-        []
-      requestBody: 
-        required: true
-        content: 
-          application/json: 
-            schema: 
-              type: object
-              properties: 
-                client_id: 
-                  type: string
-                  description: OAuth2 client ID
-                client_secret: 
-                  type: string
-                  description: OAuth2 client secret
-                token: 
-                  type: string
-                  description: The token to introspect (access or refresh token)
-                token_type_hint: 
-                  type: string
-                  enum: 
-                    - access_token
-                    - refresh_token
-                  description: Hint about the type of the token submitted for introspection
-                resource: 
-                  type: string
-                  description: Introspects a token for a specific resource.
-              required: 
-                - token
-      responses: 
-        "200": 
-          description: Token introspection response
-          content: 
-            application/json: 
-              schema: 
+  "/v1/users/{user}/tags/{tag}":
+    get:
+      summary: Get a system tag
+      description: "Get data about a specific tag by ID. `{user}` can be `@me` to target the current OAuth user. This endpoint **does** allow for external system tag data (if achievable in conjunction with the system's privacy settings and the logged in OAuth user)."
+      security:
+        - oAuth2:
+            - tags:read
+      responses:
+        "200":
+          description: Success.
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  active: 
+                properties:
+                  isSelf:
                     type: boolean
-                    description: Whether the token is active
-                  scope: 
-                    type: string
-                    description: Scopes associated with the token
-                  client_id: 
-                    type: string
-                    description: Client ID associated with the token
-                  username: 
-                    type: string
-                    description: Username associated with the token
-                  token_type: 
-                    type: string
-                    description: Type of the token
-                  exp: 
-                    type: number
-                    description: Expiration time of the token (seconds since epoch)
-                  iat: 
-                    type: number
-                    description: Issued at time (seconds since epoch)
-                  nbf: 
-                    type: number
-                    description: Not before time (seconds since epoch)
-                  sub: 
-                    type: string
-                    description: Subject of the token
-                  aud: 
-                    type: string
-                    description: Audience of the token
-                  iss: 
-                    type: string
-                    description: Issuer of the token
-                  jti: 
-                    type: string
-                    description: JWT ID
-                required: 
-                  - active
-        "400": 
-          description: Invalid request or error response
-          content: 
-            application/json: 
-              schema: 
+                  data:
+                    $ref: "#/components/schemas/PTag"
+                required:
+                  - isSelf
+                  - data
+        "401":
+          description: No access token when authenticating.
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  error: 
-                    type: string
-                  error_description: 
-                    type: string
-                  error_uri: 
-                    type: string
-                required: 
-                  - error
-        "401": 
-          description: Unauthorized. Due to missing or invalid authentication.
-          content: 
-            application/json: 
-              schema: 
-                type: object
-                properties: 
-                  message: 
-                    type: string
-                required: 
-                  - message
-        "403": 
-          description: Forbidden. You do not have permission to access this resource or to perform this action.
-          content: 
-            application/json: 
-              schema: 
-                type: object
-                properties: 
-                  message: 
-                    type: string
-        "404": 
-          description: Not Found. The requested resource was not found.
-          content: 
-            application/json: 
-              schema: 
-                type: object
-                properties: 
-                  message: 
-                    type: string
-        "429": 
-          description: Too Many Requests. You have exceeded the rate limit. Try again later.
-          content: 
-            application/json: 
-              schema: 
-                type: object
-                properties: 
-                  message: 
-                    type: string
-        "500": 
-          description: Internal Server Error. This is a problem with the server that you cannot fix.
-          content: 
-            application/json: 
-              schema: 
-                type: object
-                properties: 
-                  message: 
-                    type: string
-  /auth/oauth2/revoke: 
-    post: 
-      summary: Revoke OAuth2 access or refresh token
-      security: 
-        - bearerAuth: 
-            []
-      parameters: 
-        []
-      requestBody: 
-        required: true
-        content: 
-          application/json: 
-            schema: 
-              type: object
-              properties: 
-                client_id: 
-                  type: string
-                  description: OAuth2 client ID
-                client_secret: 
-                  type: string
-                  description: OAuth2 client secret
-                token: 
-                  type: string
-                  description: The token to revoke (access or refresh token)
-                token_type_hint: 
-                  type: string
-                  enum: 
-                    - access_token
-                    - refresh_token
-                  description: Hint about the type of the token submitted for revocation
-              required: 
-                - token
-      responses: 
-        "200": 
-          description: Token revoked successfully. The response body is empty.
-          content: 
-            application/json: 
-              schema: 
-                type: object
-                description: Empty object on success
-        "400": 
-          description: Invalid request or error response
-          content: 
-            application/json: 
-              schema: 
-                type: object
-                properties: 
-                  error: 
-                    type: string
-                  error_description: 
-                    type: string
-                  error_uri: 
-                    type: string
-                required: 
-                  - error
-        "401": 
-          description: Unauthorized. Due to missing or invalid authentication.
-          content: 
-            application/json: 
-              schema: 
-                type: object
-                properties: 
-                  message: 
-                    type: string
-                required: 
-                  - message
-        "403": 
-          description: Forbidden. You do not have permission to access this resource or to perform this action.
-          content: 
-            application/json: 
-              schema: 
-                type: object
-                properties: 
-                  message: 
-                    type: string
-        "404": 
-          description: Not Found. The requested resource was not found.
-          content: 
-            application/json: 
-              schema: 
-                type: object
-                properties: 
-                  message: 
-                    type: string
-        "429": 
-          description: Too Many Requests. You have exceeded the rate limit. Try again later.
-          content: 
-            application/json: 
-              schema: 
-                type: object
-                properties: 
-                  message: 
-                    type: string
-        "500": 
-          description: Internal Server Error. This is a problem with the server that you cannot fix.
-          content: 
-            application/json: 
-              schema: 
-                type: object
-                properties: 
-                  message: 
-                    type: string
-  "/v1/users/{user}/system/list-tags": 
-    get: 
+                properties:
+                  errors:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        type:
+                          type: string
+                          enum:
+                            - no-access-token
+                            - invalid-scopes
+                            - unknown-token
+                        friendly:
+                          type: string
+                      required:
+                        - type
+                        - friendly
+                required:
+                  - errors
+  "/v1/users/{user}/system/list-tags":
+    get:
       summary: List system tags
       description: "List data about tags in a system. `{user}` can be `@me` to target the current OAuth user. This endpoint **does** allow for external system tag data (if achievable in conjunction with the system's privacy settings and the logged in OAuth user)."
-      security: 
-        - oAuth2: 
+      security:
+        - oAuth2:
             - alters:read
-      parameters: 
+      parameters:
         - description: How many entries to show at most if in a pagination. Can only be at most 30 alters.
           name: max
           in: query
-          schema: 
+          schema:
             type: number
             maximum: 30
         - description: How many entries to skip if in a pagination.
           name: skip
           in: query
-          schema: 
+          schema:
             type: number
-      responses: 
-        "200": 
+      responses:
+        "200":
           description: Success.
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: array
-                items: 
+                items:
                   $ref: "#/components/schemas/PTag"
-        "400": 
+        "400":
           description: "You can only show at most 30 alters in a current pagination or you aren't using the current OAuth user."
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  errors: 
+                properties:
+                  errors:
                     type: array
-                    items: 
+                    items:
                       type: object
-                      properties: 
-                        type: 
+                      properties:
+                        type:
                           type: string
-                          enum: 
+                          enum:
                             - not-matching-oauth
                             - max-too-high
-                        friendly: 
+                        friendly:
                           type: string
-                      required: 
+                      required:
                         - type
                         - friendly
-                required: 
+                required:
                   - errors
-        "401": 
+        "401":
           description: No access token when authenticating.
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  errors: 
+                properties:
+                  errors:
                     type: array
-                    items: 
+                    items:
                       type: object
-                      properties: 
-                        type: 
+                      properties:
+                        type:
                           type: string
-                          enum: 
+                          enum:
                             - no-access-token
                             - invalid-scopes
                             - unknown-token
-                        friendly: 
+                        friendly:
                           type: string
-                      required: 
+                      required:
                         - type
                         - friendly
-                required: 
+                required:
                   - errors
-  "/v1/users/{user}/tags/{tag}": 
-    get: 
-      summary: Get a system tag
-      description: "Get data about a specific tag by ID. `{user}` can be `@me` to target the current OAuth user. This endpoint **does** allow for external system tag data (if achievable in conjunction with the system's privacy settings and the logged in OAuth user)."
-      security: 
-        - oAuth2: 
-            - tags:read
-      responses: 
-        "200": 
-          description: Success.
-          content: 
-            application/json: 
-              schema: 
-                type: object
-                properties: 
-                  isSelf: 
-                    type: boolean
-                  data: 
-                    allOf: 
-                      - $ref: "#/components/schemas/PTag"
-                      - type: 
-                          - object
-                          - "null"
-                required: 
-                  - isSelf
-                  - data
-        "401": 
-          description: No access token when authenticating.
-          content: 
-            application/json: 
-              schema: 
-                type: object
-                properties: 
-                  errors: 
-                    type: array
-                    items: 
-                      type: object
-                      properties: 
-                        type: 
-                          type: string
-                          enum: 
-                            - no-access-token
-                            - invalid-scopes
-                            - unknown-token
-                        friendly: 
-                          type: string
-                      required: 
-                        - type
-                        - friendly
-                required: 
-                  - errors
-  "/v1/users/{user}/tags/{tag}/edit": 
-    post: 
+  "/v1/users/{user}/tags/{tag}/edit":
+    post:
       summary: Edit a system tag
       description: "Edit a system tag by its ID. `{user}` can be `@me` to target the current OAuth user."
-      security: 
-        - oAuth2: 
+      security:
+        - oAuth2:
             - tags:write
-      requestBody: 
-        content: 
-          application/json: 
-            schema: 
+      requestBody:
+        content:
+          application/json:
+            schema:
               type: object
-              properties: 
-                tagFriendlyName: 
+              properties:
+                tagFriendlyName:
                   type: string
                   maxLength: 100
-                tagDescription: 
+                tagDescription:
                   type: string
                   maxLength: 1000
-                tagColor: 
+                tagColor:
                   type: string
-                  enum: 
+                  enum:
                     - red
                     - orange
                     - amber
@@ -1057,744 +935,838 @@ paths:
                     - fuchsia
                     - pink
                     - rose
-                public: 
+                public:
                   type: number
                   minimum: 0
                   description: "This is a bitwise operation-based number which determines the protection flags that are public. By default, everything on PluralBuddy is private.\n\n| Public Flag     | Value                   | Description |\n|-----------------|-------------------------|-------------|\n| NAME            | `1` `(1 << 0)`      | Allows external users to see the tag's name. |\n| DESCRIPTION     | `2` `(1 << 1)`      | Allows external users to see the tag's description. |\n| ALTERS          | `32` `(1 << 5)`     | Allows external users to see the tag's associated alters. |\n| COLOR           | `64` `(1 << 6)`     | Allows external users to see the tag's banner. |"
                   example: 0
-              default: 
-                {}
-      responses: 
-        "200": 
+              default: {}
+      responses:
+        "200":
           description: Success.
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 $ref: "#/components/schemas/PTag"
-        "400": 
+        "400":
           description: Client error while processing input.
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  errors: 
+                properties:
+                  errors:
                     type: array
-                    items: 
+                    items:
                       type: object
-                      properties: 
-                        type: 
+                      properties:
+                        type:
                           type: string
-                          enum: 
+                          enum:
                             - not-matching-oauth
                             - zod
-                        friendly: 
+                        friendly:
                           type: string
-                      required: 
+                      required:
                         - type
                         - friendly
-                required: 
+                required:
                   - errors
-        "401": 
+        "401":
           description: No access token when authenticating.
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  errors: 
+                properties:
+                  errors:
                     type: array
-                    items: 
+                    items:
                       type: object
-                      properties: 
-                        type: 
+                      properties:
+                        type:
                           type: string
-                          enum: 
+                          enum:
                             - no-access-token
                             - invalid-scopes
                             - unknown-token
-                        friendly: 
+                        friendly:
                           type: string
-                      required: 
+                      required:
                         - type
                         - friendly
-                required: 
+                required:
                   - errors
-        "404": 
+        "404":
           description: "Couldn't find the tag"
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  type: 
+                properties:
+                  type:
                     type: string
-                    enum: 
+                    enum:
                       - unknown-tag
-                  friendly: 
+                  friendly:
                     type: string
-                    enum: 
+                    enum:
                       - "Couldn't find this tag."
-                required: 
+                required:
                   - type
                   - friendly
-  "/v1/messages/{id}": 
-    get: 
+  /auth/oauth2/revoke:
+    post:
+      summary: Revoke OAuth2 access or refresh token
+      security:
+        - bearerAuth: []
+      parameters: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                client_id:
+                  type: string
+                  description: OAuth2 client ID
+                client_secret:
+                  type: string
+                  description: OAuth2 client secret
+                token:
+                  type: string
+                  description: The token to revoke (access or refresh token)
+                token_type_hint:
+                  type: string
+                  enum:
+                    - access_token
+                    - refresh_token
+                  description: Hint about the type of the token submitted for revocation
+              required:
+                - token
+      responses:
+        "200":
+          description: Token revoked successfully. The response body is empty.
+          content:
+            application/json:
+              schema:
+                type: object
+                description: Empty object on success
+        "400":
+          description: Invalid request or error response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+                  error_description:
+                    type: string
+                  error_uri:
+                    type: string
+                required:
+                  - error
+        "401":
+          description: Unauthorized. Due to missing or invalid authentication.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                required:
+                  - message
+        "403":
+          description: Forbidden. You do not have permission to access this resource or to perform this action.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        "404":
+          description: Not Found. The requested resource was not found.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        "429":
+          description: Too Many Requests. You have exceeded the rate limit. Try again later.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+        "500":
+          description: Internal Server Error. This is a problem with the server that you cannot fix.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+  "/v1/messages/{id}":
+    get:
       summary: Get PluralBuddy message
       description: Get a PluralBuddy message by Message ID
-      security: 
-        - oAuth2: 
-            []
-      responses: 
-        "200": 
+      security:
+        - oAuth2: []
+      responses:
+        "200":
           description: Success response. Response with the message.
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  message: 
+                properties:
+                  message:
                     type: object
-                    properties: 
-                      messageId: 
+                    properties:
+                      messageId:
                         type: string
-                        examples: 
+                        examples:
                           - "1481859770611666944"
-                      systemId: 
+                      systemId:
                         type: string
-                        examples: 
+                        examples:
                           - "1481859816656736257"
-                      alterId: 
+                      alterId:
                         type: number
-                        examples: 
+                        examples:
                           - "1481859842262962178"
-                      createdAt: 
+                      createdAt:
                         type: string
                         format: date-time
-                      guildId: 
+                      guildId:
                         type: string
-                        examples: 
+                        examples:
                           - "1481859908541353987"
-                      channelId: 
+                      channelId:
                         type: string
-                        examples: 
+                        examples:
                           - "1481859951688159236"
-                      referencedMessage: 
+                      referencedMessage:
                         type: string
-                      expressUserId: 
+                      expressUserId:
                         type: string
-                      endpoints: 
+                      endpoints:
                         type: object
-                        properties: 
-                          system: 
+                        properties:
+                          system:
                             type: string
-                            examples: 
+                            examples:
                               - api/v1/users/1481859816656736257/system
-                        required: 
+                        required:
                           - system
-                    required: 
+                    required:
                       - messageId
                       - systemId
                       - alterId
                       - createdAt
                       - channelId
                       - endpoints
-                required: 
+                required:
                   - message
-        "401": 
+        "401":
           description: No access token when authenticating.
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  errors: 
+                properties:
+                  errors:
                     type: array
-                    items: 
+                    items:
                       type: object
-                      properties: 
-                        type: 
+                      properties:
+                        type:
                           type: string
-                          enum: 
+                          enum:
                             - no-access-token
                             - invalid-scopes
                             - unknown-token
-                        friendly: 
+                        friendly:
                           type: string
-                      required: 
+                      required:
                         - type
                         - friendly
-                required: 
+                required:
                   - errors
-  "/v1/users/{user}/alters/{alter}": 
-    get: 
-      summary: Get a system alter
-      description: "Get data about a specific alter by ID. `{user}` can be `@me` to target the current OAuth user. This endpoint **does** allow for external system alter data (if achievable in conjunction with the system's privacy settings and the logged in OAuth user)."
-      security: 
-        - oAuth2: 
-            - alters:read
-      responses: 
-        "200": 
-          description: Success.
-          content: 
-            application/json: 
-              schema: 
-                type: object
-                properties: 
-                  isSelf: 
-                    type: boolean
-                  data: 
-                    $ref: "#/components/schemas/PAlter"
-                required: 
-                  - isSelf
-                  - data
-        "401": 
-          description: No access token when authenticating.
-          content: 
-            application/json: 
-              schema: 
-                type: object
-                properties: 
-                  errors: 
-                    type: array
-                    items: 
-                      type: object
-                      properties: 
-                        type: 
-                          type: string
-                          enum: 
-                            - no-access-token
-                            - invalid-scopes
-                            - unknown-token
-                        friendly: 
-                          type: string
-                      required: 
-                        - type
-                        - friendly
-                required: 
-                  - errors
-  "/v1/users/{user}/alters/{tag}/edit": 
-    post: 
-      summary: Edit a system alter
-      description: "Edit a system alter by its ID. `{user}` can be `@me` to target the current OAuth user."
-      security: 
-        - oAuth2: 
-            - alters:write
-      requestBody: 
-        content: 
-          application/json: 
-            schema: 
-              type: object
-              properties: 
-                username: 
-                  type: string
-                  maxLength: 100
-                  pattern: "^[^\\s@\\\\/]+$"
-                displayName: 
-                  type: string
-                  maxLength: 100
-                nameMap: 
-                  type: array
-                  items: 
-                    type: object
-                    properties: 
-                      server: 
-                        type: string
-                        maxLength: 20
-                      name: 
-                        type: string
-                        maxLength: 100
-                    required: 
-                      - server
-                      - name
-                color: 
-                  type: 
-                    - string
-                    - "null"
-                  pattern: "^#[0-9A-F]{6}$/i"
-                description: 
-                  type: 
-                    - string
-                    - "null"
-                  maxLength: 1000
-                pronouns: 
-                  type: 
-                    - string
-                    - "null"
-                  maxLength: 100
-                avatarUrl: 
-                  type: 
-                    - string
-                    - "null"
-                avatarUrlMap: 
-                  type: object
-                  additionalProperties: 
-                    type: string
-                  default: 
-                    {}
-                webhookAvatarUrl: 
-                  type: 
-                    - string
-                    - "null"
-                banner: 
-                  type: 
-                    - string
-                    - "null"
-                alterMode: 
-                  type: string
-                  enum: 
-                    - nickname
-                    - webhook
-                    - both
-                  default: webhook
-                proxyTags: 
-                  type: array
-                  items: 
-                    type: object
-                    properties: 
-                      prefix: 
-                        type: string
-                        maxLength: 100
-                      suffix: 
-                        type: string
-                        maxLength: 100
-                      id: 
-                        type: string
-                    required: 
-                      - prefix
-                      - suffix
-                      - id
-                  default: 
-                    []
-                public: 
-                  type: number
-                  minimum: 0
-                  default: 0
-                  description: "This is a bitwise operation-based number which determines the protection flags that are public. By default, everything on PluralBuddy is private.\n\n| Public Flag     | Value                   | Description |\n|-----------------|-------------------------|-------------|\n| VISIBILITY      | `1` `(1 << 0)`      | Allows external users to see the alter. |\n| NAME            | `2` `(1 << 1)`      | Allows external users to see the alter's name. |\n| DESCRIPTION     | `4` `(1 << 2)`      | Allows external users to see the alter's description. |\n| BANNER          | `8` `(1 << 3)`      | Allows external users to see the alter's banner. |\n| PRONOUNS        | `16` `(1 << 4)`     | Allows external users to see the alter's pronouns. |\n| AVATAR          | `32` `(1 << 5)`     | Allows external users to see the alter's avatar. |\n| TAGS            | `128` `(1 << 7)`    | Allows external users to see the alter's associated tags. |\n| MESSAGE_COUNT   | `256` `(1 << 8)`    | Allows external users to see the alter's message count. |\n| USERNAME        | `512` `(1 << 9)`    | Allows external users to see the alter's username. |"
-              default: 
-                {}
-      responses: 
-        "200": 
-          description: Success.
-          content: 
-            application/json: 
-              schema: 
-                $ref: "#/components/schemas/PAlter"
-        "400": 
-          description: Client error while processing input.
-          content: 
-            application/json: 
-              schema: 
-                type: object
-                properties: 
-                  errors: 
-                    type: array
-                    items: 
-                      type: object
-                      properties: 
-                        type: 
-                          type: string
-                          enum: 
-                            - not-matching-oauth
-                            - zod
-                        friendly: 
-                          type: string
-                      required: 
-                        - type
-                        - friendly
-                required: 
-                  - errors
-        "401": 
-          description: No access token when authenticating.
-          content: 
-            application/json: 
-              schema: 
-                type: object
-                properties: 
-                  errors: 
-                    type: array
-                    items: 
-                      type: object
-                      properties: 
-                        type: 
-                          type: string
-                          enum: 
-                            - no-access-token
-                            - invalid-scopes
-                            - unknown-token
-                        friendly: 
-                          type: string
-                      required: 
-                        - type
-                        - friendly
-                required: 
-                  - errors
-        "404": 
-          description: "Couldn't find the alter"
-          content: 
-            application/json: 
-              schema: 
-                type: object
-                properties: 
-                  type: 
-                    type: string
-                    enum: 
-                      - unknown-alter
-                  friendly: 
-                    type: string
-                    enum: 
-                      - "Couldn't find this alter."
-                required: 
-                  - type
-                  - friendly
-  "/v1/users/{user}/system/list-alters": 
-    get: 
+  "/v1/users/{user}/system/list-alters":
+    get:
       summary: List system alters
       description: "List data about alters in a system. `{user}` can be `@me` to target the current OAuth user. This endpoint **does** allow for external system tag data (if achievable in conjunction with the system's privacy settings and the logged in OAuth user)."
-      security: 
-        - oAuth2: 
+      security:
+        - oAuth2:
             - alters:read
-      parameters: 
+      parameters:
         - description: How many entries to show at most if in a pagination. Can only be at most 30 alters.
           name: max
           in: query
-          schema: 
+          schema:
             type: number
             maximum: 30
         - description: How many entries to skip if in a pagination.
           name: skip
           in: query
-          schema: 
+          schema:
             type: number
-      responses: 
-        "200": 
+      responses:
+        "200":
           description: Success.
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: array
-                items: 
+                items:
                   $ref: "#/components/schemas/PAlter"
-        "400": 
+        "400":
           description: "You can only show at most 30 alters in a current pagination or you aren't using the current OAuth user."
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  errors: 
+                properties:
+                  errors:
                     type: array
-                    items: 
+                    items:
                       type: object
-                      properties: 
-                        type: 
+                      properties:
+                        type:
                           type: string
-                          enum: 
+                          enum:
                             - not-matching-oauth
                             - max-too-high
-                        friendly: 
+                        friendly:
                           type: string
-                      required: 
+                      required:
                         - type
                         - friendly
-                required: 
+                required:
                   - errors
-        "401": 
+        "401":
           description: No access token when authenticating.
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  errors: 
+                properties:
+                  errors:
                     type: array
-                    items: 
+                    items:
                       type: object
-                      properties: 
-                        type: 
+                      properties:
+                        type:
                           type: string
-                          enum: 
+                          enum:
                             - no-access-token
                             - invalid-scopes
                             - unknown-token
-                        friendly: 
+                        friendly:
                           type: string
-                      required: 
+                      required:
                         - type
                         - friendly
-                required: 
+                required:
                   - errors
-  "/v1/users/{user}/system": 
-    get: 
+  "/v1/users/{user}/alters/{tag}/edit":
+    post:
+      summary: Edit a system alter
+      description: "Edit a system alter by its ID. `{user}` can be `@me` to target the current OAuth user."
+      security:
+        - oAuth2:
+            - alters:write
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  maxLength: 100
+                  pattern: "^[^\\s@\\\\/]+$"
+                displayName:
+                  type: string
+                  maxLength: 100
+                nameMap:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      server:
+                        type: string
+                        maxLength: 20
+                      name:
+                        type: string
+                        maxLength: 100
+                    required:
+                      - server
+                      - name
+                color:
+                  type:
+                    - string
+                    - "null"
+                  pattern: "^#[0-9A-F]{6}$/i"
+                description:
+                  type:
+                    - string
+                    - "null"
+                  maxLength: 1000
+                pronouns:
+                  type:
+                    - string
+                    - "null"
+                  maxLength: 100
+                avatarUrl:
+                  type:
+                    - string
+                    - "null"
+                avatarUrlMap:
+                  type: object
+                  additionalProperties:
+                    type: string
+                  default: {}
+                webhookAvatarUrl:
+                  type:
+                    - string
+                    - "null"
+                banner:
+                  type:
+                    - string
+                    - "null"
+                alterMode:
+                  type: string
+                  enum:
+                    - nickname
+                    - webhook
+                    - both
+                  default: webhook
+                proxyTags:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      prefix:
+                        type: string
+                        maxLength: 100
+                      suffix:
+                        type: string
+                        maxLength: 100
+                      id:
+                        type: string
+                    required:
+                      - prefix
+                      - suffix
+                      - id
+                  default: []
+                public:
+                  type: number
+                  minimum: 0
+                  default: 0
+                  description: "This is a bitwise operation-based number which determines the protection flags that are public. By default, everything on PluralBuddy is private.\n\n| Public Flag     | Value                   | Description |\n|-----------------|-------------------------|-------------|\n| VISIBILITY      | `1` `(1 << 0)`      | Allows external users to see the alter. |\n| NAME            | `2` `(1 << 1)`      | Allows external users to see the alter's name. |\n| DESCRIPTION     | `4` `(1 << 2)`      | Allows external users to see the alter's description. |\n| BANNER          | `8` `(1 << 3)`      | Allows external users to see the alter's banner. |\n| PRONOUNS        | `16` `(1 << 4)`     | Allows external users to see the alter's pronouns. |\n| AVATAR          | `32` `(1 << 5)`     | Allows external users to see the alter's avatar. |\n| TAGS            | `128` `(1 << 7)`    | Allows external users to see the alter's associated tags. |\n| MESSAGE_COUNT   | `256` `(1 << 8)`    | Allows external users to see the alter's message count. |\n| USERNAME        | `512` `(1 << 9)`    | Allows external users to see the alter's username. |"
+              default: {}
+      responses:
+        "200":
+          description: Success.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PAlter"
+        "400":
+          description: Client error while processing input.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  errors:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        type:
+                          type: string
+                          enum:
+                            - not-matching-oauth
+                            - zod
+                        friendly:
+                          type: string
+                      required:
+                        - type
+                        - friendly
+                required:
+                  - errors
+        "401":
+          description: No access token when authenticating.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  errors:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        type:
+                          type: string
+                          enum:
+                            - no-access-token
+                            - invalid-scopes
+                            - unknown-token
+                        friendly:
+                          type: string
+                      required:
+                        - type
+                        - friendly
+                required:
+                  - errors
+        "404":
+          description: "Couldn't find the alter"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  type:
+                    type: string
+                    enum:
+                      - unknown-alter
+                  friendly:
+                    type: string
+                    enum:
+                      - "Couldn't find this alter."
+                required:
+                  - type
+                  - friendly
+  "/v1/users/{user}/alters/{alter}":
+    get:
+      summary: Get a system alter
+      description: "Get data about a specific alter by ID. `{user}` can be `@me` to target the current OAuth user. This endpoint **does** allow for external system alter data (if achievable in conjunction with the system's privacy settings and the logged in OAuth user)."
+      security:
+        - oAuth2:
+            - alters:read
+      responses:
+        "200":
+          description: Success.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  isSelf:
+                    type: boolean
+                  data:
+                    allOf:
+                      - $ref: "#/components/schemas/PAlter"
+                      - type:
+                          - object
+                          - "null"
+                required:
+                  - isSelf
+                  - data
+        "401":
+          description: No access token when authenticating.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  errors:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        type:
+                          type: string
+                          enum:
+                            - no-access-token
+                            - invalid-scopes
+                            - unknown-token
+                        friendly:
+                          type: string
+                      required:
+                        - type
+                        - friendly
+                required:
+                  - errors
+  "/v1/users/{user}/system":
+    get:
       summary: Get PluralBuddy system
       description: "Get data of a PluralBuddy system. `{user}` can be `@me` to target the current OAuth user."
-      security: 
-        - oAuth2: 
+      security:
+        - oAuth2:
             - system:read
-      responses: 
-        "200": 
+      responses:
+        "200":
           description: Success response. Response with the message.
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  data: 
+                properties:
+                  data:
                     $ref: "#/components/schemas/PSystem"
-                required: 
+                required:
                   - data
-        "400": 
+        "400":
           description: "@me is the only allowed user for this endpoint."
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  errors: 
+                properties:
+                  errors:
                     type: array
-                    items: 
+                    items:
                       type: object
-                      properties: 
-                        type: 
+                      properties:
+                        type:
                           type: string
-                          enum: 
+                          enum:
                             - not-matching-oauth
-                        friendly: 
+                        friendly:
                           type: string
-                          enum: 
+                          enum:
                             - This endpoint requires the user currently logged in via OAuth.
-                      required: 
+                      required:
                         - type
                         - friendly
-                required: 
+                required:
                   - errors
-        "401": 
+        "401":
           description: Not properly authenticated.
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  errors: 
+                properties:
+                  errors:
                     type: array
-                    items: 
+                    items:
                       type: object
-                      properties: 
-                        type: 
+                      properties:
+                        type:
                           type: string
-                          enum: 
+                          enum:
                             - no-access-token
                             - invalid-scopes
                             - unknown-token
-                        friendly: 
+                        friendly:
                           type: string
-                      required: 
+                      required:
                         - type
                         - friendly
-                required: 
+                required:
                   - errors
-  "/v1/users/{user}/system/edit": 
-    post: 
+  "/v1/users/{user}/system/edit":
+    post:
       summary: Edit system data
       description: "Edit system data. `{user}` can be `@me` to target the current OAuth user."
-      security: 
-        - oAuth2: 
+      security:
+        - oAuth2:
             - system:write
-      requestBody: 
-        content: 
-          application/json: 
-            schema: 
+      requestBody:
+        content:
+          application/json:
+            schema:
               type: object
-              properties: 
-                systemName: 
+              properties:
+                systemName:
                   type: string
                   minLength: 1
                   maxLength: 100
-                systemDisplayTag: 
+                systemDisplayTag:
                   type: string
-                displayTagMap: 
+                displayTagMap:
                   type: object
-                  additionalProperties: 
+                  additionalProperties:
                     type: string
-                  default: 
-                    {}
+                  default: {}
                   description: "This is a map that shows the association between a Discord server ID and a custom display tag.\n\n```js\n{ \n  \"1444187699924963350\": \"string\"\n}\n```"
-                  example: 
+                  example:
                     *example
-                systemDescription: 
+                systemDescription:
                   type: string
                   maxLength: 1000
-                systemAvatar: 
-                  type: 
+                systemAvatar:
+                  type:
                     - string
                     - "null"
-                systemBanner: 
-                  type: 
+                systemBanner:
+                  type:
                     - string
                     - "null"
-                systemPronouns: 
-                  type: 
+                systemPronouns:
+                  type:
                     - string
                     - "null"
-                nicknameFormat: 
+                nicknameFormat:
                   type: string
-                latchExpiration: 
+                latchExpiration:
                   type: number
                   minimum: 0
                   maximum: 36000000
-                public: 
+                public:
                   type: number
                   minimum: 0
                   description: "This is a bitwise operation-based number which determines the protection flags that are public. By default, everything on PluralBuddy is private.\n\n| Public Flag     | Value                   | Description |\n|-----------------|-------------------------|-------------|\n| NAME            | `1` `(1 << 0)`      | Allows external users to see system name. |\n| DISPLAY_TAG     | `2` `(1 << 1)`      | Allows external users to see system display tag. |\n| DESCRIPTION     | `4` `(1 << 2)`      | Allows external users to see system description. |\n| AVATAR          | `8` `(1 << 3)`      | Allows external users to see system avatar. |\n| BANNER          | `16` `(1 << 4)`     | Allows external users to see system banner. |\n| PRONOUNS        | `32` `(1 << 5)`     | Allows external users to see system pronouns. |\n| ALTERS          | `64` `(1 << 6)`     | Allows external users to see alters inside of the system. |\n| TAGS            | `128` `(1 << 7)`    | Allows external users to see tags inside of the system. |"
-                disabled: 
+                disabled:
                   type: boolean
                   default: false
-              default: 
-                {}
-      responses: 
-        "200": 
+              default: {}
+      responses:
+        "200":
           description: Success.
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 $ref: "#/components/schemas/PSystem"
-        "400": 
+        "400":
           description: Client error while processing input.
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  errors: 
+                properties:
+                  errors:
                     type: array
-                    items: 
+                    items:
                       type: object
-                      properties: 
-                        type: 
+                      properties:
+                        type:
                           type: string
-                          enum: 
+                          enum:
                             - not-matching-oauth
                             - zod
-                        friendly: 
+                        friendly:
                           type: string
-                      required: 
+                      required:
                         - type
                         - friendly
-                required: 
+                required:
                   - errors
-        "401": 
+        "401":
           description: No access token when authenticating.
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  errors: 
+                properties:
+                  errors:
                     type: array
-                    items: 
+                    items:
                       type: object
-                      properties: 
-                        type: 
+                      properties:
+                        type:
                           type: string
-                          enum: 
+                          enum:
                             - no-access-token
                             - invalid-scopes
                             - unknown-token
-                        friendly: 
+                        friendly:
                           type: string
-                      required: 
+                      required:
                         - type
                         - friendly
-                required: 
+                required:
                   - errors
-        "404": 
+        "404":
           description: "Couldn't find the system"
-          content: 
-            application/json: 
-              schema: 
+          content:
+            application/json:
+              schema:
                 type: object
-                properties: 
-                  type: 
+                properties:
+                  type:
                     type: string
-                    enum: 
+                    enum:
                       - no-system
-                  friendly: 
+                  friendly:
                     type: string
-                    enum: 
+                    enum:
                       - This user does not have a system.
-                required: 
+                required:
                   - type
                   - friendly
-webhooks: 
-  tag.update: 
-    post: 
+webhooks:
+  tag.update:
+    post:
       summary: Receive tag updates
       description: Receive tag updates via Svix Webhooks built into PluralBuddy.
-      requestBody: 
-        content: 
-          application/json: 
-            schema: 
+      requestBody:
+        content:
+          application/json:
+            schema:
               type: object
-              properties: 
-                userId: 
+              properties:
+                userId:
                   type: string
-                type: 
+                type:
                   type: string
-                  enum: 
+                  enum:
                     - tag.update
-                tag: 
+                tag:
                   $ref: "#/components/schemas/PTag"
-              required: 
+              required:
                 - userId
                 - type
                 - tag
-      responses: 
-        {}
-  alter.update: 
-    post: 
+      responses: {}
+  alter.update:
+    post:
       summary: Receive alter updates
       description: Receive alter updates via Svix Webhooks built into PluralBuddy.
-      requestBody: 
-        content: 
-          application/json: 
-            schema: 
+      requestBody:
+        content:
+          application/json:
+            schema:
               type: object
-              properties: 
-                userId: 
+              properties:
+                userId:
                   type: string
-                type: 
+                type:
                   type: string
-                  enum: 
+                  enum:
                     - alter.update
-                alter: 
+                alter:
                   $ref: "#/components/schemas/PAlter"
-              required: 
+              required:
                 - userId
                 - type
                 - alter
-      responses: 
-        {}
-  system.update: 
-    post: 
+      responses: {}
+  system.update:
+    post:
       summary: Receive system updates
       description: Receive system updates via Svix Webhooks built into PluralBuddy.
-      requestBody: 
-        content: 
-          application/json: 
-            schema: 
+      requestBody:
+        content:
+          application/json:
+            schema:
               type: object
-              properties: 
-                userId: 
+              properties:
+                userId:
                   type: string
-                type: 
+                type:
                   type: string
-                  enum: 
+                  enum:
                     - system.update
-                system: 
+                system:
                   $ref: "#/components/schemas/PSystem"
-              required: 
+              required:
                 - userId
                 - type
                 - system
-      responses: 
-        {}
+      responses: {}
