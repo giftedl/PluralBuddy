@@ -5,17 +5,6 @@
 
 import "./instrument";
 import { SeqTransport } from "@datalust/winston-seq";
-import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-proto";
-import { BatchLogRecordProcessor } from "@opentelemetry/sdk-logs";
-import {
-	ConsoleMetricExporter,
-	PeriodicExportingMetricReader,
-} from "@opentelemetry/sdk-metrics";
-import { NodeSDK } from "@opentelemetry/sdk-node";
-import {
-	BatchSpanProcessor,
-} from "@opentelemetry/sdk-trace-node";
-import * as Sentry from "@sentry/bun";
 import { RedisAdapter } from "@slipher/redis-adapter";
 import { serve } from "bun";
 import { PostHog } from "posthog-node";
@@ -24,10 +13,8 @@ import {
 	Button,
 	Client,
 	definePlugins,
-	LimitedCollection,
 	MemoryAdapter,
 } from "seyfert";
-import { SeyfertError } from "seyfert/lib/common";
 import {
 	ActivityType,
 	ButtonStyle,
@@ -60,28 +47,28 @@ import { defaultPrefixes, getGuildFromId } from "./types/guild";
 
 export const logger = process.env.SEQ_HOST
 	? winston.createLogger({
-			level: "info",
-			format: winston.format.combine(
-				/* This is required to get errors to log with stack traces. See https://github.com/winstonjs/winston/issues/1498 */
-				winston.format.errors({ stack: true }),
-				winston.format.json(),
-			),
-			defaultMeta: { application: "pluralbuddy" },
-			transports: [
-				new winston.transports.Console({
-					format: winston.format.simple(),
-				}),
-				new SeqTransport({
-					serverUrl: process.env.SEQ_HOST,
-					apiKey: process.env.SEQ_KEY,
-					onError: (e) => {
-						console.error(e);
-					},
-					handleExceptions: true,
-					handleRejections: true,
-				}),
-			],
-		})
+		level: "info",
+		format: winston.format.combine(
+			/* This is required to get errors to log with stack traces. See https://github.com/winstonjs/winston/issues/1498 */
+			winston.format.errors({ stack: true }),
+			winston.format.json(),
+		),
+		defaultMeta: { application: "pluralbuddy" },
+		transports: [
+			new winston.transports.Console({
+				format: winston.format.simple(),
+			}),
+			new SeqTransport({
+				serverUrl: process.env.SEQ_HOST,
+				apiKey: process.env.SEQ_KEY,
+				onError: (e) => {
+					console.error(e);
+				},
+				handleExceptions: true,
+				handleRejections: true,
+			}),
+		],
+	})
 	: null;
 
 if (logger) logger.info("PluralBuddy is online");
@@ -108,49 +95,59 @@ export const posthogClient =
 	process.env.POSTHOG_API_KEY === undefined
 		? null
 		: new PostHog(process.env.POSTHOG_API_KEY ?? "", {
-				host: "https://us.i.posthog.com",
-				enableExceptionAutocapture: true,
-			});
+			host: "https://us.i.posthog.com",
+			enableExceptionAutocapture: true,
+		});
 
-export const client = new Client({
-	commands: {
-		prefix: async (msg) => {
-			if (msg.guildId === undefined || !import.meta.main)
-				return defaultPrefixes[
-					(process.env.BRANCH as "production" | "canary") ?? "production"
-				];
-
-			const guild = await getGuildFromId(msg.guildId ?? "");
-
-			return guild.prefixes ?? [];
-		},
-		reply: () => true,
-		deferReplyResponse: () => ({
-			components: [
-				new ActionRow().setComponents(
-					new Button()
-						.setCustomId("loading")
-						.setEmoji(emojis.loading)
-						.setStyle(ButtonStyle.Secondary),
-				),
-			],
-			flags: MessageFlags.Ephemeral + MessageFlags.IsComponentsV2,
-			allowed_mentions: { replied_user: false },
-		}),
-		defaults: new PluralBuddyErrorCommand(),
-	},
-	plugins: definePlugins(yunaForSeyfert(), openTelemetry()),
-	components: { defaults: new PluralBuddyComponentErrorCommand() },
-	modals: { defaults: new PluralBuddyModalErrorCommand() },
-	context: extendedContext,
-	globalMiddlewares,
-});
+export let client: Client;
 
 
 if (import.meta.main) {
+	void main()
+}
+
+export async function main() {
+	 client = new Client({
+		commands: {
+			prefix: async (msg) => {
+				if (msg.guildId === undefined || !import.meta.main)
+					return defaultPrefixes[
+						(process.env.BRANCH as "production" | "canary") ?? "production"
+					];
+
+				const guild = await getGuildFromId(msg.guildId ?? "");
+
+				return guild.prefixes ?? [];
+			},
+			reply: () => true,
+			deferReplyResponse: () => ({
+				components: [
+					new ActionRow().setComponents(
+						new Button()
+							.setCustomId("loading")
+							.setEmoji(emojis.loading)
+							.setStyle(ButtonStyle.Secondary),
+					),
+				],
+				flags: MessageFlags.Ephemeral + MessageFlags.IsComponentsV2,
+				allowed_mentions: { replied_user: false },
+			}),
+			defaults: new PluralBuddyErrorCommand(),
+		},
+		plugins: definePlugins(yunaForSeyfert(), openTelemetry()),
+		components: { defaults: new PluralBuddyComponentErrorCommand() },
+		modals: { defaults: new PluralBuddyModalErrorCommand() },
+		context: extendedContext,
+		globalMiddlewares,
+		handlePayload(shardId, { t }) {
+			console.log(t)
+			if (t === 'READY' || t === 'INTERACTION_CREATE')
+				console.log('[gateway]', shardId, t);
+		},
+	});
+
 	const server = serve(api);
 	console.log(`http server listening on :${server.port}`);
-	// @ts-expect-error
 	// if (logger) client.logger = {...client.logger, info: logger.info, warn: logger.warn, fatal: logger.error};
 
 	client.logger.info(
@@ -159,7 +156,7 @@ if (import.meta.main) {
 			branch: process.env.BRANCH ?? "unknown",
 			prefix:
 				defaultPrefixes[
-					(process.env.BRANCH as "production" | "canary") ?? "production"
+				(process.env.BRANCH as "production" | "canary") ?? "production"
 				],
 		},
 	);

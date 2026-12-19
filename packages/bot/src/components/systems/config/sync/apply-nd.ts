@@ -52,6 +52,7 @@ export default class SetPronounsButton extends ComponentCommand {
 			ctx.customId,
 		)[0];
 		const alterOperation = await importTranscriptCollection.findOne({
+			// @ts-expect-error
 			_id: new ObjectId(id),
 			userId: ctx.author.id,
 		});
@@ -140,6 +141,7 @@ export default class SetPronounsButton extends ComponentCommand {
 			flags: MessageFlags.IsComponentsV2 + MessageFlags.Ephemeral,
 		});
 
+		// @ts-expect-error
 		await importTranscriptCollection.deleteOne({ _id: new ObjectId(id) });
 		await userCollection.updateOne(
 			{ userId: ctx.author.id },

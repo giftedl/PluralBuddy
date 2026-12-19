@@ -139,7 +139,7 @@ export async function runCustomProviderCommand(
 		guild,
 		await ctx.userTranslations(),
 		"discord",
-		providerApp.metadata.aaid,
+		providerApp.metadata.aaid ?? '',
 	);
 
 	return await ctx.editResponse({
@@ -155,7 +155,7 @@ export async function runCustomProviderCommand(
 						? `<#${ctx.channelId}>`
 						: guild.name,
 				)
-				.replaceAll("%app%", providerApp.name ?? providerApp.metadata.aaid),
+				.replaceAll("%app%", providerApp.name ?? providerApp.metadata.aaid ?? ''),
 		),
 		flags: MessageFlags.Ephemeral + MessageFlags.IsComponentsV2,
 	});

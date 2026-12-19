@@ -11,6 +11,7 @@ export default class OpenInSelect extends ComponentCommand {
 
   async run(ctx: ComponentContext<typeof this.componentType>) {
     const option = ctx.interaction.values[0];
+    // @ts-expect-error
     await ctx.update({ components: ctx.message.components.map(v => {
       if (v instanceof MessageActionRowComponent) {
         v.data.components = v.data.components.map(v => {

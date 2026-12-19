@@ -1,7 +1,7 @@
 import { InteractionIdentifier } from "@/lib/interaction-ids";
 import { guildCollection } from "@/mongodb";
 import { ServerConfigView } from "@/views/server-cfg";
-import { Command, createStringOption, Declare, Middlewares, Options, type CommandContext } from "seyfert";
+import { Command, createStringOption, Declare, Middlewares, Options, SubCommand, type CommandContext } from "seyfert";
 import { MessageFlags } from "seyfert/lib/types";
 import z from "zod";
 
@@ -31,7 +31,7 @@ const options = {
     description: "Set the ping mode for this server",
 })
 @Options(options)
-export default class SetPingModeSlash extends Command {
+export default class SetPingModeSlash extends SubCommand {
     override async run(ctx: CommandContext<typeof options>) {
         const pingMode = pingModeSchema.parse(ctx.options.mode);
         const guild = await ctx.retrievePGuild();

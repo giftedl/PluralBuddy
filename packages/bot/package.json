@@ -47,7 +47,7 @@
 		"plurography": "workspace:*",
 		"posthog-node": "^5.17.2",
 		"s3mini": "^1.0.0",
-		"seyfert": "5.1.0",
+		"seyfert": "https://pkg.pr.new/seyfert@501",
 		"sharp": "^0.35.3",
 		"svix": "^1.92.2",
 		"winston": "^3.19.0",
@@ -58,6 +58,7 @@
 	"scripts": {
 		"bot": "bun run src",
 		"bot:watch": "bun run --inspect --watch src/index.ts",
-		"bot:inspect": "bun run --inspect src/index.ts"
+		"bot:inspect": "bun run --inspect src/index.ts",
+		"aot-experimental:build": "bun seyfert compile ./src/index.ts --compile-autoload-dotenv --outfile bot"
 	}
 }

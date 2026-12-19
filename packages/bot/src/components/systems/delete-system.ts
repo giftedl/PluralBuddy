@@ -17,6 +17,7 @@ import { writeUserById } from "@/types/user";
 import { AlertView } from "@/views/alert";
 import { LoadingView } from "@/views/loading";
 import { PluralBuddyIntro } from "@/views/pluralbuddy-intro";
+import { terminologyDefaults } from "plurography";
 
 export default class DeleteSystemButton extends ComponentCommand {
 	componentType = "Button" as const;
@@ -58,6 +59,7 @@ export default class DeleteSystemButton extends ComponentCommand {
 			userLang: user.userLang,
 			userId: ctx.author.id,
 			blocked: false,
+			terminology: terminologyDefaults,
 			nudging: user.nudging,
 			storagePrefix: user.storagePrefix,
 		});

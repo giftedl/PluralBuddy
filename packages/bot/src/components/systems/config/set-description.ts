@@ -60,7 +60,7 @@ export default class SetUsernameButton extends ComponentCommand {
 									)
 									.setLength({ max: 2000 })
 									.setRequired(true)
-									.setValue(user.system.systemDescription),
+									.setValue(user.system.systemDescription ?? ''),
 					),
 			]);
 

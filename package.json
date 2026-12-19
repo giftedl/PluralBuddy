@@ -20,6 +20,5 @@
 		"bot:types": "concurrently --names plurography,bot \"bun run types:watch\" \"bun run bot:watch\"",
 		"all": "concurrently --names plurography,bot,app \"bun run types:watch\" \"bun run bot:watch\" \"bun run docs:dev\""
 	},
-	"workspaces": ["packages/*", "apps/*"],
-	"dependencies": {}
+	"workspaces": ["packages/*", "apps/*"]
 }

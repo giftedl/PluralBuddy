@@ -38,10 +38,11 @@ export default class SetUsernameButton extends ModalCommand {
 			});
 		}
 
-		const newAlterColor = ctx.interaction.getInputValue(
+		const hexadecimalColor = ctx.interaction.getColor(
 			InteractionIdentifier.Systems.Configuration.FormSelection.Alters.AlterColorType.create(),
 			true,
-		) as string;
+		);
+		const newAlterColor = '#' + hexadecimalColor.toString(16).padStart(6, '0');
 
 		if (!/^#[0-9A-F]{6}$/i.test(newAlterColor)) {
 			return await ctx.write({

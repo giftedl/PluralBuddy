@@ -46,6 +46,7 @@ export default class ForceCreateNewAlter extends ComponentCommand {
     const id = InteractionIdentifier.Systems.Configuration.ForceCreateNewAlter.substring(
       ctx.customId,
     );
+    // @ts-expect-error
     const result = await tempAlters.findOneAndDelete({ _id: new ObjectId(id[0]) });
 
     if (result === null) {
